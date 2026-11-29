@@ -14,7 +14,9 @@
     "retry": "إعادة المحاولة",
     "close": "إغلاق",
     "loading": "جاري التحميل...",
-    "cancel": "إلغاء"
+    "cancel": "إلغاء",
+    "logoAlt": "شعار ميسوري",
+    "save": "حفظ"
   },
   "ageBlocked": {
     "title": "عذراً، ميسوري غير متاح لك حالياً",
@@ -84,5 +86,44 @@
     "minutes": "منذ {{count}} د",
     "hours": "منذ {{count}} س",
     "days": "منذ {{count}} يوم"
+  },
+  "profile": {
+    "shareText1": "بلعب ميسوري وبتعلّم عن تاريخ مصر القديمة بطريقة ممتعة وتفاعلية! ",
+    "shareText2": "جرّب أنت كمان وشوف قد إيه تعرف عن مصر القديمة ",
+    "subtitle": "إدارة حسابك ومعلوماتك الشخصية",
+    "chooseCharacter": "اختر الشخصية التي تمثلك في رحلتك",
+    "shareApp": "شارك ميسوري مع صديق",
+    "fields": {
+      "name": "الاسم",
+      "age": "العمر",
+      "country": "الدولة",
+      "gender": "الجنس",
+      "email": "البريد"
+    },
+    "yearsValue": "{{count}} سنوات",
+    "genderMale": "ذكر",
+    "genderFemale": "أنثى",
+    "vsStats": "إحصائيات 1 ضد 1",
+    "rating": "التصنيف: {{rating}}",
+    "stats": {
+      "wins": "فوز",
+      "losses": "خسارة",
+      "draws": "تعادل",
+      "title": "إحصائياتي"
+    },
+    "statsLabels": {
+      "points": "إجمالي النقاط",
+      "rank": "الترتيب الحالي",
+      "stages": "المراحل المكتملة",
+      "level": "المستوى الحالي"
+    },
+    "signOut": "تسجيل الخروج",
+    "badgesEarned": "{{earned}} من {{total}} شارة مكتسبة",
+    "comingSoon": "قريباً",
+    "editTitle": "تعديل {{field}}",
+    "title": "معلوماتي",
+    "badges": "الشارات",
+    "personalData": "البيانات الشخصية",
+    "character": "الشخصية"
   }
 }

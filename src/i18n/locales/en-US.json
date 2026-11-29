@@ -14,7 +14,9 @@
     "retry": "Try again",
     "close": "Close",
     "loading": "Loading...",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "logoAlt": "Mesori logo",
+    "save": "Save"
   },
   "ageBlocked": {
     "title": "Sorry, Mesori is not available to you right now",
@@ -84,5 +86,44 @@
     "minutes": "{{count}}m ago",
     "hours": "{{count}}h ago",
     "days": "{{count}}d ago"
+  },
+  "profile": {
+    "shareText1": "Play Mesori and learn about ancient Egypt in a fun, interactive way! ",
+    "shareText2": "Try it yourself and see how much you know about ancient Egypt ",
+    "subtitle": "Manage your account and personal details",
+    "chooseCharacter": "Choose the character that represents you on your journey",
+    "shareApp": "Share Mesori with a friend",
+    "fields": {
+      "name": "Name",
+      "age": "Age",
+      "country": "Country",
+      "gender": "Gender",
+      "email": "Email"
+    },
+    "yearsValue": "{{count}} years",
+    "genderMale": "Male",
+    "genderFemale": "Female",
+    "vsStats": "One-vs-one stats",
+    "rating": "Rating: {{rating}}",
+    "stats": {
+      "wins": "Wins",
+      "losses": "Losses",
+      "draws": "Draws",
+      "title": "My stats"
+    },
+    "statsLabels": {
+      "points": "Total points",
+      "rank": "Current rank",
+      "stages": "Completed stages",
+      "level": "Current level"
+    },
+    "signOut": "Sign out",
+    "badgesEarned": "{{earned}} of {{total}} badges earned",
+    "comingSoon": "Coming soon",
+    "editTitle": "Edit {{field}}",
+    "title": "My info",
+    "badges": "Badges",
+    "personalData": "Personal details",
+    "character": "Character"
   }
 }

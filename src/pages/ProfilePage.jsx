@@ -10,6 +10,7 @@
  * =====================================================
  */
 
+import { useTranslation } from 'react-i18next';
 import React, { useState } from 'react';
 import AppWrapper        from '../components/layout/AppWrapper';
 import Header            from '../components/layout/Header';
@@ -99,6 +100,7 @@ function StatCard({ icon, iconColor, value, label }) {
 
 
 function ProfilePage() {
+  const { t } = useTranslation();
 
   const { userProfile, updateUserProfile, goBack, signOut, userBadges, trackShare, session } = useApp();
 
@@ -125,8 +127,8 @@ function ProfilePage() {
    */
   const SHARE_URL = 'https://mesori.app';
   const SHARE_TEXT =
-    'بلعب ميسوري وبتعلّم عن تاريخ مصر القديمة بطريقة ممتعة وتفاعلية! \n' +
-    'جرّب أنت كمان وشوف قد إيه تعرف عن مصر القديمة ';
+    t('profile.shareText1') + '\n' +
+    t('profile.shareText2');
 
   const handleShare = async () => {
     if (navigator.share) {
@@ -179,7 +181,7 @@ function ProfilePage() {
         <div className="flex items-end justify-between px-4 pt-2 mb-2">
           <img
             src={EgyptianLogo}
-            alt="شعار ميسوري"
+            alt={t('common.logoAlt')}
             width={110}
             height={110}
             className="drop-shadow-lg"
@@ -197,13 +199,13 @@ function ProfilePage() {
               className="font-black text-2xl"
               style={{ fontFamily: "'Cairo', sans-serif", color: '#3D2B1F' }}
             >
-              معلوماتي
+              {t('profile.title')}
             </h1>
             <p
               className="text-center text-xs mt-1"
               style={{ fontFamily: "'Cairo', sans-serif", color: '#8B4513' }}
             >
-              إدارة حسابك ومعلوماتك الشخصية
+              {t('profile.subtitle')}
             </p>
           </div>
 
@@ -223,13 +225,13 @@ function ProfilePage() {
                 className="font-bold text-base"
                 style={{ fontFamily: "'Cairo', sans-serif", color: '#3D2B1F' }}
               >
-                الشخصية
+                {t('profile.character')}
               </h2>
               <p
                 className="text-xs"
                 style={{ fontFamily: "'Cairo', sans-serif", color: '#8B5A2B' }}
               >
-                اختر الشخصية التي تمثلك في رحلتك
+                {t('profile.chooseCharacter')}
               </p>
             </div>
             {/* أيقونة Flaticon Uicons (fi fi-rr-users) بدلاً من صورة PNG فارغة */}
@@ -297,10 +299,10 @@ function ProfilePage() {
           <div className="flex items-center justify-between mb-3">
             <div>
               <h2 className="font-bold text-base" style={{ fontFamily: "'Cairo', sans-serif", color: '#3D2B1F' }}>
-                الشارات
+                {t('profile.badges')}
               </h2>
               <p className="text-xs" style={{ fontFamily: "'Cairo', sans-serif", color: '#8B5A2B' }}>
-                {userBadges.length} من {allBadges.length} شارة مكتسبة
+                {t('profile.badgesEarned', { earned: userBadges.length, total: allBadges.length })}
               </p>
             </div>
             <div
@@ -335,7 +337,7 @@ function ProfilePage() {
                   </span>
                   {!badge.is_active && (
                     <span className="text-[9px]" style={{ fontFamily: "'Cairo', sans-serif", color: '#686462' }}>
-                      قريباً
+                      {t('profile.comingSoon')}
                     </span>
                   )}
                 </div>
@@ -350,7 +352,7 @@ function ProfilePage() {
             style={{ backgroundColor: 'rgba(37,211,102,0.1)', border: '1px solid rgba(37,211,102,0.3)', color: '#1F9C4C', fontFamily: "'Cairo', sans-serif" }}
           >
             <i className="fi fi-brands-whatsapp" aria-hidden="true" style={{ fontSize: '15px', lineHeight: '1', display: 'flex', alignItems: 'center', justifyContent: 'center' }} />
-            <span>شارك ميسوري مع صديق</span>
+            <span>{t('profile.shareApp')}</span>
           </button>
         </div>
 
@@ -365,7 +367,7 @@ function ProfilePage() {
               className="font-bold text-base"
               style={{ fontFamily: "'Cairo', sans-serif", color: '#3D2B1F' }}
             >
-              البيانات الشخصية
+              {t('profile.personalData')}
             </h2>
             {/* أيقونة Flaticon Uicons (fi fi-rr-id-badge) بدلاً من صورة PNG فارغة */}
             <div
@@ -378,17 +380,17 @@ function ProfilePage() {
 
           {/* حقول البيانات — أيقونات Flaticon Uicons ملوّنة بدلاً من صور PNG فارغة */}
           <ProfileField
-            icon="fi-rr-user" iconColor="#C8922A" label="الاسم"
+            icon="fi-rr-user" iconColor="#C8922A" label={t('profile.fields.name')}
             value={userProfile.name}
             onEdit={() => startEditing('name', userProfile.name)}
           />
           <ProfileField
-            icon="fi-rr-cake-birthday" iconColor="#C8922A" label="العمر"
-            value={`${userProfile.age} سنوات`}
+            icon="fi-rr-cake-birthday" iconColor="#C8922A" label={t('profile.fields.age')}
+            value={t('profile.yearsValue', { count: userProfile.age })}
             onEdit={() => startEditing('age', String(userProfile.age))}
           />
           <ProfileField
-            icon="fi-rr-flag" iconColor="#C8922A" label="الدولة"
+            icon="fi-rr-flag" iconColor="#C8922A" label={t('profile.fields.country')}
             value={`${userProfile.countryFlag} ${userProfile.country}`}
             onEdit={() => startEditing('country', userProfile.country)}
           />
@@ -398,11 +400,11 @@ function ProfilePage() {
             <div className="flex items-center gap-2 w-24 flex-shrink-0">
               <i className="fi fi-rr-venus-mars" aria-hidden="true" style={{ fontSize: '15px', color: '#805D1B' }} />
               <span className="font-semibold text-sm" style={{ fontFamily: "'Cairo', sans-serif", color: '#8B4513' }}>
-                الجنس
+                {t('profile.fields.gender')}
               </span>
             </div>
             <div className="flex-1 flex gap-2">
-              {[{ id: 'male', label: 'ذكر' }, { id: 'female', label: 'أنثى' }].map((g) => (
+              {[{ id: 'male', labelKey: 'profile.genderMale' }, { id: 'female', labelKey: 'profile.genderFemale' }].map((g) => (
                 <button
                   key={g.id}
                   onClick={() => updateUserProfile({ gender: g.id })}
@@ -412,7 +414,7 @@ function ProfilePage() {
                     color: userProfile.gender === g.id ? '#FFFFFF' : '#8B4513',
                   }}
                 >
-                  {g.label}
+                  {t(g.labelKey)}
                 </button>
               ))}
             </div>
@@ -425,7 +427,7 @@ function ProfilePage() {
               <div className="flex items-center gap-2 w-24 flex-shrink-0">
                 <i className="fi fi-rr-envelope" aria-hidden="true" style={{ fontSize: '15px', color: '#805D1B' }} />
                 <span className="font-semibold text-sm" style={{ fontFamily: "'Cairo', sans-serif", color: '#8B4513' }}>
-                  البريد
+                  {t('profile.fields.email')}
                 </span>
               </div>
               <span
@@ -447,24 +449,24 @@ function ProfilePage() {
           <div className="flex items-center justify-between">
             <div>
               <h2 className="font-bold text-base" style={{ fontFamily: "'Cairo', sans-serif", color: '#3D2B1F' }}>
-                إحصائيات 1 ضد 1
+                {t('profile.vsStats')}
               </h2>
               <p className="text-xs mt-0.5" style={{ fontFamily: "'Cairo', sans-serif", color: '#8B5A2B' }}>
-                التصنيف: {userProfile.rating}
+                {t('profile.rating', { rating: userProfile.rating })}
               </p>
             </div>
             <div className="flex gap-3 text-center">
               <div>
                 <p className="font-black text-lg" style={{ color: '#2D6A3F' }}>{userProfile.vsWins}</p>
-                <p className="text-[10px]" style={{ color: '#8B5A2B' }}>فوز</p>
+                <p className="text-[10px]" style={{ color: '#8B5A2B' }}>{t('profile.stats.wins')}</p>
               </div>
               <div>
                 <p className="font-black text-lg" style={{ color: '#DC2626' }}>{userProfile.vsLosses}</p>
-                <p className="text-[10px]" style={{ color: '#8B5A2B' }}>خسارة</p>
+                <p className="text-[10px]" style={{ color: '#8B5A2B' }}>{t('profile.stats.losses')}</p>
               </div>
               <div>
                 <p className="font-black text-lg" style={{ color: '#8B5A2B' }}>{userProfile.vsDraws}</p>
-                <p className="text-[10px]" style={{ color: '#8B5A2B' }}>تعادل</p>
+                <p className="text-[10px]" style={{ color: '#8B5A2B' }}>{t('profile.stats.draws')}</p>
               </div>
             </div>
           </div>
@@ -481,7 +483,7 @@ function ProfilePage() {
               className="font-bold text-base"
               style={{ fontFamily: "'Cairo', sans-serif", color: '#3D2B1F' }}
             >
-              إحصائياتي
+              {t('profile.stats.title')}
             </h2>
             {/* أيقونة Flaticon Uicons (fi fi-rr-chart-histogram) بدلاً من صورة PNG فارغة */}
             <div
@@ -494,10 +496,10 @@ function ProfilePage() {
 
           {/* بطاقات الإحصائيات — أيقونات Flaticon Uicons (نمط solid) ملوّنة بدلاً من صور PNG فارغة */}
           <div className="grid grid-cols-4 gap-2">
-            <StatCard icon="fi-sr-star"          iconColor="#C8922A" value={userProfile.totalPoints}     label="إجمالي النقاط"    />
-            <StatCard icon="fi-sr-crown"         iconColor="#B8860B" value={userProfile.rank}            label="الترتيب الحالي"   />
-            <StatCard icon="fi-sr-flag-checkered" iconColor="#2D6A3F" value={userProfile.completedStages} label="المراحل المكتملة" />
-            <StatCard icon="fi-sr-level-up"      iconColor="#1A7F8E" value={userProfile.currentLevel}    label="المستوى الحالي"  />
+            <StatCard icon="fi-sr-star"          iconColor="#C8922A" value={userProfile.totalPoints}     label={t('profile.statsLabels.points')}    />
+            <StatCard icon="fi-sr-crown"         iconColor="#B8860B" value={userProfile.rank}            label={t('profile.statsLabels.rank')}   />
+            <StatCard icon="fi-sr-flag-checkered" iconColor="#2D6A3F" value={userProfile.completedStages} label={t('profile.statsLabels.stages')} />
+            <StatCard icon="fi-sr-level-up"      iconColor="#1A7F8E" value={userProfile.currentLevel}    label={t('profile.statsLabels.level')}  />
           </div>
         </div>
 
@@ -509,7 +511,7 @@ function ProfilePage() {
             style={{ backgroundColor: 'rgba(220,38,38,0.08)', border: '1px solid rgba(220,38,38,0.25)', color: '#DC2626', fontFamily: "'Cairo', sans-serif" }}
           >
             <i className="fi fi-rr-sign-out-alt" aria-hidden="true" style={{ fontSize: '14px', lineHeight: '1', display: 'flex', alignItems: 'center', justifyContent: 'center' }} />
-            <span>تسجيل الخروج</span>
+            <span>{t('profile.signOut')}</span>
           </button>
         </div>
 
@@ -539,9 +541,7 @@ function ProfilePage() {
           >
             <h3 className="font-bold text-lg mb-4 text-center"
                 style={{ fontFamily: "'Cairo', sans-serif", color: '#3D2B1F' }}>
-              تعديل {editingField === 'name' ? 'الاسم'
-                    : editingField === 'age' ? 'العمر'
-                    : 'الدولة'}
+              {t('profile.editTitle', { field: t(editingField === 'name' ? 'profile.fields.name' : editingField === 'age' ? 'profile.fields.age' : 'profile.fields.country') })}
             </h3>
 
             <input
@@ -565,14 +565,14 @@ function ProfilePage() {
                 className="flex-1 py-3 rounded-xl font-bold"
                 style={{ fontFamily: "'Cairo', sans-serif", backgroundColor: '#F3F4F6', color: '#6B7280' }}
               >
-                إلغاء
+                {t('common.cancel')}
               </button>
               <button
                 onClick={saveEdit}
                 className="flex-1 py-3 rounded-xl font-bold text-white"
                 style={{ fontFamily: "'Cairo', sans-serif", backgroundColor: '#2D6A3F' }}
               >
-                حفظ
+                {t('common.save')}
               </button>
             </div>
           </div>
