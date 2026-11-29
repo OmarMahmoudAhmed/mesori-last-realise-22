@@ -4,6 +4,7 @@ import enUS from '../i18n/locales/en-US.json';
 import {
   SERVER_ERROR_CODES,
   CONTACT_INFO_CODES,
+  GAMEPLAY_ERROR_CODES,
   messageErrorCode,
   messageErrorText,
   messageErrorTextAr,
@@ -40,6 +41,23 @@ describe('serverErrors — stable server codes', () => {
     }
   });
 
+  it('covers every gameplay code without collapsing PROGRESS_AUTH_REQUIRED into AUTH_REQUIRED', () => {
+    expect(GAMEPLAY_ERROR_CODES).toEqual([
+      'NOT_PARTICIPANT',
+      'MATCH_NOT_ACTIVE',
+      'QUESTION_NOT_OPEN',
+      'INVALID_QUESTION_INDEX',
+      'QUESTION_NOT_FOUND',
+      'PROGRESS_AUTH_REQUIRED',
+      'BOT_MATCH_NOT_YOURS',
+      'MATCH_STILL_ACTIVE',
+    ]);
+    for (const code of GAMEPLAY_ERROR_CODES) {
+      expect(serverErrorCode(new Error(code)), code).toBe(code);
+      expect(serverErrorText(new Error(code), t), code).toBe(`errors.${code}`);
+    }
+  });
+
   it('keeps legacy Arabic messages mapped during rollout', () => {
     expect(serverErrorCode(new Error('مينفعش تبعت رسالة لنفسك'))).toBe('MESSAGE_SELF');
     expect(serverErrorCode(new Error('الرسالة فارغة'))).toBe('MESSAGE_EMPTY');
@@ -49,6 +67,14 @@ describe('serverErrors — stable server codes', () => {
     expect(serverErrorCode(new Error('الدعوة دي مش موجودة أو مش ليك أو اتقبلت/اتلغت قبل كده'))).toBe('INVITE_NOT_FOUND');
     expect(serverErrorCode(new Error('لسه بدري على تفعيل البوت'))).toBe('BOT_TOO_EARLY');
     expect(serverErrorCode(new Error('مفيش حسابات بوت متاحة — شغّل scripts/seed-bots.js الأول'))).toBe('NO_BOTS_AVAILABLE');
+    expect(serverErrorCode(new Error('مش طرف في المباراة دي'))).toBe('NOT_PARTICIPANT');
+    expect(serverErrorCode(new Error('المباراة دي مش شغالة حالياً'))).toBe('MATCH_NOT_ACTIVE');
+    expect(serverErrorCode(new Error('السؤال ده مش مفتوح الحين (السؤال المتاح غير كده)'))).toBe('QUESTION_NOT_OPEN');
+    expect(serverErrorCode(new Error('رقم سؤال غير صحيح'))).toBe('INVALID_QUESTION_INDEX');
+    expect(serverErrorCode(new Error('السؤال ده مش موجود'))).toBe('QUESTION_NOT_FOUND');
+    expect(serverErrorCode(new Error('يجب تسجيل الدخول أولاً لحفظ التقدم'))).toBe('PROGRESS_AUTH_REQUIRED');
+    expect(serverErrorCode(new Error('مش مباراة بوت بتخصّك'))).toBe('BOT_MATCH_NOT_YOURS');
+    expect(serverErrorCode(new Error('المباراة لسه نشطة، منقدرش نعلن انسحاب دلوقتي'))).toBe('MATCH_STILL_ACTIVE');
     expect(serverErrorCode(new Error('وصلت للحد اليومي من البلاغات، حاول بكرة'))).toBe('REPORT_DAILY_LIMIT');
   });
 

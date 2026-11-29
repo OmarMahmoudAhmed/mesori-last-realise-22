@@ -2,7 +2,7 @@ import i18next from 'i18next';
 
 /*
  * أكواد أخطاء السيرفر ← رسائل مترجمة للمستخدم.
- * الهجرات 022/023 بترمي أكواد ثابتة، والكلاينت ما بيعرضش الكود الخام أبداً.
+ * الهجرات 022–026 بترمي أكواد ثابتة، والكلاينت ما بيعرضش الكود الخام أبداً.
  * MESSAGE_UNAVAILABLE (الطرف التاني حاظرك) محايدة عمداً: ما بنكشفش الحظر.
  *
  * قوائم LEGACY مؤقتة عشان النسخ القديمة من الدوال اللي لسه بترمي نصوص
@@ -39,6 +39,17 @@ export const VS_ERROR_CODES = [
   'NO_BOTS_AVAILABLE',
 ];
 
+export const GAMEPLAY_ERROR_CODES = [
+  'NOT_PARTICIPANT',
+  'MATCH_NOT_ACTIVE',
+  'QUESTION_NOT_OPEN',
+  'INVALID_QUESTION_INDEX',
+  'QUESTION_NOT_FOUND',
+  'PROGRESS_AUTH_REQUIRED',
+  'BOT_MATCH_NOT_YOURS',
+  'MATCH_STILL_ACTIVE',
+];
+
 export const REPORT_ERROR_CODES = [
   'REPORT_SELF',
   'REPORT_INVALID_REASON',
@@ -48,6 +59,7 @@ export const REPORT_ERROR_CODES = [
 ];
 
 export const SERVER_ERROR_CODES = [
+  ...GAMEPLAY_ERROR_CODES,
   ...MESSAGE_ERROR_CODES,
   ...CONTACT_INFO_CODES,
   ...ACCOUNT_ERROR_CODES,
@@ -55,7 +67,20 @@ export const SERVER_ERROR_CODES = [
   ...REPORT_ERROR_CODES,
 ];
 
+// الترتيب مهم: النصوص الخاصة (زي "لحفظ التقدم") قبل النص العام "يجب تسجيل الدخول أولاً".
+const GAMEPLAY_LEGACY_MESSAGES = [
+  ['مش طرف في المباراة دي', 'NOT_PARTICIPANT'],
+  ['المباراة دي مش شغالة حالياً', 'MATCH_NOT_ACTIVE'],
+  ['السؤال ده مش مفتوح الحين', 'QUESTION_NOT_OPEN'],
+  ['رقم سؤال غير صحيح', 'INVALID_QUESTION_INDEX'],
+  ['السؤال ده مش موجود', 'QUESTION_NOT_FOUND'],
+  ['يجب تسجيل الدخول أولاً لحفظ التقدم', 'PROGRESS_AUTH_REQUIRED'],
+  ['مش مباراة بوت بتخصّك', 'BOT_MATCH_NOT_YOURS'],
+  ['المباراة لسه نشطة، منقدرش نعلن انسحاب دلوقتي', 'MATCH_STILL_ACTIVE'],
+];
+
 const LEGACY_MESSAGES = [
+  ...GAMEPLAY_LEGACY_MESSAGES,
   ['يجب تسجيل الدخول أولاً', 'AUTH_REQUIRED'],
   ['لازم توافق على شروط الاستخدام', 'TERMS_NOT_ACCEPTED'],
   ['مينفعش تبعت رسالة لنفسك', 'MESSAGE_SELF'],
