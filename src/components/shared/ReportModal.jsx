@@ -15,7 +15,7 @@ import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
 import { useApp } from '../../context/AppContext';
-import { reportErrorText } from '../../lib/serverErrors';
+import { serverErrorText } from '../../lib/serverErrors';
 
 const REASONS = [
   { id: 'harassment',    labelKey: 'report.reasons.harassment' },
@@ -45,7 +45,7 @@ function ReportModal({ reportedUserId, reportedName, notificationId = null, onCl
     const { error } = await reportUser({ reportedUserId, reason, details: details.trim(), notificationId });
     if (error) {
       // السيرفر بيرمي أكواد ثابتة؛ أي كود مش معروف نعرض له رسالة عامة
-      setErrorText(reportErrorText(error, t) || t('report.genericError'));
+      setErrorText(serverErrorText(error, t) || t('report.genericError'));
       setState('error');
     } else {
       setState('sent');

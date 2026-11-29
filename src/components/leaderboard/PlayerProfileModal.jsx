@@ -18,7 +18,7 @@ import { supabase } from '../../lib/supabaseClient';import { fetchBadgeCatalog }
 import { getSensitiveType, sensitiveWarning, sensitiveTypeFromServerError } from '../../lib/messageFilter';
 import ReportModal from '../shared/ReportModal';
 import TermsConsentModal from '../shared/TermsConsentModal';
-import { messageErrorCode, messageErrorText } from '../../lib/serverErrors';
+import { serverErrorCode, serverErrorText } from '../../lib/serverErrors';
 
 function PlayerProfileModal({ player, onClose }) {
   const { t } = useTranslation();
@@ -32,7 +32,7 @@ function PlayerProfileModal({ player, onClose }) {
   const [serverBlockType, setServerBlockType] = useState(null); // لو السيرفر رفض بسبب رقم/إيميل/رابط
   const [showReport, setShowReport] = useState(false);
   const [showTerms, setShowTerms] = useState(false);
-  const [serverErrorText, setServerErrorText] = useState('');
+  const [sendErrorText, setSendErrorText] = useState('');
   const [blockState, setBlockState] = useState('idle'); // idle | confirm | blocking | blocked | error
 
   useEffect(() => {
@@ -78,14 +78,14 @@ function PlayerProfileModal({ player, onClose }) {
     if (!messageText.trim() || getSensitiveType(messageText)) return;
     setSendState('sending');
     setServerBlockType(null);
-    setServerErrorText('');
+    setSendErrorText('');
     const { error } = await sendMessage(player.id, messageText.trim());
     if (error) {
-      const code = messageErrorCode(error);
+      const code = serverErrorCode(error);
       if (code === 'TERMS_NOT_ACCEPTED') {
         setShowTerms(true);
       } else if (code) {
-        setServerErrorText(messageErrorText(error, t) || '');
+        setSendErrorText(serverErrorText(error, t) || '');
       } else {
         setServerBlockType(sensitiveTypeFromServerError(error));
       }
@@ -243,9 +243,9 @@ function PlayerProfileModal({ player, onClose }) {
                     className="w-full p-3 rounded-xl text-sm outline-none resize-none"
                     style={{ backgroundColor: 'white', border: '1px solid rgba(200,146,42,0.3)', color: '#3D2B1F' }}
                   />
-                  {serverErrorText ? (
+                  {sendErrorText ? (
                     <p role="alert" className="text-xs font-bold text-center mt-2" style={{ color: '#B91C1C' }}>
-                      {serverErrorText}
+                      {sendErrorText}
                     </p>
                   ) : warningText ? (
                     <p role="alert" className="text-xs font-bold text-center mt-2" style={{ color: '#B91C1C' }}>

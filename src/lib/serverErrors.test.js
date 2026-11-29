@@ -1,71 +1,101 @@
 import { describe, it, expect } from 'vitest';
+import arEG from '../i18n/locales/ar-EG.json';
+import enUS from '../i18n/locales/en-US.json';
 import {
+  SERVER_ERROR_CODES,
+  CONTACT_INFO_CODES,
   messageErrorCode,
   messageErrorText,
   messageErrorTextAr,
   reportErrorKey,
   reportErrorText,
+  serverErrorCode,
+  serverErrorText,
 } from './serverErrors';
 
 const t = (key) => key;
 
-describe('serverErrors — message codes', () => {
-  it('detects stable codes from migration 023', () => {
-    expect(messageErrorCode(new Error('MESSAGE_SELF'))).toBe('MESSAGE_SELF');
-    expect(messageErrorCode(new Error('MESSAGE_EMPTY'))).toBe('MESSAGE_EMPTY');
-    expect(messageErrorCode(new Error('MESSAGE_TOO_LONG'))).toBe('MESSAGE_TOO_LONG');
-    expect(messageErrorCode(new Error('USER_NOT_FOUND'))).toBe('USER_NOT_FOUND');
-    expect(messageErrorCode(new Error('AUTH_REQUIRED'))).toBe('AUTH_REQUIRED');
-    expect(messageErrorCode(new Error('INVITE_SELF'))).toBe('INVITE_SELF');
+function hasKey(obj, key) {
+  return key.split('.').reduce((acc, part) => acc?.[part], obj) !== undefined;
+}
+
+describe('serverErrors — stable server codes', () => {
+  it('detects every code from migrations 022/023', () => {
+    for (const code of SERVER_ERROR_CODES) {
+      expect(serverErrorCode(new Error(code)), code).toBe(code);
+      expect(serverErrorText(new Error(code), t), code).toBe(`errors.${code}`);
+    }
   });
 
-  it('keeps detecting the old message codes', () => {
+  it('covers all four contact-info types', () => {
+    expect(CONTACT_INFO_CODES).toEqual([
+      'CONTACT_INFO_EMAIL',
+      'CONTACT_INFO_LINK',
+      'CONTACT_INFO_PHONE',
+      'CONTACT_INFO_SOCIAL',
+    ]);
+    for (const code of CONTACT_INFO_CODES) {
+      expect(messageErrorCode(new Error(code))).toBeNull();
+      expect(serverErrorText(new Error(code), t)).toBe(`errors.${code}`);
+    }
+  });
+
+  it('keeps legacy Arabic messages mapped during rollout', () => {
+    expect(serverErrorCode(new Error('مينفعش تبعت رسالة لنفسك'))).toBe('MESSAGE_SELF');
+    expect(serverErrorCode(new Error('الرسالة فارغة'))).toBe('MESSAGE_EMPTY');
+    expect(serverErrorCode(new Error('الرسالة طويلة'))).toBe('MESSAGE_TOO_LONG');
+    expect(serverErrorCode(new Error('اللاعب غير موجود'))).toBe('USER_NOT_FOUND');
+    expect(serverErrorCode(new Error('وصلت للحد اليومي من البلاغات، حاول بكرة'))).toBe('REPORT_DAILY_LIMIT');
+  });
+
+  it('does not confuse report codes with message codes', () => {
+    expect(messageErrorCode(new Error('REPORT_DAILY_LIMIT'))).toBeNull();
+    expect(messageErrorCode(new Error('REPORT_TARGET_NOT_FOUND'))).toBeNull();
     expect(messageErrorCode(new Error('TERMS_NOT_ACCEPTED'))).toBe('TERMS_NOT_ACCEPTED');
     expect(messageErrorCode(new Error('MESSAGE_BLOCKED_BY_ME'))).toBe('MESSAGE_BLOCKED_BY_ME');
     expect(messageErrorCode(new Error('MESSAGE_UNAVAILABLE'))).toBe('MESSAGE_UNAVAILABLE');
     expect(messageErrorCode(new Error('RATE_LIMITED'))).toBe('RATE_LIMITED');
   });
 
-  it('maps legacy Arabic errors during rollout', () => {
-    expect(messageErrorCode(new Error('مينفعش تبعت رسالة لنفسك'))).toBe('MESSAGE_SELF');
-    expect(messageErrorCode(new Error('الرسالة فارغة'))).toBe('MESSAGE_EMPTY');
-    expect(messageErrorCode(new Error('الرسالة طويلة'))).toBe('MESSAGE_TOO_LONG');
-    expect(messageErrorCode(new Error('اللاعب غير موجود'))).toBe('USER_NOT_FOUND');
-  });
-
-  it('returns localized keys and Arabic fallbacks', () => {
-    expect(messageErrorText(new Error('MESSAGE_SELF'), t)).toBe('errors.messageSelf');
+  it('returns localized keys and an Arabic alias for old tests', () => {
+    expect(messageErrorText(new Error('MESSAGE_SELF'), t)).toBe('errors.MESSAGE_SELF');
     expect(messageErrorText(new Error('unknown'), t)).toBeNull();
     expect(messageErrorTextAr(new Error('MESSAGE_SELF'))).toMatch(/نفسك/);
+    expect(messageErrorTextAr(new Error('MESSAGE_BLOCKED_BY_ME'))).toMatch(/حاظر/);
+    expect(messageErrorTextAr(new Error('MESSAGE_UNAVAILABLE'))).not.toMatch(/حظر|محظور/);
     expect(messageErrorTextAr(new Error('unknown'))).toBeNull();
   });
 
-  it('does not confuse report codes with message codes', () => {
-    expect(messageErrorCode(new Error('REPORT_DAILY_LIMIT'))).toBeNull();
-    expect(messageErrorCode(new Error('REPORT_TARGET_NOT_FOUND'))).toBeNull();
+  it('has a translation for every server code in both locales', () => {
+    for (const code of SERVER_ERROR_CODES) {
+      expect(hasKey(arEG, `errors.${code}`), `ar-EG ${code}`).toBe(true);
+      expect(hasKey(enUS, `errors.${code}`), `en-US ${code}`).toBe(true);
+    }
+    expect(hasKey(arEG, 'errors.noSignedInUser')).toBe(true);
+    expect(hasKey(enUS, 'errors.noSignedInUser')).toBe(true);
   });
 });
 
 describe('serverErrors — report codes', () => {
-  it('detects stable codes from migration 022', () => {
-    expect(reportErrorKey(new Error('AUTH_REQUIRED'))).toBe('errors.authRequired');
-    expect(reportErrorKey(new Error('REPORT_SELF'))).toBe('errors.reportSelf');
-    expect(reportErrorKey(new Error('REPORT_INVALID_REASON'))).toBe('errors.reportInvalidReason');
-    expect(reportErrorKey(new Error('REPORT_TARGET_NOT_FOUND'))).toBe('errors.reportUserNotFound');
-    expect(reportErrorKey(new Error('REPORT_DAILY_LIMIT'))).toBe('errors.reportDailyLimit');
-    expect(reportErrorKey(new Error('REPORT_MESSAGE_NOT_FOUND'))).toBe('errors.reportMessageNotFound');
+  it('maps stable report codes to code-named keys', () => {
+    expect(reportErrorKey(new Error('AUTH_REQUIRED'))).toBe('errors.AUTH_REQUIRED');
+    expect(reportErrorKey(new Error('REPORT_SELF'))).toBe('errors.REPORT_SELF');
+    expect(reportErrorKey(new Error('REPORT_INVALID_REASON'))).toBe('errors.REPORT_INVALID_REASON');
+    expect(reportErrorKey(new Error('REPORT_TARGET_NOT_FOUND'))).toBe('errors.REPORT_TARGET_NOT_FOUND');
+    expect(reportErrorKey(new Error('REPORT_DAILY_LIMIT'))).toBe('errors.REPORT_DAILY_LIMIT');
+    expect(reportErrorKey(new Error('REPORT_MESSAGE_NOT_FOUND'))).toBe('errors.REPORT_MESSAGE_NOT_FOUND');
   });
 
   it('maps legacy Arabic report errors during rollout', () => {
-    expect(reportErrorKey(new Error('وصلت للحد اليومي من البلاغات، حاول بكرة'))).toBe('errors.reportDailyLimit');
-    expect(reportErrorKey(new Error('مينفعش تبلّغ عن نفسك'))).toBe('errors.reportSelf');
-    expect(reportErrorKey(new Error('سبب البلاغ غير صالح'))).toBe('errors.reportInvalidReason');
-    expect(reportErrorKey(new Error('الرسالة غير موجودة'))).toBe('errors.reportMessageNotFound');
+    expect(reportErrorKey(new Error('وصلت للحد اليومي من البلاغات، حاول بكرة'))).toBe('errors.REPORT_DAILY_LIMIT');
+    expect(reportErrorKey(new Error('مينفعش تبلّغ عن نفسك'))).toBe('errors.REPORT_SELF');
+    expect(reportErrorKey(new Error('سبب البلاغ غير صالح'))).toBe('errors.REPORT_INVALID_REASON');
+    expect(reportErrorKey(new Error('الرسالة غير موجودة'))).toBe('errors.REPORT_MESSAGE_NOT_FOUND');
   });
 
   it('returns null for unknown errors so the UI can show a generic message', () => {
     expect(reportErrorKey(new Error('boom'))).toBeNull();
     expect(reportErrorText(new Error('boom'), t)).toBeNull();
-    expect(reportErrorText(new Error('REPORT_SELF'), t)).toBe('errors.reportSelf');
+    expect(reportErrorText(new Error('REPORT_SELF'), t)).toBe('errors.REPORT_SELF');
   });
 });

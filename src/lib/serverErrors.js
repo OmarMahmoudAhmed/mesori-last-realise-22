@@ -1,13 +1,15 @@
+import i18next from 'i18next';
+
 /*
- * أكواد أخطاء الرسائل/الدعوات/البلاغات من السيرفر ← رسائل مترجمة للمستخدم.
+ * أكواد أخطاء السيرفر ← رسائل مترجمة للمستخدم.
+ * الهجرات 022/023 بترمي أكواد ثابتة، والكلاينت ما بيعرضش الكود الخام أبداً.
  * MESSAGE_UNAVAILABLE (الطرف التاني حاظرك) محايدة عمداً: ما بنكشفش الحظر.
  *
- * الهجرات الجديدة بترمي أكواد ثابتة (022/023). قوائم LEGACY تحت مؤقتة
- * عشان النسخ القديمة من الدوال اللي لسه بترمي نصوص عربي تشتغل برضه
- * أثناء الـ rollout.
+ * قوائم LEGACY مؤقتة عشان النسخ القديمة من الدوال اللي لسه بترمي نصوص
+ * عربي تشتغل برضه أثناء الـ rollout.
  */
 
-const MESSAGE_CODES = [
+export const MESSAGE_ERROR_CODES = [
   'AUTH_REQUIRED',
   'TERMS_NOT_ACCEPTED',
   'MESSAGE_SELF',
@@ -20,65 +22,14 @@ const MESSAGE_CODES = [
   'INVITE_SELF',
 ];
 
-const LEGACY_MESSAGE_CODES = [
-  ['يجب تسجيل الدخول أولاً', 'AUTH_REQUIRED'],
-  ['مينفعش تبعت رسالة لنفسك', 'MESSAGE_SELF'],
-  ['الرسالة فارغة', 'MESSAGE_EMPTY'],
-  ['الرسالة طويلة', 'MESSAGE_TOO_LONG'],
-  ['اللاعب غير موجود', 'USER_NOT_FOUND'],
-  ['مينفعش تدعو نفسك', 'INVITE_SELF'],
+export const CONTACT_INFO_CODES = [
+  'CONTACT_INFO_EMAIL',
+  'CONTACT_INFO_LINK',
+  'CONTACT_INFO_PHONE',
+  'CONTACT_INFO_SOCIAL',
 ];
 
-export function messageErrorCode(error) {
-  const msg = String(error?.message ?? '');
-  return MESSAGE_CODES.find((c) => msg.includes(c))
-    ?? LEGACY_MESSAGE_CODES.find(([text]) => msg.includes(text))?.[1]
-    ?? null;
-}
-
-export const MESSAGE_ERROR_KEYS = {
-  AUTH_REQUIRED: 'errors.authRequired',
-  TERMS_NOT_ACCEPTED: 'errors.termsNotAccepted',
-  MESSAGE_SELF: 'errors.messageSelf',
-  MESSAGE_EMPTY: 'errors.messageEmpty',
-  MESSAGE_TOO_LONG: 'errors.messageTooLong',
-  USER_NOT_FOUND: 'errors.userNotFound',
-  MESSAGE_BLOCKED_BY_ME: 'errors.messageBlockedByMe',
-  MESSAGE_UNAVAILABLE: 'errors.messageUnavailable',
-  RATE_LIMITED: 'errors.rateLimited',
-  INVITE_SELF: 'errors.inviteSelf',
-};
-
-/* للتوافق مع الاختبارات القديمة؛ الواجهة تستخدم messageErrorText(error, t) */
-export const MESSAGE_ERRORS_AR = {
-  AUTH_REQUIRED: 'يجب تسجيل الدخول أولاً',
-  TERMS_NOT_ACCEPTED: 'لازم توافق على شروط الاستخدام الأول.',
-  MESSAGE_SELF: 'مينفعش تبعت رسالة لنفسك',
-  MESSAGE_EMPTY: 'الرسالة فارغة',
-  MESSAGE_TOO_LONG: 'الرسالة طويلة',
-  USER_NOT_FOUND: 'اللاعب غير موجود',
-  MESSAGE_BLOCKED_BY_ME: 'أنت حاظر هذا اللاعب. ارفع الحظر من الإعدادات لو عايز تتواصل معاه.',
-  MESSAGE_UNAVAILABLE: 'مش قادرين نوصّل الرسالة لهذا اللاعب.',
-  RATE_LIMITED: 'بعتّ رسائل كتير. استنى شوية وحاول تاني.',
-  INVITE_SELF: 'مينفعش تدعو نفسك',
-};
-
-export function messageErrorText(error, t) {
-  const code = messageErrorCode(error);
-  const key = code ? MESSAGE_ERROR_KEYS[code] : null;
-  return key ? t(key) : null;
-}
-
-export function messageErrorTextAr(error) {
-  const code = messageErrorCode(error);
-  return code ? MESSAGE_ERRORS_AR[code] ?? null : null;
-}
-
-/*
- * أخطاء report_user() — أكواد ثابتة في الهجرة 022.
- */
-const REPORT_CODES = [
-  'AUTH_REQUIRED',
+export const REPORT_ERROR_CODES = [
   'REPORT_SELF',
   'REPORT_INVALID_REASON',
   'REPORT_TARGET_NOT_FOUND',
@@ -86,32 +37,79 @@ const REPORT_CODES = [
   'REPORT_MESSAGE_NOT_FOUND',
 ];
 
-const LEGACY_REPORT_KEYS = [
-  ['يجب تسجيل الدخول أولاً', 'errors.authRequired'],
-  ['مينفعش تبلّغ عن نفسك', 'errors.reportSelf'],
-  ['سبب البلاغ غير صالح', 'errors.reportInvalidReason'],
-  ['اللاعب غير موجود', 'errors.reportUserNotFound'],
-  ['اليومي من البلاغات', 'errors.reportDailyLimit'],
-  ['الرسالة غير موجودة', 'errors.reportMessageNotFound'],
+export const SERVER_ERROR_CODES = [
+  ...MESSAGE_ERROR_CODES,
+  ...CONTACT_INFO_CODES,
+  ...REPORT_ERROR_CODES,
 ];
 
-export const REPORT_ERROR_KEYS = {
-  AUTH_REQUIRED: 'errors.authRequired',
-  REPORT_SELF: 'errors.reportSelf',
-  REPORT_INVALID_REASON: 'errors.reportInvalidReason',
-  REPORT_TARGET_NOT_FOUND: 'errors.reportUserNotFound',
-  REPORT_DAILY_LIMIT: 'errors.reportDailyLimit',
-  REPORT_MESSAGE_NOT_FOUND: 'errors.reportMessageNotFound',
-};
+const LEGACY_MESSAGES = [
+  ['يجب تسجيل الدخول أولاً', 'AUTH_REQUIRED'],
+  ['لازم توافق على شروط الاستخدام', 'TERMS_NOT_ACCEPTED'],
+  ['مينفعش تبعت رسالة لنفسك', 'MESSAGE_SELF'],
+  ['الرسالة فارغة', 'MESSAGE_EMPTY'],
+  ['الرسالة طويلة', 'MESSAGE_TOO_LONG'],
+  ['اللاعب غير موجود', 'USER_NOT_FOUND'],
+  ['مينفعش تدعو نفسك', 'INVITE_SELF'],
+  ['مينفعش تبلّغ عن نفسك', 'REPORT_SELF'],
+  ['سبب البلاغ غير صالح', 'REPORT_INVALID_REASON'],
+  ['وصلت للحد اليومي من البلاغات', 'REPORT_DAILY_LIMIT'],
+  ['الرسالة غير موجودة', 'REPORT_MESSAGE_NOT_FOUND'],
+];
 
-export function reportErrorKey(error) {
-  const msg = String(error?.message ?? '');
-  const code = REPORT_CODES.find((c) => msg.includes(c));
-  if (code) return REPORT_ERROR_KEYS[code];
-  return LEGACY_REPORT_KEYS.find(([text]) => msg.includes(text))?.[1] ?? null;
+const LEGACY_REPORT_MESSAGES = [
+  ['مينفعش تبلّغ عن نفسك', 'REPORT_SELF'],
+  ['سبب البلاغ غير صالح', 'REPORT_INVALID_REASON'],
+  ['اللاعب غير موجود', 'REPORT_TARGET_NOT_FOUND'],
+  ['وصلت للحد اليومي من البلاغات', 'REPORT_DAILY_LIMIT'],
+  ['الرسالة غير موجودة', 'REPORT_MESSAGE_NOT_FOUND'],
+];
+
+export function serverErrorCode(error) {
+  const message = String(error?.message ?? '');
+  return SERVER_ERROR_CODES.find((code) => message.includes(code))
+    ?? LEGACY_MESSAGES.find(([text]) => message.includes(text))?.[1]
+    ?? null;
 }
 
-export function reportErrorText(error, t) {
+export function serverErrorKey(error) {
+  const code = serverErrorCode(error);
+  return code ? `errors.${code}` : null;
+}
+
+/* الدالة الرئيسية: الكود → مفتاح ترجمة حسب لغة الواجهة */
+export function serverErrorText(error, t = i18next.t) {
+  const key = serverErrorKey(error);
+  return key ? t(key) : null;
+}
+
+/* messageErrorCode يفضّل أكواد الرسائل/الدعوات فقط (أكواد البلاغ ليها مفتاح تاني) */
+export function messageErrorCode(error) {
+  const code = serverErrorCode(error);
+  return MESSAGE_ERROR_CODES.includes(code) ? code : null;
+}
+
+/* للتوافق مع الاختبارات القديمة؛ الواجهة تستخدم serverErrorText */
+export const messageErrorText = serverErrorText;
+
+/* الاختبار القديم بيشتغل في بيئة عربي، فالترجمة هي الرد العربي */
+export function messageErrorTextAr(error) {
+  return serverErrorText(error);
+}
+
+export function reportErrorKey(error) {
+  const message = String(error?.message ?? '');
+  const code = REPORT_ERROR_CODES.find((c) => message.includes(c));
+  if (code) return `errors.${code}`;
+  const legacy = LEGACY_REPORT_MESSAGES.find(([text]) => message.includes(text))?.[1];
+  if (legacy) return `errors.${legacy}`;
+  if (message.includes('AUTH_REQUIRED') || message.includes('يجب تسجيل الدخول أولاً')) {
+    return 'errors.AUTH_REQUIRED';
+  }
+  return null;
+}
+
+export function reportErrorText(error, t = i18next.t) {
   const key = reportErrorKey(error);
   return key ? t(key) : null;
 }
