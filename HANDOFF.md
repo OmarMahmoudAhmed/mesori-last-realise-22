@@ -8,11 +8,10 @@ Arabic summary (ملخص): المشروع بقى بيدعم لغات متعدد�
 
 - Repo: `repo/` (git, branch `i18n/infrastructure`, base `main`). Last commit: `HEAD` (see `git log -1`).
 - The repo has NO push credentials in the sandbox. The user pushes from their machine.
-- Project Supabase id: `nblmltwjkqlcixguiioq`. Migrations **001–023 are applied**. The user applied
+- Project Supabase id: `nblmltwjkqlcixguiioq`. Migrations **001–026 are applied**. The user applied
   022 and 023 live and verified that anonymous `report_user`, `send_message` and
   `invite_friendly_match` calls all return `AUTH_REQUIRED`; the four notification i18n columns exist
-  and no old rows needed backfilling. Migrations **024, 025 and 026 are written but NOT applied**
-  (apply them together when DB changes are approved).
+  and no old rows needed backfilling. The user then applied 024, 025 and 026 in order.
 - Tests: `npx vitest run` → 154 pass, 3 fail (the extra pass is the new gameplay-code test in batch 21).
   The 3 failures are pre-existing age-gate tests in
   `src/core-flows.test.jsx` (5s timeouts). They were failing before any i18n work. Do not "fix" them as part of i18n.
@@ -40,8 +39,9 @@ Arabic summary (ملخص): المشروع بقى بيدعم لغات متعدد�
 - `9eda561`: phase 5 batch 19 — migration 024 (account/blocks/terms/search stable codes) + `BLOCK_SELF`
 - `3e194d4`: phase 5 batch 20 — migration 025 (VS matchmaking stable codes) + `INVITE_NOT_FOUND`,
   `BOT_TOO_EARLY`, `NO_BOTS_AVAILABLE`
-- `HEAD`: phase 5 batch 21 — migration 026 (gameplay stable codes); all latest-definition Arabic
+- `3119243`: phase 5 batch 21 — migration 026 (gameplay stable codes); all latest-definition Arabic
   `RAISE EXCEPTION` texts are now stable codes
+- `HEAD`: docs — mark migrations 024–026 applied live
 
 ## 3. Architecture (what exists and how it works)
 
@@ -127,20 +127,20 @@ Key check (section 6): no missing keys in either locale; 324 keys per locale.
   `errors.noSignedInUser` stays on its old name.
 - `QuizPage.jsx` no longer renders raw `fetchError.message` / `err.message`.
 - Client keeps legacy Arabic mapping during rollout (`serverErrors.js`, `notificationText.js`).
-- Both migrations are **applied live** (see section 1). The external sandbox patch
+- Migrations 022 and 023 are **applied live** (see section 1). The external sandbox patch
   (`0b5fce3`, 9 files) was not available locally, so its semantics were reconstructed here on top
   of `4737450`; the two migrations were already in this branch from batches 16/17.
-- Migration `024_account_errors_stable_codes.sql` (batch 19, **not applied yet**): `accept_terms`,
+- Migration `024_account_errors_stable_codes.sql` (batch 19, **applied live**): `accept_terms`,
   `block_user`, `unblock_user`, `list_blocked_users` and `search_users_by_username` now raise
   `AUTH_REQUIRED`, `BLOCK_SELF` or `USER_NOT_FOUND` instead of Arabic text. Logic unchanged.
   `BLOCK_SELF` added to `serverErrors.js` + both locales. All five call sites already showed generic
   localized errors, so the UI does not change.
-- Migration `025_vs_matchmaking_stable_codes.sql` (batch 20, **not applied yet**):
+- Migration `025_vs_matchmaking_stable_codes.sql` (batch 20, **applied live**):
   `accept_friendly_match`, `decline_friendly_match`, `find_or_create_match` and `request_bot_match`
   now raise `AUTH_REQUIRED`, `INVITE_NOT_FOUND`, `BOT_TOO_EARLY` or `NO_BOTS_AVAILABLE`.
   Logic unchanged; new keys added to `serverErrors.js` + both locales. UI unchanged (call sites
   use generic localized errors).
-- Migration `026_gameplay_stable_codes.sql` (batch 21, **not applied yet**): the last 8 functions
+- Migration `026_gameplay_stable_codes.sql` (batch 21, **applied live**): the last 8 functions
   raising Arabic text now raise stable codes — `forfeit_abandoned_match`, `get_current_match_state`,
   `get_match_question`, `record_stage_progress`, `submit_bot_answer`, `submit_match_answer`,
   `submit_quiz_answer`, `track_share`. New codes: `NOT_PARTICIPANT`, `MATCH_NOT_ACTIVE`,
