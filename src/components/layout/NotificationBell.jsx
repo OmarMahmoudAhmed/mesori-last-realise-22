@@ -13,6 +13,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useApp } from '../../context/AppContext';
 import { createPortal } from 'react-dom';
 import ReportModal from '../shared/ReportModal';
+import { notificationTitle, notificationBody, notificationSenderName } from '../../lib/notificationText';
 
 function timeAgo(t, isoDate) {
   const seconds = Math.floor((Date.now() - new Date(isoDate).getTime()) / 1000);
@@ -102,7 +103,10 @@ function NotificationBell() {
                   {t('notifications.empty')}
                 </p>
               ) : (
-                notifications.map((n) => (
+                notifications.map((n) => {
+                  const title = notificationTitle(n, t);
+                  const body = notificationBody(n, t);
+                  return (
                   <div
                     key={n.id}
                     className="w-full flex items-start"
@@ -125,11 +129,11 @@ function NotificationBell() {
                       />
                       <div className="flex-1 min-w-0">
                         <p className="font-bold text-xs" style={{ fontFamily: "'Cairo', sans-serif", color: '#3D2B1F' }}>
-                          {n.title}
+                          {title}
                         </p>
-                        {n.body && (
+                        {body && (
                           <p className="text-xs mt-0.5 truncate" style={{ fontFamily: "'Cairo', sans-serif", color: '#8B5A2B' }}>
-                            {n.body}
+                            {body}
                           </p>
                         )}
                         <p className="text-[10px] mt-1" style={{ fontFamily: "'Cairo', sans-serif", color: '#686462' }}>
@@ -147,7 +151,7 @@ function NotificationBell() {
                         onClick={() => {
                           setIsOpen(false);
                           setBlockError('');
-                          setBlockTarget({ userId: n.related_id, name: (n.title || '').replace('رسالة جديدة من ', '') });
+                          setBlockTarget({ userId: n.related_id, name: notificationSenderName(n) });
                         }}
                         className="flex-shrink-0 w-11 h-11 mt-1 flex items-center justify-center press-effect no-tap-highlight"
                         aria-label={t('notifications.blockPlayer')}
@@ -168,7 +172,8 @@ function NotificationBell() {
                       </button>
                     )}
                   </div>
-                ))
+                  );
+                })
               )}
             </motion.div>
           </>

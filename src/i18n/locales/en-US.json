@@ -95,7 +95,10 @@
     "rankImprovedTitle": "You passed someone in the leaderboard! 🎉",
     "rankImprovedBody": "You moved from {{previousRank}} to {{newRank}} — keep it up and hold your place!",
     "inactivityTitle": "We missed you! 🏺",
-    "inactivityBody": "It's been two days... come back and continue your adventure in ancient Egypt"
+    "inactivityBody": "It's been two days... come back and continue your adventure in ancient Egypt",
+    "newMessageFrom": "New message from {{name}}",
+    "matchInviteFrom": "Match invite from {{name}}",
+    "matchInviteBody": "Tap to accept and start now"
   },
   "profile": {
     "shareText1": "Play Mesori and learn about ancient Egypt in a fun, interactive way! ",

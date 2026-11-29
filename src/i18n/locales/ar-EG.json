@@ -95,7 +95,10 @@
     "rankImprovedTitle": "تخطيت حد في الترتيب! 🎉",
     "rankImprovedBody": "طلعت من المركز {{previousRank}} للمركز {{newRank}} — كمّل كده وحافظ على مكانك!",
     "inactivityTitle": "وحشتنا! 🏺",
-    "inactivityBody": "يومين ولا لعبت... ارجع كمّل مغامرتك في مصر القديمة"
+    "inactivityBody": "يومين ولا لعبت... ارجع كمّل مغامرتك في مصر القديمة",
+    "newMessageFrom": "رسالة جديدة من {{name}}",
+    "matchInviteFrom": "دعوة مباراة من {{name}}",
+    "matchInviteBody": "اضغط للقبول والبدء فوراً"
   },
   "profile": {
     "shareText1": "بلعب ميسوري وبتعلّم عن تاريخ مصر القديمة بطريقة ممتعة وتفاعلية! ",
