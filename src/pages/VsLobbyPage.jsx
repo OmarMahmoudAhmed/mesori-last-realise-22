@@ -14,7 +14,7 @@ import Header      from '../components/layout/Header';
 import BottomNav   from '../components/layout/BottomNav';
 import { useApp }  from '../context/AppContext';
 import { supabase } from '../lib/supabaseClient';
-import { messageErrorTextAr } from '../lib/serverErrors';
+import { messageErrorText } from '../lib/serverErrors';
 
 function VsLobbyPage() {
   const { t } = useTranslation();
@@ -109,7 +109,7 @@ function VsLobbyPage() {
     const { matchId: invitedMatchId, error } = await inviteFriendlyMatch(opponentId);
     if (error) {
       console.error('❌ خطأ في الدعوة:', error);
-      setInviteError(messageErrorTextAr(error) || t('vsLobby.inviteError'));
+      setInviteError(messageErrorText(error, t) || t('vsLobby.inviteError'));
       return;
     }
     setInviteError('');

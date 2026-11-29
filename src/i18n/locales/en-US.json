@@ -87,7 +87,13 @@
     "now": "Just now",
     "minutes": "{{count}}m ago",
     "hours": "{{count}}h ago",
-    "days": "{{count}}d ago"
+    "days": "{{count}}d ago",
+    "rankOvertakenTitle": "Someone passed you in the leaderboard! 🏆",
+    "rankOvertakenBody": "Your rank dropped from {{previousRank}} to {{newRank}} — come back and take your place!",
+    "rankImprovedTitle": "You passed someone in the leaderboard! 🎉",
+    "rankImprovedBody": "You moved from {{previousRank}} to {{newRank}} — keep it up and hold your place!",
+    "inactivityTitle": "We missed you! 🏺",
+    "inactivityBody": "It's been two days... come back and continue your adventure in ancient Egypt"
   },
   "profile": {
     "shareText1": "Play Mesori and learn about ancient Egypt in a fun, interactive way! ",
@@ -319,5 +325,25 @@
     "contact": "Contact us",
     "portfolio": "Developer portfolio",
     "version": "Version 1.0"
+  },
+  "googleAuth": {
+    "cancelled": "Sign-in was cancelled.",
+    "noAccount": "No Google account was found on this device, or Google Play services are unavailable. Add a Google account and try again.",
+    "network": "There is a problem with your internet connection. Check your network and try again.",
+    "tokenRejected": "We couldn't verify your Google account. Try again or use email and password.",
+    "notConfigured": "Google sign-in isn't configured in this version. Use email and password.",
+    "unknown": "Google sign-in failed. Try again or use email and password."
+  },
+  "errors": {
+    "messageBlockedByMe": "You have blocked this player. Unblock them in Settings if you want to contact them.",
+    "messageUnavailable": "We can't deliver the message to this player.",
+    "rateLimited": "You sent too many messages. Wait a while and try again."
+  },
+  "messageFilter": {
+    "email": "an email address",
+    "link": "a link",
+    "phone": "a phone number",
+    "social": "a social media account",
+    "warning": "This message can't be sent because it contains {{type}}. Remove it to protect your privacy."
   }
 }

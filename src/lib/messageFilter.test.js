@@ -40,6 +40,9 @@ const CASES = [
   ['صفر، واحد، صفر، واحد، اتنين، تلاتة، اربعة، خمسة', 'phone'],
   ['zero one zero one two three four five', 'phone'],
   ['0a1b0c1d2e3f4g5h6i7j8k', 'phone'],
+  ['(555) 123-4567', 'phone'],
+  ['555.123.4567', 'phone'],
+  ['call 5551234567 now', 'phone'],
   // ── إيميلات ──
   ['mail me test.user@gmail.com', 'email'],
   ['ابعتلي على omar@x.io', 'email'],

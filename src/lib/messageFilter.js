@@ -56,6 +56,9 @@ const SOCIAL_RE = new RegExp(
 const PHONE_SEQ_RE = /[0-9](?:[^a-z0-9\u0621-\u064A\u0671-\u06D3]{0,3}[0-9]){7,}/;
 const PHONE_TOTAL_DIGITS = 11;
 
+/* أرقام أمريكية/دولية من 10 أرقام حتى لو متكتبة من غير فواصل */
+const US_PHONE_RE = /(^|[^0-9])(?:\+?1[-.\s]?)?\(?[2-9][0-9]{2}\)?[-.\s]?[2-9][0-9]{2}[-.\s]?[0-9]{4}([^0-9]|$)/;
+
 /* فك تمويه الفواصل: [نمط، استبدال] — بيتكرر لحد ما يثبت */
 const OBFUSCATION = [
   [/([a-z0-9])\s*(?:\(\s*dot\s*\)|\[\s*dot\s*\]|\{\s*dot\s*\}|\(\.\)|\[\.\]|\s(?:dot|نقطه)\s)\s*([a-z0-9])/g, '$1.$2'],
@@ -130,7 +133,7 @@ export function getSensitiveType(text) {
   if (SCHEME_RE.test(t) || DOMAIN_RE.test(t)) return 'link';
   if (HANDLE_RE.test(t) || SOCIAL_RE.test(t)) return 'social';
   const d = digitStream(text);
-  if (PHONE_SEQ_RE.test(d)) return 'phone';
+  if (PHONE_SEQ_RE.test(d) || US_PHONE_RE.test(d)) return 'phone';
   if ((d.match(/[0-9]/g) || []).length >= PHONE_TOTAL_DIGITS) return 'phone';
   return null;
 }
@@ -139,12 +142,27 @@ export function containsSensitiveData(text) {
   return getSensitiveType(text) !== null;
 }
 
+export const SENSITIVE_LABEL_KEYS = {
+  email: 'messageFilter.email',
+  link: 'messageFilter.link',
+  phone: 'messageFilter.phone',
+  social: 'messageFilter.social',
+};
+
+/* للتوافق مع الاختبارات القديمة؛ الواجهة تستخدم sensitiveWarning(type, t) */
 export const SENSITIVE_LABELS_AR = {
   email: 'بريد إلكتروني',
   link: 'رابط',
   phone: 'رقم هاتف',
   social: 'حساب تواصل اجتماعي',
 };
+
+export function sensitiveWarning(type, t) {
+  const labelKey = SENSITIVE_LABEL_KEYS[type];
+  return labelKey
+    ? t('messageFilter.warning', { type: t(labelKey) })
+    : null;
+}
 
 export function sensitiveWarningAr(type) {
   const label = SENSITIVE_LABELS_AR[type];

@@ -15,10 +15,10 @@ import { BadgeIcon } from '../shared/BadgeIcon';
 import { useApp } from '../../context/AppContext';
 import { supabase } from '../../lib/supabaseClient';import { fetchBadgeCatalog } from '../../i18n/content';
 
-import { getSensitiveType, sensitiveWarningAr, sensitiveTypeFromServerError } from '../../lib/messageFilter';
+import { getSensitiveType, sensitiveWarning, sensitiveTypeFromServerError } from '../../lib/messageFilter';
 import ReportModal from '../shared/ReportModal';
 import TermsConsentModal from '../shared/TermsConsentModal';
-import { messageErrorCode, MESSAGE_ERRORS_AR } from '../../lib/serverErrors';
+import { messageErrorCode, messageErrorText } from '../../lib/serverErrors';
 
 function PlayerProfileModal({ player, onClose }) {
   const { t } = useTranslation();
@@ -59,7 +59,7 @@ function PlayerProfileModal({ player, onClose }) {
 
   // فلتر الواجهة: بيمنع الإرسال لحظياً (السيرفر بيفحص تاني — migration 014)
   const sensitiveType = getSensitiveType(messageText);
-  const warningText = sensitiveWarningAr(sensitiveType || serverBlockType);
+  const warningText = sensitiveWarning(sensitiveType || serverBlockType, t);
   const canReport = !!session?.user?.id && session.user.id !== player.id;
 
   const handleBlock = async () => {
@@ -85,7 +85,7 @@ function PlayerProfileModal({ player, onClose }) {
       if (code === 'TERMS_NOT_ACCEPTED') {
         setShowTerms(true);
       } else if (code) {
-        setServerErrorText(MESSAGE_ERRORS_AR[code] || '');
+        setServerErrorText(messageErrorText(error, t) || '');
       } else {
         setServerBlockType(sensitiveTypeFromServerError(error));
       }

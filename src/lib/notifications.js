@@ -18,6 +18,7 @@
  * LocalNotifications.schedule لإرسال فعلي من السيرفر بدل المحلي.
  */
 
+import i18next from 'i18next';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { Capacitor } from '@capacitor/core';
 
@@ -50,8 +51,8 @@ export async function notifyRankOvertaken({ newRank, previousRank }) {
     await LocalNotifications.schedule({
       notifications: [{
         id: Date.now() % 1000000,
-        title: 'حد تخطاك في الترتيب! 🏆',
-        body: `نزل ترتيبك من المركز ${previousRank} للمركز ${newRank} — ارجع العب وخد مكانك تاني!`,
+        title: i18next.t('notifications.rankOvertakenTitle'),
+        body: i18next.t('notifications.rankOvertakenBody', { previousRank, newRank }),
         largeIcon: 'ic_notif_large',
         schedule: { at: new Date(Date.now() + 500) },
       }],
@@ -70,8 +71,8 @@ export async function notifyRankImproved({ newRank, previousRank }) {
     await LocalNotifications.schedule({
       notifications: [{
         id: Date.now() % 1000000,
-        title: 'تخطيت حد في الترتيب! 🎉',
-        body: `طلعت من المركز ${previousRank} للمركز ${newRank} — كمّل كده وحافظ على مكانك!`,
+        title: i18next.t('notifications.rankImprovedTitle'),
+        body: i18next.t('notifications.rankImprovedBody', { previousRank, newRank }),
         largeIcon: 'ic_notif_large',
         schedule: { at: new Date(Date.now() + 500) },
       }],
@@ -104,8 +105,8 @@ export async function scheduleInactivityReminder() {
     await LocalNotifications.schedule({
       notifications: [{
         id: INACTIVITY_REMINDER_ID,
-        title: 'وحشتنا! 🏺',
-        body: 'يومين ولا لعبت... ارجع كمّل مغامرتك في مصر القديمة',
+        title: i18next.t('notifications.inactivityTitle'),
+        body: i18next.t('notifications.inactivityBody'),
         largeIcon: 'ic_notif_large',
         schedule: { at: new Date(Date.now() + INACTIVITY_DELAY_MS) },
       }],

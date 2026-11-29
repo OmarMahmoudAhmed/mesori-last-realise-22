@@ -8,25 +8,26 @@
  *
  * ملاحظة أمنية: لا يُسجَّل الـ ID token ولا الـ nonce في أي مكان.
  */
+import i18next from 'i18next';
 import { Capacitor } from '@capacitor/core';
 import { SocialLogin } from '@capgo/capacitor-social-login';
 import { supabase } from './supabaseClient';
 
-/** رموز أخطاء داخلية → رسائل عربية ودّية */
-export const GOOGLE_AUTH_ERRORS = {
-  CANCELLED: 'تم إلغاء تسجيل الدخول.',
-  NO_ACCOUNT: 'مفيش حساب جوجل على الجهاز، أو خدمات Google Play غير متاحة. أضف حساب جوجل وجرّب تاني.',
-  NETWORK: 'مشكلة في الاتصال بالإنترنت. تأكد من الشبكة وجرّب تاني.',
-  TOKEN_REJECTED: 'تعذّر التحقق من حساب جوجل. جرب تاني أو استخدم البريد وكلمة المرور.',
-  NOT_CONFIGURED: 'تسجيل الدخول بجوجل غير مُهيّأ في هذه النسخة. استخدم البريد وكلمة المرور.',
-  UNKNOWN: 'فشل تسجيل الدخول بجوجل. جرب تاني أو استخدم البريد وكلمة المرور.',
+/** رموز أخطاء داخلية → مفاتيح ترجمة تُقرأ باللغة الحالية */
+export const GOOGLE_AUTH_ERROR_KEYS = {
+  CANCELLED: 'googleAuth.cancelled',
+  NO_ACCOUNT: 'googleAuth.noAccount',
+  NETWORK: 'googleAuth.network',
+  TOKEN_REJECTED: 'googleAuth.tokenRejected',
+  NOT_CONFIGURED: 'googleAuth.notConfigured',
+  UNKNOWN: 'googleAuth.unknown',
 };
 
 export class GoogleAuthError extends Error {
   constructor(code) {
-    super(GOOGLE_AUTH_ERRORS[code] || GOOGLE_AUTH_ERRORS.UNKNOWN);
+    super(i18next.t(GOOGLE_AUTH_ERROR_KEYS[code] || GOOGLE_AUTH_ERROR_KEYS.UNKNOWN));
     this.name = 'GoogleAuthError';
-    this.code = code in GOOGLE_AUTH_ERRORS ? code : 'UNKNOWN';
+    this.code = code in GOOGLE_AUTH_ERROR_KEYS ? code : 'UNKNOWN';
   }
 }
 
