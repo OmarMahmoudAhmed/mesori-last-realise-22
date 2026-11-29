@@ -29,6 +29,10 @@ export const CONTACT_INFO_CODES = [
   'CONTACT_INFO_SOCIAL',
 ];
 
+export const ACCOUNT_ERROR_CODES = [
+  'BLOCK_SELF',
+];
+
 export const REPORT_ERROR_CODES = [
   'REPORT_SELF',
   'REPORT_INVALID_REASON',
@@ -40,6 +44,7 @@ export const REPORT_ERROR_CODES = [
 export const SERVER_ERROR_CODES = [
   ...MESSAGE_ERROR_CODES,
   ...CONTACT_INFO_CODES,
+  ...ACCOUNT_ERROR_CODES,
   ...REPORT_ERROR_CODES,
 ];
 
@@ -51,6 +56,7 @@ const LEGACY_MESSAGES = [
   ['الرسالة طويلة', 'MESSAGE_TOO_LONG'],
   ['اللاعب غير موجود', 'USER_NOT_FOUND'],
   ['مينفعش تدعو نفسك', 'INVITE_SELF'],
+  ['مينفعش تحظر نفسك', 'BLOCK_SELF'],
   ['مينفعش تبلّغ عن نفسك', 'REPORT_SELF'],
   ['سبب البلاغ غير صالح', 'REPORT_INVALID_REASON'],
   ['وصلت للحد اليومي من البلاغات', 'REPORT_DAILY_LIMIT'],

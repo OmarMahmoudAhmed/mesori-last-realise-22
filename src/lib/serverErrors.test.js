@@ -45,6 +45,7 @@ describe('serverErrors — stable server codes', () => {
     expect(serverErrorCode(new Error('الرسالة فارغة'))).toBe('MESSAGE_EMPTY');
     expect(serverErrorCode(new Error('الرسالة طويلة'))).toBe('MESSAGE_TOO_LONG');
     expect(serverErrorCode(new Error('اللاعب غير موجود'))).toBe('USER_NOT_FOUND');
+    expect(serverErrorCode(new Error('مينفعش تحظر نفسك'))).toBe('BLOCK_SELF');
     expect(serverErrorCode(new Error('وصلت للحد اليومي من البلاغات، حاول بكرة'))).toBe('REPORT_DAILY_LIMIT');
   });
 

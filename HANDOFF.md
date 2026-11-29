@@ -11,8 +11,9 @@ Arabic summary (ملخص): المشروع بقى بيدعم لغات متعدد�
 - Project Supabase id: `nblmltwjkqlcixguiioq`. Migrations **001–023 are applied**. The user applied
   022 and 023 live and verified that anonymous `report_user`, `send_message` and
   `invite_friendly_match` calls all return `AUTH_REQUIRED`; the four notification i18n columns exist
-  and no old rows needed backfilling.
-- Tests: `npx vitest run` → 153 pass, 3 fail. The 3 failures are pre-existing age-gate tests in
+  and no old rows needed backfilling. Migration **024 is written but NOT applied** (apply it when
+  DB changes are approved).
+- Tests: `npx vitest run` → 153 pass, 3 fail (unchanged by batch 19). The 3 failures are pre-existing age-gate tests in
   `src/core-flows.test.jsx` (5s timeouts). They were failing before any i18n work. Do not "fix" them as part of i18n.
 - Build: `npx vite build` passes.
 - After pulling on a machine with Android: run `npx cap sync android` once (registers `@capacitor/device`).
@@ -32,8 +33,10 @@ Arabic summary (ملخص): المشروع بقى بيدعم لغات متعدد�
   stable `send_message` / `invite_friendly_match` codes
 - `cc2d1e8`: phase 7 batch 18 — localized avatar labels (`avatar.*`)
 - `4737450`: docs — this handoff + batch helper `i18n_util.py`
-- `HEAD`: phase 5 client reconciliation — `serverErrorText()` with code-named `errors.<CODE>` keys,
+- `68fddf3`: phase 5 client reconciliation — `serverErrorText()` with code-named `errors.<CODE>` keys,
   three call sites switched, four contact-info codes, tests + handoff status after live migrations
+- `7236fdc`: docs — mark avatar cleanup as done
+- `HEAD`: phase 5 batch 19 — migration 024 (account/blocks/terms/search stable codes) + `BLOCK_SELF`
 
 ## 3. Architecture (what exists and how it works)
 
@@ -47,7 +50,7 @@ Arabic summary (ملخص): المشروع بقى بيدعم لغات متعدد�
 - `src/i18n/deviceLanguages.js`: Capacitor `Device.getLanguageTag()` (1s timeout) + `navigator.languages`.
 - `src/i18n/index.js`: `initI18n()` (called in `main.jsx` before render), `loadLanguage()` (lazy JSON import),
   `setLanguage(code)` (throws if not ready), `applyDocumentLanguage()` (sets `<html lang dir>`).
-- `src/i18n/locales/ar-EG.json`, `en-US.json`: nested JSON, same key set (currently 312 keys each).
+- `src/i18n/locales/ar-EG.json`, `en-US.json`: nested JSON, same key set (currently 313 keys each).
 - `src/lib/serverErrors.js`: `serverErrorText(error, t?)` maps every stable server code to
   `errors.<CODE>` (`t` defaults to the global i18next instance). `messageErrorText`,
   `messageErrorTextAr`, `reportErrorText`, `messageErrorCode` and `reportErrorKey` remain as
@@ -101,7 +104,7 @@ const { t } = useTranslation();
 ### A. Finish phase 4 — DONE (batches 10–15)
 All user-visible UI strings are keyed. Remaining Arabic is comments/console logs, legal modals (phase 6),
 intentional `messageFilter` rules/fallbacks, and legacy server-error fallbacks.
-Key check (section 6): no missing keys in either locale; 312 keys per locale.
+Key check (section 6): no missing keys in either locale; 313 keys per locale.
 
 ### B. Phase 5 — error codes / server notifications — core done
 - Migration `022_report_error_codes.sql`: `report_user()` raises stable codes
@@ -111,7 +114,7 @@ Key check (section 6): no missing keys in either locale; 312 keys per locale.
 - Migration `023_notification_i18n_keys.sql`: adds `title_key/title_params/body_key/body_params`,
   backfills old message/match-invite rows, and redefines `send_message` / `invite_friendly_match`
   with stable codes plus i18n keys. `NotificationBell.jsx` reads them through `notificationText.js`.
-- Client reconciliation (this batch): `ReportModal`, `VsLobbyPage` and `PlayerProfileModal` now call
+- Client reconciliation (batch 18): `ReportModal`, `VsLobbyPage` and `PlayerProfileModal` now call
   `serverErrorText()`; `PlayerProfileModal` keeps the `TERMS_NOT_ACCEPTED` terms-modal branch and uses
   `serverErrorCode()` for it. All four `CONTACT_INFO_EMAIL|LINK|PHONE|SOCIAL` codes are localized to
   the same wording the client filter already used, so Arabic output is unchanged. Error keys were
@@ -122,12 +125,18 @@ Key check (section 6): no missing keys in either locale; 312 keys per locale.
 - Both migrations are **applied live** (see section 1). The external sandbox patch
   (`0b5fce3`, 9 files) was not available locally, so its semantics were reconstructed here on top
   of `4737450`; the two migrations were already in this branch from batches 16/17.
-- Still optional / lower priority: **18 live functions still raise Arabic text**, e.g. `block_user`,
-  `submit_match_answer`, `submit_quiz_answer`, `search_users_by_username`, `accept_terms`,
-  `list_blocked_users`, `track_share`, `forfeit_abandoned_match`, `get_match_question`,
-  `get_current_match_state`. Same recipe: new migration with `CREATE OR REPLACE`, stable codes,
-  then add `errors.<CODE>` keys. The client does not parse those texts today, so they only surface
-  as raw Arabic while `en-US` is hidden.
+- Migration `024_account_errors_stable_codes.sql` (batch 19, **not applied yet**): `accept_terms`,
+  `block_user`, `unblock_user`, `list_blocked_users` and `search_users_by_username` now raise
+  `AUTH_REQUIRED`, `BLOCK_SELF` or `USER_NOT_FOUND` instead of Arabic text. Logic unchanged.
+  `BLOCK_SELF` added to `serverErrors.js` + both locales. All five call sites already showed generic
+  localized errors, so the UI does not change.
+- Still optional / lower priority: the latest-definition scan now finds **12 functions still raising
+  Arabic text**: `accept_friendly_match`, `decline_friendly_match`, `find_or_create_match`,
+  `forfeit_abandoned_match`, `get_current_match_state`, `get_match_question`,
+  `record_stage_progress`, `request_bot_match`, `submit_bot_answer`, `submit_match_answer`,
+  `submit_quiz_answer`, `track_share`. Same recipe: new migration with `CREATE OR REPLACE`, stable
+  codes, then add `errors.<CODE>` keys. The client does not parse those texts today, so they only
+  surface as raw Arabic while `en-US` is hidden.
 
 ### C. Phase 6 — legal and filter (needs human/lawyer)
 - `src/lib/legal.js`, `LegalModal.jsx`, `TermsConsentModal.jsx`: English US terms and privacy policy must be written and reviewed

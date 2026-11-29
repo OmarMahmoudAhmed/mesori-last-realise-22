@@ -359,6 +359,7 @@
     "MESSAGE_UNAVAILABLE": "We can't deliver the message to this player.",
     "RATE_LIMITED": "You sent too many messages. Wait a while and try again.",
     "INVITE_SELF": "You can't invite yourself",
+    "BLOCK_SELF": "You can't block yourself",
     "CONTACT_INFO_EMAIL": "This message can't be sent because it contains an email address. Remove it to protect your privacy.",
     "CONTACT_INFO_LINK": "This message can't be sent because it contains a link. Remove it to protect your privacy.",
     "CONTACT_INFO_PHONE": "This message can't be sent because it contains a phone number. Remove it to protect your privacy.",
