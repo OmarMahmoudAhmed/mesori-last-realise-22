@@ -12,7 +12,9 @@ Arabic summary (ملخص): المشروع بقى بيدعم لغات متعدد�
   022 and 023 live and verified that anonymous `report_user`, `send_message` and
   `invite_friendly_match` calls all return `AUTH_REQUIRED`; the four notification i18n columns exist
   and no old rows needed backfilling. The user then applied 024, 025 and 026 in order.
-  **Migration `027_translation_table_grants.sql` is written but NOT applied yet** (see §5, live bug).
+  The user then applied **027** live; re-verified in the browser: `get_content` → HTTP 200
+  (5 levels / 25 stages / 5 badges), all four `*_translations` tables readable as anon,
+  and **no console errors or warnings** (the `❌ خطأ غير متوقع في تحميل المستويات` fallback is gone).
 - Tests: `npx vitest run` → **157 pass, 0 fail** (9 test files).
 - Build: `npx vite build` passes.
 - After pulling on a machine with Android: run `npx cap sync android` once (registers `@capacitor/device`).
@@ -40,9 +42,10 @@ Arabic summary (ملخص): المشروع بقى بيدعم لغات متعدد�
   `BOT_TOO_EARLY`, `NO_BOTS_AVAILABLE`
 - `3119243`: phase 5 batch 21 — migration 026 (gameplay stable codes); all latest-definition Arabic
   `RAISE EXCEPTION` texts are now stable codes
-- `HEAD`: docs — mark migrations 024–026 applied live
+- `62c46b7`: docs — mark migrations 024–026 applied live
 - `7e445a7`: test — mock `./lib/platform` as native in `src/core-flows.test.jsx` (fixes the 3 age-gate failures)
-- `HEAD`: fix(live bug) — migration 027: SELECT grants on the four `*_translations` tables (see §5)
+- `fb6ebe1`: fix(live bug) — migration 027: SELECT grants on the four `*_translations` tables (see §5)
+- `HEAD`: docs — mark migration 027 applied and verified live (`get_content` → 200, clean console)
 
 ## 3. Architecture (what exists and how it works)
 
@@ -150,7 +153,7 @@ Key check (section 6): no missing keys in either locale; 324 keys per locale.
   with legacy Arabic mappings kept in `serverErrors.js` during rollout. The latest-definition scan
   now finds **0 functions raising Arabic text**. All client call sites already show generic localized
   errors, so the UI is unchanged.
-- Migration `027_translation_table_grants.sql` (batch 22, **NOT applied yet**): live browser smoke test
+- Migration `027_translation_table_grants.sql` (batch 22, **applied live + verified in the browser**): live browser smoke test
   found `get_content` failing for anon with `42501 permission denied for table level_translations`
   (HTTP 401). Root cause: the four `*_translations` tables never got a table-level `GRANT SELECT`,
   and PostgREST needs a GRANT in addition to RLS (same lesson as `levels`/`stages`/`questions` in 001).
@@ -192,10 +195,7 @@ Key check (section 6): no missing keys in either locale; 324 keys per locale.
 
 ## 5. Known issues / risks
 
-- **Migration 027 is written but not applied.** Run
-  `supabase/migrations/027_translation_table_grants.sql` on the live project, then reload the app and
-  confirm `get_content` returns 200 (no `❌ خطأ غير متوقع في تحميل المستويات` in the console).
-  This is the only thing currently broken at runtime.
+- ~~Migration 027 not applied~~ — **done and verified live** (`get_content` → 200, no console errors).
 - The 3 age-gate tests in `src/core-flows.test.jsx` are fixed test-only in `7e445a7`: `App.jsx` skips
   the gate when `!isNative()` (added in `ebac4b5` for the web/PWA), so the tests now mock
   `./lib/platform` as native to exercise the Android path. Product behavior unchanged.
