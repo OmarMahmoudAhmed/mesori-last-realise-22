@@ -201,5 +201,31 @@
     "pointsPossible": "points possible",
     "quizzes": "Quizzes",
     "start": "Start"
+  },
+  "auth": {
+    "genericError": "Something went wrong. Please try again.",
+    "errors": {
+      "invalidCredentials": "Wrong email or password",
+      "alreadyRegistered": "An account already exists with this email",
+      "passwordTooShort": "Password must be at least 6 characters",
+      "invalidEmail": "Invalid email address",
+      "missingCredentials": "Please enter your email and password",
+      "missingFields": "Please fill in all fields",
+      "passwordMismatch": "Passwords do not match"
+    },
+    "info": {
+      "accountCreated": "Account created! Open your email and tap the activation link so you can sign in."
+    },
+    "fields": {
+      "email": "Email",
+      "password": "Password",
+      "fullName": "Full name",
+      "confirmPassword": "Confirm password"
+    },
+    "forgotPassword": "Forgot password?",
+    "signingIn": "Signing in...",
+    "creatingAccount": "Creating account...",
+    "startJourney": "Start your journey",
+    "createAccount": "Create account"
   }
 }

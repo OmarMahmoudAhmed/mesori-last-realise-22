@@ -201,5 +201,31 @@
     "pointsPossible": "نقطة ممكنة",
     "quizzes": "اختبارات",
     "start": "ابدأ"
+  },
+  "auth": {
+    "genericError": "حصلت مشكلة، حاول تاني",
+    "errors": {
+      "invalidCredentials": "البريد الإلكتروني أو كلمة المرور غلط",
+      "alreadyRegistered": "في حساب مسجّل بالفعل بهذا البريد",
+      "passwordTooShort": "كلمة المرور لازم تكون 6 حروف على الأقل",
+      "invalidEmail": "صيغة البريد الإلكتروني غير صحيحة",
+      "missingCredentials": "من فضلك اكتب البريد الإلكتروني وكلمة المرور",
+      "missingFields": "من فضلك املأ كل الحقول",
+      "passwordMismatch": "كلمة المرور وتأكيدها مش متطابقين"
+    },
+    "info": {
+      "accountCreated": "تم إنشاء الحساب! افتح بريدك الإلكتروني واضغط رابط التفعيل عشان تقدر تسجّل دخول."
+    },
+    "fields": {
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "fullName": "الاسم بالكامل",
+      "confirmPassword": "تأكيد كلمة المرور"
+    },
+    "forgotPassword": "نسيت كلمة المرور؟",
+    "signingIn": "جاري الدخول...",
+    "creatingAccount": "جاري إنشاء الحساب...",
+    "startJourney": "ابدأ الرحلة",
+    "createAccount": "إنشاء الحساب"
   }
 }

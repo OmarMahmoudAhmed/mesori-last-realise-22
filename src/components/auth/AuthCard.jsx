@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiMail, FiLock, FiUser } from 'react-icons/fi';
 import InputField, { fieldVariants } from './InputField';
@@ -26,6 +27,7 @@ const formTransition = {
  * Dashboard، وده خارج نطاق هذه المهمة.
  */
 const AuthCard = ({ activeTab }) => {
+  const { t } = useTranslation();
   const { signIn, signUp } = useApp();
 
   const [loginData, setLoginData] = useState({ email: '', password: '' });
@@ -52,11 +54,11 @@ const AuthCard = ({ activeTab }) => {
 
   /* رسائل خطأ Supabase تيجي بالإنجليزي — نترجم الشائع منها فقط */
   const translateAuthError = (message) => {
-    if (!message) return 'حصلت مشكلة، حاول تاني';
-    if (message.includes('Invalid login credentials')) return 'البريد الإلكتروني أو كلمة المرور غلط';
-    if (message.includes('User already registered')) return 'في حساب مسجّل بالفعل بهذا البريد';
-    if (message.includes('Password should be at least')) return 'كلمة المرور لازم تكون 6 حروف على الأقل';
-    if (message.includes('Unable to validate email')) return 'صيغة البريد الإلكتروني غير صحيحة';
+    if (!message) return t('auth.genericError');
+    if (message.includes('Invalid login credentials')) return t('auth.errors.invalidCredentials');
+    if (message.includes('User already registered')) return t('auth.errors.alreadyRegistered');
+    if (message.includes('Password should be at least')) return t('auth.errors.passwordTooShort');
+    if (message.includes('Unable to validate email')) return t('auth.errors.invalidEmail');
     return message;
   };
 
@@ -66,7 +68,7 @@ const AuthCard = ({ activeTab }) => {
     setInfoMessage('');
 
     if (!loginData.email || !loginData.password) {
-      setError('من فضلك اكتب البريد الإلكتروني وكلمة المرور');
+      setError(t('auth.errors.missingCredentials'));
       return;
     }
 
@@ -87,15 +89,15 @@ const AuthCard = ({ activeTab }) => {
     setInfoMessage('');
 
     if (!signupData.name.trim() || !signupData.email || !signupData.password) {
-      setError('من فضلك املأ كل الحقول');
+      setError(t('auth.errors.missingFields'));
       return;
     }
     if (signupData.password.length < 6) {
-      setError('كلمة المرور لازم تكون 6 حروف على الأقل');
+      setError(t('auth.errors.passwordTooShort'));
       return;
     }
     if (signupData.password !== signupData.confirmPassword) {
-      setError('كلمة المرور وتأكيدها مش متطابقين');
+      setError(t('auth.errors.passwordMismatch'));
       return;
     }
 
@@ -110,7 +112,7 @@ const AuthCard = ({ activeTab }) => {
     if (signUpError) {
       setError(translateAuthError(signUpError.message));
     } else if (needsEmailConfirmation) {
-      setInfoMessage('تم إنشاء الحساب! افتح بريدك الإلكتروني واضغط رابط التفعيل عشان تقدر تسجّل دخول.');
+      setInfoMessage(t('auth.info.accountCreated'));
     }
     // لو نجح وفيه جلسة نشطة فوراً: onAuthStateChange في AppContext
     // هيحدّث session تلقائياً، وApp.jsx هينقل المستخدم للصفحة المناسبة
@@ -153,26 +155,26 @@ const AuthCard = ({ activeTab }) => {
               icon={FiMail}
               type="email"
               name="email"
-              placeholder="البريد الإلكتروني"
+              placeholder={t('auth.fields.email')}
               value={loginData.email}
               onChange={handleLoginChange}
             />
             <InputField
               icon={FiLock}
               name="password"
-              placeholder="كلمة المرور"
+              placeholder={t('auth.fields.password')}
               value={loginData.password}
               onChange={handleLoginChange}
               showToggle
             />
 
             <motion.button type="button" className="auth-card__forgot" variants={fieldVariants}>
-              نسيت كلمة المرور؟
+              {t('auth.forgotPassword')}
             </motion.button>
 
             <motion.div className="auth-card__submit-wrap" variants={fieldVariants}>
               <GoldenButton type="submit" disabled={submitting}>
-                {submitting ? 'جاري الدخول...' : 'ابدأ الرحلة'}
+                {submitting ? t('auth.signingIn') : t('auth.startJourney')}
               </GoldenButton>
             </motion.div>
           </motion.form>
@@ -189,7 +191,7 @@ const AuthCard = ({ activeTab }) => {
             <InputField
               icon={FiUser}
               name="name"
-              placeholder="الاسم بالكامل"
+              placeholder={t('auth.fields.fullName')}
               value={signupData.name}
               onChange={handleSignupChange}
             />
@@ -197,14 +199,14 @@ const AuthCard = ({ activeTab }) => {
               icon={FiMail}
               type="email"
               name="email"
-              placeholder="البريد الإلكتروني"
+              placeholder={t('auth.fields.email')}
               value={signupData.email}
               onChange={handleSignupChange}
             />
             <InputField
               icon={FiLock}
               name="password"
-              placeholder="كلمة المرور"
+              placeholder={t('auth.fields.password')}
               value={signupData.password}
               onChange={handleSignupChange}
               showToggle
@@ -212,7 +214,7 @@ const AuthCard = ({ activeTab }) => {
             <InputField
               icon={FiLock}
               name="confirmPassword"
-              placeholder="تأكيد كلمة المرور"
+              placeholder={t('auth.fields.confirmPassword')}
               value={signupData.confirmPassword}
               onChange={handleSignupChange}
               showToggle
@@ -220,7 +222,7 @@ const AuthCard = ({ activeTab }) => {
 
             <motion.div className="auth-card__submit-wrap" variants={fieldVariants}>
               <GoldenButton type="submit" disabled={submitting}>
-                {submitting ? 'جاري إنشاء الحساب...' : 'إنشاء الحساب'}
+                {submitting ? t('auth.creatingAccount') : t('auth.createAccount')}
               </GoldenButton>
             </motion.div>
           </motion.form>
