@@ -2,10 +2,12 @@
  * بوابة السن: بتظهر قبل شاشة الدخول لأي مستخدم مش مسجّل. السؤال محايد
  * ("كم عمرك؟") ومفيهوش أي تلميح للحد الأدنى. راجع src/lib/ageGate.js.
  */
+import { useTranslation } from 'react-i18next';
 import React, { useState } from 'react';
 import { evaluateAge, markAgeGatePassed, markDeviceAgeBlocked } from '../../lib/ageGate';
 
 function AgeGate({ onPassed, onBlocked }) {
+  const { t } = useTranslation();
   const [age, setAge] = useState('');
   const [error, setError] = useState('');
 
@@ -13,7 +15,7 @@ function AgeGate({ onPassed, onBlocked }) {
     e.preventDefault();
     const result = evaluateAge(age);
     if (result === 'invalid') {
-      setError('من فضلك اكتب عمرك بالأرقام');
+      setError(t('ageGate.errorNumeric'));
       return;
     }
     if (result === 'under') {
@@ -38,8 +40,8 @@ function AgeGate({ onPassed, onBlocked }) {
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
           <div className="text-5xl mb-3">🏺</div>
-          <h1 className="text-2xl font-black mb-2" style={{ color: '#F4E2BC' }}>أهلاً بيك في ميسوري</h1>
-          <p className="text-sm" style={{ color: '#D9C089' }}>قبل ما نكمّل، محتاجين نعرف عمرك</p>
+          <h1 className="text-2xl font-black mb-2" style={{ color: '#F4E2BC' }}>{t('ageGate.welcome')}</h1>
+          <p className="text-sm" style={{ color: '#D9C089' }}>{t('ageGate.intro')}</p>
         </div>
 
         <form
@@ -47,13 +49,13 @@ function AgeGate({ onPassed, onBlocked }) {
           className="rounded-3xl p-6"
           style={{ backgroundColor: '#FDF3E3', border: '1px solid rgba(200,146,42,0.25)' }}
         >
-          <label className="block font-bold text-sm mb-2" style={{ color: '#3D2B1F' }}>كم عمرك؟</label>
+          <label className="block font-bold text-sm mb-2" style={{ color: '#3D2B1F' }}>{t('ageGate.question')}</label>
           <input
             type="number"
             inputMode="numeric"
             value={age}
             onChange={(e) => { setAge(e.target.value); setError(''); }}
-            placeholder="اكتب عمرك"
+            placeholder={t('ageGate.placeholder')}
             className="w-full px-4 py-3 rounded-xl text-sm font-semibold outline-none mb-4"
             style={{ backgroundColor: '#FFFFFF', border: '1px solid rgba(200,146,42,0.3)', color: '#3D2B1F' }}
           />
@@ -65,7 +67,7 @@ function AgeGate({ onPassed, onBlocked }) {
             className="w-full py-3.5 rounded-2xl font-bold text-white press-effect no-tap-highlight"
             style={{ backgroundColor: '#C8922A' }}
           >
-            متابعة
+            {t('common.continue')}
           </button>
         </form>
       </div>

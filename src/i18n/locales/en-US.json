@@ -1,5 +1,52 @@
 {
   "app": {
     "name": "Mesori"
+  },
+  "ageGate": {
+    "errorNumeric": "Please enter your age in numbers",
+    "welcome": "Welcome to Mesori",
+    "intro": "Before we continue, we need to know your age",
+    "question": "How old are you?",
+    "placeholder": "Enter your age"
+  },
+  "common": {
+    "continue": "Continue",
+    "retry": "Try again",
+    "close": "Close",
+    "loading": "Loading...",
+    "cancel": "Cancel"
+  },
+  "ageBlocked": {
+    "title": "Sorry, Mesori is not available to you right now",
+    "body": "We can't create an account for you at this time. Thank you for understanding.",
+    "removing": "Removing your data…"
+  },
+  "blockedUsers": {
+    "loadError": "Something went wrong while loading the list",
+    "unblockError": "Couldn't unblock. Please try again",
+    "title": "Blocked players",
+    "empty": "No blocked players",
+    "unblock": "Unblock"
+  },
+  "report": {
+    "genericError": "Something went wrong. Please try again.",
+    "title": "Report",
+    "thanksTitle": "We received your report",
+    "thanksBody": "Thank you for helping keep Mesori a safe place. We will review your report.",
+    "thisMessage": "Report this message",
+    "chooseReason": "Choose a reason:",
+    "reasonGroup": "Report reason",
+    "details": "Additional details (optional)",
+    "sending": "Sending...",
+    "reasons": {
+      "harassment": "Harassment, bullying or threats",
+      "inappropriate": "Inappropriate content",
+      "spam": "Spam",
+      "personalInfo": "Asking for or sharing personal information",
+      "other": "Another reason"
+    },
+    "defaultPlayer": "this player",
+    "playerName": "Report {{name}}",
+    "send": "Send report"
   }
 }
