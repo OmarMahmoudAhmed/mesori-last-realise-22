@@ -46,6 +46,9 @@ describe('serverErrors — stable server codes', () => {
     expect(serverErrorCode(new Error('الرسالة طويلة'))).toBe('MESSAGE_TOO_LONG');
     expect(serverErrorCode(new Error('اللاعب غير موجود'))).toBe('USER_NOT_FOUND');
     expect(serverErrorCode(new Error('مينفعش تحظر نفسك'))).toBe('BLOCK_SELF');
+    expect(serverErrorCode(new Error('الدعوة دي مش موجودة أو مش ليك أو اتقبلت/اتلغت قبل كده'))).toBe('INVITE_NOT_FOUND');
+    expect(serverErrorCode(new Error('لسه بدري على تفعيل البوت'))).toBe('BOT_TOO_EARLY');
+    expect(serverErrorCode(new Error('مفيش حسابات بوت متاحة — شغّل scripts/seed-bots.js الأول'))).toBe('NO_BOTS_AVAILABLE');
     expect(serverErrorCode(new Error('وصلت للحد اليومي من البلاغات، حاول بكرة'))).toBe('REPORT_DAILY_LIMIT');
   });
 

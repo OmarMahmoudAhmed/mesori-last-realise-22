@@ -33,6 +33,12 @@ export const ACCOUNT_ERROR_CODES = [
   'BLOCK_SELF',
 ];
 
+export const VS_ERROR_CODES = [
+  'INVITE_NOT_FOUND',
+  'BOT_TOO_EARLY',
+  'NO_BOTS_AVAILABLE',
+];
+
 export const REPORT_ERROR_CODES = [
   'REPORT_SELF',
   'REPORT_INVALID_REASON',
@@ -45,6 +51,7 @@ export const SERVER_ERROR_CODES = [
   ...MESSAGE_ERROR_CODES,
   ...CONTACT_INFO_CODES,
   ...ACCOUNT_ERROR_CODES,
+  ...VS_ERROR_CODES,
   ...REPORT_ERROR_CODES,
 ];
 
@@ -57,6 +64,9 @@ const LEGACY_MESSAGES = [
   ['اللاعب غير موجود', 'USER_NOT_FOUND'],
   ['مينفعش تدعو نفسك', 'INVITE_SELF'],
   ['مينفعش تحظر نفسك', 'BLOCK_SELF'],
+  ['الدعوة دي مش موجودة أو مش ليك', 'INVITE_NOT_FOUND'],
+  ['لسه بدري على تفعيل البوت', 'BOT_TOO_EARLY'],
+  ['مفيش حسابات بوت متاحة', 'NO_BOTS_AVAILABLE'],
   ['مينفعش تبلّغ عن نفسك', 'REPORT_SELF'],
   ['سبب البلاغ غير صالح', 'REPORT_INVALID_REASON'],
   ['وصلت للحد اليومي من البلاغات', 'REPORT_DAILY_LIMIT'],

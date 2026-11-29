@@ -6,14 +6,14 @@ Arabic summary (ملخص): المشروع بقى بيدعم لغات متعدد�
 
 ## 1. Where things are
 
-- Repo: `repo/` (git, branch `i18n/infrastructure`, base `main`). Last commit: `HEAD` (this reconciliation batch; see `git log -1`).
+- Repo: `repo/` (git, branch `i18n/infrastructure`, base `main`). Last commit: `HEAD` (see `git log -1`).
 - The repo has NO push credentials in the sandbox. The user pushes from their machine.
 - Project Supabase id: `nblmltwjkqlcixguiioq`. Migrations **001–023 are applied**. The user applied
   022 and 023 live and verified that anonymous `report_user`, `send_message` and
   `invite_friendly_match` calls all return `AUTH_REQUIRED`; the four notification i18n columns exist
-  and no old rows needed backfilling. Migration **024 is written but NOT applied** (apply it when
-  DB changes are approved).
-- Tests: `npx vitest run` → 153 pass, 3 fail (unchanged by batch 19). The 3 failures are pre-existing age-gate tests in
+  and no old rows needed backfilling. Migrations **024 and 025 are written but NOT applied** (apply
+  them together when DB changes are approved).
+- Tests: `npx vitest run` → 153 pass, 3 fail (unchanged by batches 19–20). The 3 failures are pre-existing age-gate tests in
   `src/core-flows.test.jsx` (5s timeouts). They were failing before any i18n work. Do not "fix" them as part of i18n.
 - Build: `npx vite build` passes.
 - After pulling on a machine with Android: run `npx cap sync android` once (registers `@capacitor/device`).
@@ -36,7 +36,9 @@ Arabic summary (ملخص): المشروع بقى بيدعم لغات متعدد�
 - `68fddf3`: phase 5 client reconciliation — `serverErrorText()` with code-named `errors.<CODE>` keys,
   three call sites switched, four contact-info codes, tests + handoff status after live migrations
 - `7236fdc`: docs — mark avatar cleanup as done
-- `HEAD`: phase 5 batch 19 — migration 024 (account/blocks/terms/search stable codes) + `BLOCK_SELF`
+- `9eda561`: phase 5 batch 19 — migration 024 (account/blocks/terms/search stable codes) + `BLOCK_SELF`
+- `HEAD`: phase 5 batch 20 — migration 025 (VS matchmaking stable codes) + `INVITE_NOT_FOUND`,
+  `BOT_TOO_EARLY`, `NO_BOTS_AVAILABLE`
 
 ## 3. Architecture (what exists and how it works)
 
@@ -50,7 +52,7 @@ Arabic summary (ملخص): المشروع بقى بيدعم لغات متعدد�
 - `src/i18n/deviceLanguages.js`: Capacitor `Device.getLanguageTag()` (1s timeout) + `navigator.languages`.
 - `src/i18n/index.js`: `initI18n()` (called in `main.jsx` before render), `loadLanguage()` (lazy JSON import),
   `setLanguage(code)` (throws if not ready), `applyDocumentLanguage()` (sets `<html lang dir>`).
-- `src/i18n/locales/ar-EG.json`, `en-US.json`: nested JSON, same key set (currently 313 keys each).
+- `src/i18n/locales/ar-EG.json`, `en-US.json`: nested JSON, same key set (currently 316 keys each).
 - `src/lib/serverErrors.js`: `serverErrorText(error, t?)` maps every stable server code to
   `errors.<CODE>` (`t` defaults to the global i18next instance). `messageErrorText`,
   `messageErrorTextAr`, `reportErrorText`, `messageErrorCode` and `reportErrorKey` remain as
@@ -104,7 +106,7 @@ const { t } = useTranslation();
 ### A. Finish phase 4 — DONE (batches 10–15)
 All user-visible UI strings are keyed. Remaining Arabic is comments/console logs, legal modals (phase 6),
 intentional `messageFilter` rules/fallbacks, and legacy server-error fallbacks.
-Key check (section 6): no missing keys in either locale; 313 keys per locale.
+Key check (section 6): no missing keys in either locale; 316 keys per locale.
 
 ### B. Phase 5 — error codes / server notifications — core done
 - Migration `022_report_error_codes.sql`: `report_user()` raises stable codes
@@ -130,13 +132,17 @@ Key check (section 6): no missing keys in either locale; 313 keys per locale.
   `AUTH_REQUIRED`, `BLOCK_SELF` or `USER_NOT_FOUND` instead of Arabic text. Logic unchanged.
   `BLOCK_SELF` added to `serverErrors.js` + both locales. All five call sites already showed generic
   localized errors, so the UI does not change.
-- Still optional / lower priority: the latest-definition scan now finds **12 functions still raising
-  Arabic text**: `accept_friendly_match`, `decline_friendly_match`, `find_or_create_match`,
-  `forfeit_abandoned_match`, `get_current_match_state`, `get_match_question`,
-  `record_stage_progress`, `request_bot_match`, `submit_bot_answer`, `submit_match_answer`,
-  `submit_quiz_answer`, `track_share`. Same recipe: new migration with `CREATE OR REPLACE`, stable
-  codes, then add `errors.<CODE>` keys. The client does not parse those texts today, so they only
-  surface as raw Arabic while `en-US` is hidden.
+- Migration `025_vs_matchmaking_stable_codes.sql` (batch 20, **not applied yet**):
+  `accept_friendly_match`, `decline_friendly_match`, `find_or_create_match` and `request_bot_match`
+  now raise `AUTH_REQUIRED`, `INVITE_NOT_FOUND`, `BOT_TOO_EARLY` or `NO_BOTS_AVAILABLE`.
+  Logic unchanged; new keys added to `serverErrors.js` + both locales. UI unchanged (call sites
+  use generic localized errors).
+- Still optional / lower priority: the latest-definition scan now finds **8 functions still raising
+  Arabic text**: `forfeit_abandoned_match`, `get_current_match_state`, `get_match_question`,
+  `record_stage_progress`, `submit_bot_answer`, `submit_match_answer`, `submit_quiz_answer`,
+  `track_share`. Same recipe: new migration with `CREATE OR REPLACE`, stable codes, then add
+  `errors.<CODE>` keys. The client does not parse those texts today, so they only surface as raw
+  Arabic while `en-US` is hidden.
 
 ### C. Phase 6 — legal and filter (needs human/lawyer)
 - `src/lib/legal.js`, `LegalModal.jsx`, `TermsConsentModal.jsx`: English US terms and privacy policy must be written and reviewed
