@@ -156,5 +156,30 @@
     "wrongAnswer": "Wrong answer. Correct: {{answer}}",
     "showResult": "Show result",
     "nextQuestion": "Next question"
+  },
+  "vs": {
+    "arena": "Challenge arena",
+    "you": "You",
+    "opponentInactive": "The opponent is inactive. You will win automatically in {{seconds}} seconds if they do not return.",
+    "inviteTitle": "Friendly match invite!",
+    "decline": "Decline",
+    "acceptStart": "Accept and start",
+    "waitingOpponent": "You finished your questions. Waiting for your opponent...",
+    "result": {
+      "lost": "Lost",
+      "declined": "Invite declined",
+      "cancelled": "Match cancelled",
+      "cancelledSub": "Neither player finished, so your rating is not affected",
+      "won": "You won the challenge!",
+      "ended": "The challenge is over",
+      "wonForfeitSub": "Your opponent withdrew or was more than 30 seconds late",
+      "lostInactiveSub": "You were inactive for too long, so we counted it as a loss",
+      "wonShort": "You won!",
+      "draw": "Draw"
+    },
+    "ratingChange": "Rating: {{sign}}{{change}}",
+    "backToLobby": "Back to the lobby",
+    "questionProgress": "Question {{current}} / {{total}}",
+    "confirmAnswer": "Confirm answer"
   }
 }

@@ -156,5 +156,30 @@
     "wrongAnswer": "إجابة خاطئة، الصحيحة: {{answer}}",
     "showResult": "عرض النتيجة",
     "nextQuestion": "السؤال التالي"
+  },
+  "vs": {
+    "arena": "ساحة التحدي",
+    "you": "أنت",
+    "opponentInactive": "الخصم غير نشط — هتفوز تلقائياً خلال {{seconds}} ثانية لو مرجعش",
+    "inviteTitle": "دعوة لمباراة ودّية!",
+    "decline": "رفض",
+    "acceptStart": "قبول والبدء",
+    "waitingOpponent": "خلّصت أسئلتك! مستني خصمك يخلّص...",
+    "result": {
+      "lost": "خسرت",
+      "declined": "الدعوة اتّرفضت",
+      "cancelled": "اتلغت المباراة",
+      "cancelledSub": "الطرفين ما كملوش، فمفيش تأثير على تصنيفك",
+      "won": "فزت بالتحدي!",
+      "ended": "انتهى التحدي",
+      "wonForfeitSub": "الخصم انسحب أو اتأخر أكتر من 30 ثانية",
+      "lostInactiveSub": "ما كنتش نشط لفترة طويلة، فاحتسبنا خسارة",
+      "wonShort": "فزت!",
+      "draw": "تعادل"
+    },
+    "ratingChange": "التصنيف: {{sign}}{{change}}",
+    "backToLobby": "العودة للبوابة",
+    "questionProgress": "سؤال {{current}} / {{total}}",
+    "confirmAnswer": "تأكيد الإجابة"
   }
 }

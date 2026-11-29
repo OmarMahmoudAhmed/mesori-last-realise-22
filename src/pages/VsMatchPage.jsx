@@ -20,6 +20,7 @@
  * =====================================================
  */
 
+import { useTranslation } from 'react-i18next';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import AppWrapper from '../components/layout/AppWrapper';
 import Header      from '../components/layout/Header';
@@ -43,11 +44,12 @@ const INACTIVITY_WARNING_SECONDS = 10;
 // الحالي. مُستخدَمة في شاشتي 'waiting' و'question' الاتنين، فبقت
 // مكوّن منفصل بدل تكرار نفس الـJSX مرتين.
 function DuelBar({ userProfile, matchState, showInactivityWarning, secondsUntilForfeit }) {
+  const { t } = useTranslation();
   return (
     <div className="mb-4">
       <div className="flex items-center justify-center gap-1.5 mb-2.5">
         <span className="text-base">⚔️</span>
-        <p className="text-[11px] font-black tracking-wide" style={{ color: '#8B5A2B' }}>ساحة التحدي</p>
+        <p className="text-[11px] font-black tracking-wide" style={{ color: '#8B5A2B' }}>{t('vs.arena')}</p>
       </div>
 
       <div className="flex items-center gap-2">
@@ -57,7 +59,7 @@ function DuelBar({ userProfile, matchState, showInactivityWarning, secondsUntilF
           style={{ backgroundColor: 'white', border: '1.5px solid rgba(45,106,63,0.25)' }}
         >
           <AvatarDisplay avatarKey={userProfile.character} size={38} />
-          <p className="text-[10px] font-bold" style={{ color: '#3D2B1F' }}>أنت</p>
+          <p className="text-[10px] font-bold" style={{ color: '#3D2B1F' }}>{t('vs.you')}</p>
           <p className="text-base font-black" style={{ color: '#2D6A3F', fontVariantNumeric: 'tabular-nums' }}>
             {matchState.my_correct_count}
           </p>
@@ -101,7 +103,7 @@ function DuelBar({ userProfile, matchState, showInactivityWarning, secondsUntilF
         <div className="flex items-center justify-center gap-1.5 mt-2.5 py-1.5 px-3 rounded-full" style={{ backgroundColor: 'rgba(245,158,11,0.12)' }}>
           <span className="text-xs animate-pulse">⚠️</span>
           <p className="text-[10px] font-bold" style={{ color: '#B45309' }}>
-            الخصم غير نشط — هتفوز تلقائياً خلال {secondsUntilForfeit} ثانية لو مرجعش
+            {t('vs.opponentInactive', { seconds: secondsUntilForfeit })}
           </p>
         </div>
       )}
@@ -110,6 +112,7 @@ function DuelBar({ userProfile, matchState, showInactivityWarning, secondsUntilF
 }
 
 function VsMatchPage() {
+  const { t } = useTranslation();
   const {
     pageData, userProfile, navigateTo,
     getCurrentMatchState, submitMatchAnswer, submitBotAnswer, touchMatchPresence,
@@ -398,13 +401,13 @@ function VsMatchPage() {
         <Header showBack={true} />
         <main className="flex-1 flex flex-col items-center justify-center px-6 text-center gap-4" style={{ fontFamily: "'Cairo', sans-serif" }}>
           <div className="text-5xl">⚔️</div>
-          <p className="font-black text-lg" style={{ color: '#3D2B1F' }}>دعوة لمباراة ودّية!</p>
+          <p className="font-black text-lg" style={{ color: '#3D2B1F' }}>{t('vs.inviteTitle')}</p>
           <div className="flex gap-3 w-full max-w-xs mt-2">
             <button onClick={handleDecline} className="flex-1 py-3 rounded-xl font-bold" style={{ backgroundColor: '#F3F4F6', color: '#6B7280' }}>
-              رفض
+              {t('vs.decline')}
             </button>
             <button onClick={handleAccept} className="flex-1 py-3 rounded-xl font-bold text-white" style={{ backgroundColor: '#2D6A3F' }}>
-              قبول والبدء
+              {t('vs.acceptStart')}
             </button>
           </div>
         </main>
@@ -425,7 +428,7 @@ function VsMatchPage() {
           />
           <div className="flex flex-col items-center gap-2 text-center">
             <div className="text-3xl animate-pulse">⏳</div>
-            <p className="font-bold text-sm" style={{ color: '#3D2B1F' }}>خلّصت أسئلتك! مستني خصمك يخلّص...</p>
+            <p className="font-bold text-sm" style={{ color: '#3D2B1F' }}>{t('vs.waitingOpponent')}</p>
           </div>
         </main>
       </AppWrapper>
@@ -441,23 +444,23 @@ function VsMatchPage() {
     const myChange = isPlayer1 ? matchState.player_1_rating_change : matchState.player_2_rating_change;
 
     let icon = '😔';
-    let title = 'خسرت';
+    let title = t('vs.result.lost');
     let subtitle = null;
     if (matchState.status === 'declined') {
-      icon = '😕'; title = 'الدعوة اتّرفضت';
+      icon = '😕'; title = t('vs.result.declined');
     } else if (isVoid) {
       // مفيش خصم حقيقي استحق الفوز فعلياً (مباراة بوت اتسابت، أو
       // الطرفين غايبين مع بعض) — مفيش فايز ولا خاسر ولا تأثير تصنيف
-      icon = '🤷'; title = 'اتلغت المباراة';
-      subtitle = 'الطرفين ما كملوش، فمفيش تأثير على تصنيفك';
+      icon = '🤷'; title = t('vs.result.cancelled');
+      subtitle = t('vs.result.cancelledSub');
     } else if (isForfeit) {
       icon = won ? '🏳️' : '🚪';
-      title = won ? 'فزت بالتحدي!' : 'انتهى التحدي';
-      subtitle = won ? 'الخصم انسحب أو اتأخر أكتر من 30 ثانية' : 'ما كنتش نشط لفترة طويلة، فاحتسبنا خسارة';
+      title = won ? t('vs.result.won') : t('vs.result.ended');
+      subtitle = won ? t('vs.result.wonForfeitSub') : t('vs.result.lostInactiveSub');
     } else if (won) {
-      icon = '🏆'; title = 'فزت!';
+      icon = '🏆'; title = t('vs.result.wonShort');
     } else if (isDraw) {
-      icon = '🤝'; title = 'تعادل';
+      icon = '🤝'; title = t('vs.result.draw');
     }
 
     return (
@@ -471,7 +474,7 @@ function VsMatchPage() {
           )}
           {myChange != null && !isVoid && (
             <p className="text-sm font-bold" style={{ color: myChange >= 0 ? '#2D6A3F' : '#DC2626' }}>
-              التصنيف: {myChange >= 0 ? '+' : ''}{myChange}
+              {t('vs.ratingChange', { sign: myChange >= 0 ? '+' : '', change: myChange })}
             </p>
           )}
           <button
@@ -479,7 +482,7 @@ function VsMatchPage() {
             className="mt-4 px-6 py-3 rounded-xl font-bold text-white"
             style={{ backgroundColor: '#C8922A' }}
           >
-            العودة للبوابة
+            {t('vs.backToLobby')}
           </button>
         </main>
       </AppWrapper>
@@ -500,7 +503,7 @@ function VsMatchPage() {
         {/* شريط المعلومات: السؤال + العدّ التنازلي */}
         <div className="flex items-center justify-between mb-2">
           <span className="text-xs font-bold" style={{ color: '#8B5A2B' }}>
-            سؤال {(matchState.current_question_index ?? 0) + 1} / {matchState.total_questions}
+            {t('vs.questionProgress', { current: (matchState.current_question_index ?? 0) + 1, total: matchState.total_questions })}
           </span>
           <span className="text-sm font-black" style={{ color: timerColor, fontVariantNumeric: 'tabular-nums' }}>
             {timeLeft}s
@@ -571,7 +574,7 @@ function VsMatchPage() {
             className="w-full py-3.5 rounded-2xl font-bold text-white"
             style={{ backgroundColor: '#C8922A' }}
           >
-            تأكيد الإجابة
+            {t('vs.confirmAnswer')}
           </button>
         </div>
       )}
