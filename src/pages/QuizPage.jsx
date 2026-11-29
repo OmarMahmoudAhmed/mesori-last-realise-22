@@ -67,7 +67,8 @@ import AppWrapper        from '../components/layout/AppWrapper';
 import Header            from '../components/layout/Header';
 import ExplorerCharacter from '../components/shared/ExplorerCharacter';
 import { useApp }        from '../context/AppContext';
-import { supabase }      from '../lib/supabaseClient';
+import { supabase }      from '../lib/supabaseClient';import { getContentLanguage } from '../i18n/content';
+
 import { playSound }     from '../lib/sounds';
 import { maybeShowInterstitial } from '../lib/ads';
 // import RewardedAdButton from '../components/shared/RewardedAdButton'; // معلّق مؤقتاً
@@ -232,12 +233,12 @@ function QuizPage() {
       try {
         console.log(`🔄 تحميل أسئلة المستوى ${levelId} / المرحلة ${stageId}...`);
 
-        const { data, error: fetchError } = await supabase
-          .from('questions')
-          .select('*')
-          .eq('level_id', levelId)   // 🔑 لازم level_id هنا برضه: stage_id
-          .eq('stage_id', stageId)   //    لوحدها بتتكرر 1-10 عبر المستويات
-          .order('id');
+        // 🔑 المرحلة بتتحدد بـ level_id + stage_id مع بعض: stage_id لوحدها بتتكرر 1-10 عبر المستويات
+        const { data, error: fetchError } = await supabase.rpc('get_stage_questions', {
+          p_level_id: Number(levelId),
+          p_stage_id: Number(stageId),
+          p_language: getContentLanguage(),
+        });
 
         if (fetchError) {
           console.error('❌ خطأ في تحميل الأسئلة:', fetchError);

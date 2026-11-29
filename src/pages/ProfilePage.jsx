@@ -18,7 +18,8 @@ import EgyptianLogo      from '../components/shared/EgyptianLogo.png';
 import { BadgeIcon }     from '../components/shared/BadgeIcon';
 import { AVATARS, AvatarDisplay } from '../data/avatars';
 import { useApp }        from '../context/AppContext';
-import { supabase }      from '../lib/supabaseClient';
+import { supabase }      from '../lib/supabaseClient';import { fetchBadgeCatalog } from '../i18n/content';
+
 
 /* مكوّن صغير لحقل البيانات الشخصية مع زر التعديل */
 function ProfileField({ icon, iconColor, label, value, onEdit }) {
@@ -104,9 +105,16 @@ function ProfilePage() {
   const [allBadges, setAllBadges] = useState([]);
 
   React.useEffect(() => {
-    supabase.from('badges').select('*').then(({ data, error }) => {
+    Promise.all([
+      supabase.from('badges').select('*'),
+      fetchBadgeCatalog().catch(() => ({})),
+    ]).then(([{ data, error }, catalog]) => {
       if (error) { console.error('❌ خطأ في تحميل تعريفات الشارات:', error); return; }
-      setAllBadges(data || []);
+      setAllBadges((data || []).map(b => ({
+        ...b,
+        title:       catalog[b.id]?.title ?? b.title_ar,
+        description: catalog[b.id]?.description ?? b.description_ar,
+      })));
     });
   }, []);
 
@@ -311,7 +319,7 @@ function ProfilePage() {
                   key={badge.id}
                   className="flex flex-col items-center gap-1.5 p-2 rounded-xl text-center"
                   style={{ backgroundColor: earned ? 'rgba(200,146,42,0.08)' : 'transparent' }}
-                  title={badge.description_ar}
+                  title={badge.description}
                 >
                   <div
                     className="w-12 h-12 rounded-full flex items-center justify-center"
@@ -323,7 +331,7 @@ function ProfilePage() {
                     className="text-[10px] font-bold leading-tight"
                     style={{ fontFamily: "'Cairo', sans-serif", color: earned ? '#3D2B1F' : '#686462' }}
                   >
-                    {badge.title_ar}
+                    {badge.title}
                   </span>
                   {!badge.is_active && (
                     <span className="text-[9px]" style={{ fontFamily: "'Cairo', sans-serif", color: '#686462' }}>

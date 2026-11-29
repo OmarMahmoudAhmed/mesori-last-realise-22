@@ -44,6 +44,7 @@ import React, {
 } from 'react';
 import { levelsData as initialLevelsData } from '../data/levels';
 import { supabase } from '../lib/supabaseClient';
+import { fetchContent, fetchBadgeCatalog, getContentLanguage } from '../i18n/content';
 import { TERMS_VERSION } from '../lib/legal';
 import { initAds } from '../lib/ads';
 import { clearLastSeenRank } from '../lib/rankTracking';
@@ -245,32 +246,14 @@ export function AppProvider({ children }) {
       try {
         console.log('🔄 تحميل المستويات والمراحل من Supabase...');
 
-        // 1. جلب المستويات مع مراحلهم
-        const { data: levelsData, error: levelsError } = await supabase
-          .from('levels')
-          .select(`
-            id,
-            name_ar,
-            name_en,
-            difficulty,
-            max_points,
-            stages: stages (
-              id,
-              level_id,
-              title,
-              description,
-              order_index,
-              emoji
-            )
-          `)
-          .order('id');
+        // 1. جلب المستويات والمراحل بلغة المستخدم من الداتابيز (دالة واحدة)
+        const content = await fetchContent();
+        const levelsData = (content?.levels || []).map(level => ({
+          ...level,
+          stages: (content.stages || []).filter(stage => stage.level_id === level.id),
+        }));
 
-        if (levelsError) {
-          console.error('❌ خطأ في تحميل المستويات:', levelsError);
-          return;
-        }
-
-        if (!levelsData || levelsData.length === 0) {
+        if (levelsData.length === 0) {
           console.warn('⚠️ لا توجد بيانات مستويات في قاعدة البيانات. استخدم البيانات الثابتة.');
           return;
         }
@@ -303,6 +286,7 @@ export function AppProvider({ children }) {
             id: level.id,
             nameAr: level.name_ar,
             nameEn: level.name_en || `Level ${level.id}`,
+            name: level.name,
             difficulty: level.difficulty,
             maxPoints: level.max_points || 100,
             totalStages: stages.length,
@@ -390,10 +374,11 @@ export function AppProvider({ children }) {
         return;
       }
 
+      const catalog = await fetchBadgeCatalog().catch(() => ({}));
       setUserBadges((data || []).map(row => ({
         id:          row.badges.id,
-        title:       row.badges.title_ar,
-        description: row.badges.description_ar,
+        title:       catalog[row.badges.id]?.title ?? row.badges.title_ar,
+        description: catalog[row.badges.id]?.description ?? row.badges.description_ar,
         icon:        row.badges.icon,
         earnedAt:    row.earned_at,
       })));
@@ -451,11 +436,14 @@ export function AppProvider({ children }) {
             .select('badge_id, earned_at, badges (id, title_ar, description_ar, icon)')
             .eq('user_id', session.user.id)
             .order('earned_at', { ascending: false })
-            .then(({ data }) => {
+            .then(async ({ data }) => {
               if (data) {
+                const catalog = await fetchBadgeCatalog().catch(() => ({}));
                 setUserBadges(data.map(row => ({
-                  id: row.badges.id, title: row.badges.title_ar,
-                  description: row.badges.description_ar, icon: row.badges.icon, earnedAt: row.earned_at,
+                  id: row.badges.id,
+                  title: catalog[row.badges.id]?.title ?? row.badges.title_ar,
+                  description: catalog[row.badges.id]?.description ?? row.badges.description_ar,
+                  icon: row.badges.icon, earnedAt: row.earned_at,
                 })));
               }
             });
@@ -655,7 +643,7 @@ export function AppProvider({ children }) {
 
   const getMatchQuestion = useCallback(async (matchId, questionIndex) => {
     const { data, error } = await supabase.rpc('get_match_question', {
-      p_match_id: matchId, p_question_index: questionIndex,
+      p_match_id: matchId, p_question_index: questionIndex, p_language: getContentLanguage(),
     });
     return { question: data?.[0] || null, error };
   }, []);
@@ -664,7 +652,7 @@ export function AppProvider({ children }) {
   // (سؤال + حالة إجابة اللاعبين + معلومات الانتهاء)
   const getCurrentMatchState = useCallback(async (matchId) => {
     const { data, error } = await supabase.rpc('get_current_match_state', {
-      p_match_id: matchId,
+      p_match_id: matchId, p_language: getContentLanguage(),
     });
     return { state: data?.[0] || null, error };
   }, []);

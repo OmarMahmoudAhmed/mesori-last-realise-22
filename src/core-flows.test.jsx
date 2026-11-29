@@ -52,6 +52,10 @@ import { TERMS_VERSION } from './lib/legal';
 // =============================================
 // بيانات المحاكاة
 // =============================================
+import { resetContentCache } from './i18n/content';
+
+beforeEach(() => { resetContentCache(); });
+
 const FAKE_USER_ID = '99999999-9999-9999-9999-999999999999';
 const fakeProfile = { onboarding_completed: false, username: '', age: null, character: 'boy', total_points: 0, id: FAKE_USER_ID };
 
@@ -114,7 +118,20 @@ vi.mock('./lib/supabaseClient', () => {
         signInWithPassword: () => Promise.resolve({ error: null }),
         signOut: () => Promise.resolve({ error: null }),
       },
-      rpc: (name, args) => { state.rpcCalls.push({ name, args }); return Promise.resolve({ error: null }); },
+      rpc: (name, args) => {
+        /* المحتوى بيتقرأ من الدوال الجديدة: نحوّل الـ fixtures لنفس شكل الرد */
+        if (name === 'get_content') {
+          const levels = (state.levels || []).map(({ stages, ...level }) => level);
+          const stages = (state.levels || []).flatMap((level) => level.stages || []);
+          return Promise.resolve({ data: { language: args?.p_language, levels, stages, badges: [] }, error: null });
+        }
+        if (name === 'get_stage_questions') {
+          const rows = state.questionsFor ? state.questionsFor(args.p_level_id, args.p_stage_id) : [];
+          return Promise.resolve({ data: rows, error: null });
+        }
+        state.rpcCalls.push({ name, args });
+        return Promise.resolve({ error: null });
+      },
       functions: {
         invoke: (name, opts) => { state.invokeCalls.push({ name, opts }); return Promise.resolve(state.invokeResult); },
       },

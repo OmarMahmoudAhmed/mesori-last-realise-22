@@ -12,7 +12,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { AvatarDisplay } from '../../data/avatars';
 import { BadgeIcon } from '../shared/BadgeIcon';
 import { useApp } from '../../context/AppContext';
-import { supabase } from '../../lib/supabaseClient';
+import { supabase } from '../../lib/supabaseClient';import { fetchBadgeCatalog } from '../../i18n/content';
+
 import { getSensitiveType, sensitiveWarningAr, sensitiveTypeFromServerError } from '../../lib/messageFilter';
 import ReportModal from '../shared/ReportModal';
 import TermsConsentModal from '../shared/TermsConsentModal';
@@ -35,15 +36,21 @@ function PlayerProfileModal({ player, onClose }) {
   useEffect(() => {
     if (!player) return;
     setLoadingBadges(true);
-    supabase
-      .from('user_badges')
-      .select('badge_id, badges (id, title_ar, icon)')
-      .eq('user_id', player.id)
-      .then(({ data, error }) => {
-        if (error) { console.error('❌ خطأ في تحميل شارات اللاعب:', error); return; }
-        setBadges((data || []).map(row => ({ id: row.badges.id, title: row.badges.title_ar, icon: row.badges.icon })));
-        setLoadingBadges(false);
-      });
+    Promise.all([
+      supabase
+        .from('user_badges')
+        .select('badge_id, badges (id, title_ar, icon)')
+        .eq('user_id', player.id),
+      fetchBadgeCatalog().catch(() => ({})),
+    ]).then(([{ data, error }, catalog]) => {
+      if (error) { console.error('❌ خطأ في تحميل شارات اللاعب:', error); return; }
+      setBadges((data || []).map(row => ({
+        id: row.badges.id,
+        title: catalog[row.badges.id]?.title ?? row.badges.title_ar,
+        icon: row.badges.icon,
+      })));
+      setLoadingBadges(false);
+    });
   }, [player]);
 
   if (!player) return null;
