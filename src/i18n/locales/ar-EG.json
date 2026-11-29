@@ -48,5 +48,41 @@
     "defaultPlayer": "اللاعب",
     "playerName": "إبلاغ عن {{name}}",
     "send": "إرسال البلاغ"
+  },
+  "header": {
+    "back": "رجوع للصفحة السابقة",
+    "vsMode": "نمط اللعب 1 ضد 1",
+    "settings": "الإعدادات"
+  },
+  "nav": {
+    "profile": "معلوماتي",
+    "home": "الرئيسية",
+    "leaderboard": "المتصدرين"
+  },
+  "settings": {
+    "soundOn": "الصوت مُفعّل",
+    "about": "عن المطوّر",
+    "support": "ادعم ميسوري",
+    "privacy": "الخصوصية وشروط الاستخدام",
+    "blockedPlayers": "اللاعبون المحظورون",
+    "soundOff": "الصوت مكتوم"
+  },
+  "notifications": {
+    "blockError": "تعذّر الحظر، حاول تاني",
+    "title": "الإشعارات",
+    "markAllRead": "علّم الكل كمقروء",
+    "empty": "مفيش إشعارات لسه",
+    "blockPlayer": "حظر هذا اللاعب",
+    "reportMessage": "إبلاغ عن هذه الرسالة",
+    "confirmBlockLabel": "تأكيد الحظر",
+    "blockTitle": "حظر {{name}}؟",
+    "defaultPlayer": "هذا اللاعب",
+    "blockBody": "مش هيقدر يبعتلك رسائل أو دعوات، وهتتشال رسائله من إشعاراتك. تقدر ترفع الحظر من الإعدادات.",
+    "blocking": "جاري الحظر...",
+    "block": "حظر",
+    "now": "الآن",
+    "minutes": "منذ {{count}} د",
+    "hours": "منذ {{count}} س",
+    "days": "منذ {{count}} يوم"
   }
 }

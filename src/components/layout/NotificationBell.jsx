@@ -7,24 +7,26 @@
  * =====================================================
  */
 
+import { useTranslation } from 'react-i18next';
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useApp } from '../../context/AppContext';
 import { createPortal } from 'react-dom';
 import ReportModal from '../shared/ReportModal';
 
-function timeAgo(isoDate) {
+function timeAgo(t, isoDate) {
   const seconds = Math.floor((Date.now() - new Date(isoDate).getTime()) / 1000);
-  if (seconds < 60) return 'الآن';
+  if (seconds < 60) return t('notifications.now');
   const minutes = Math.floor(seconds / 60);
-  if (minutes < 60) return `منذ ${minutes} د`;
+  if (minutes < 60) return t('notifications.minutes', { count: minutes });
   const hours = Math.floor(minutes / 60);
-  if (hours < 24) return `منذ ${hours} س`;
+  if (hours < 24) return t('notifications.hours', { count: hours });
   const days = Math.floor(hours / 24);
-  return `منذ ${days} يوم`;
+  return t('notifications.days', { count: days });
 }
 
 function NotificationBell() {
+  const { t } = useTranslation();
   const { notifications, unreadCount, markNotificationRead, markAllNotificationsRead, navigateTo, blockUser } = useApp();
   const [isOpen, setIsOpen] = useState(false);
   const [reportTarget, setReportTarget] = useState(null); // { userId, notificationId }
@@ -38,7 +40,7 @@ function NotificationBell() {
     setBlockError('');
     const { error } = await blockUser(blockTarget.userId);
     setBlockBusy(false);
-    if (error) setBlockError('تعذّر الحظر، حاول تاني');
+    if (error) setBlockError(t('notifications.blockError'));
     else setBlockTarget(null);
   };
 
@@ -48,7 +50,7 @@ function NotificationBell() {
         onClick={() => setIsOpen(prev => !prev)}
         className="w-10 h-10 rounded-full flex items-center justify-center press-effect no-tap-highlight relative"
         style={{ backgroundColor: 'rgba(200,146,42,0.12)' }}
-        aria-label="الإشعارات"
+        aria-label={t('notifications.title')}
       >
         <i className="fi fi-rr-bell" aria-hidden="true" style={{ fontSize: '18px', color: '#805D1B' }} />
         {unreadCount > 0 && (
@@ -82,7 +84,7 @@ function NotificationBell() {
                 style={{ backgroundColor: 'white', borderBottom: '1px solid rgba(200,146,42,0.12)' }}
               >
                 <span className="font-black text-sm" style={{ fontFamily: "'Cairo', sans-serif", color: '#3D2B1F' }}>
-                  الإشعارات
+                  {t('notifications.title')}
                 </span>
                 {unreadCount > 0 && (
                   <button
@@ -90,14 +92,14 @@ function NotificationBell() {
                     className="text-xs font-bold"
                     style={{ fontFamily: "'Cairo', sans-serif", color: '#805D1B' }}
                   >
-                    علّم الكل كمقروء
+                    {t('notifications.markAllRead')}
                   </button>
                 )}
               </div>
 
               {notifications.length === 0 ? (
                 <p className="text-center text-sm py-8 px-4" style={{ fontFamily: "'Cairo', sans-serif", color: '#8B5A2B' }}>
-                  مفيش إشعارات لسه
+                  {t('notifications.empty')}
                 </p>
               ) : (
                 notifications.map((n) => (
@@ -131,7 +133,7 @@ function NotificationBell() {
                           </p>
                         )}
                         <p className="text-[10px] mt-1" style={{ fontFamily: "'Cairo', sans-serif", color: '#686462' }}>
-                          {timeAgo(n.created_at)}
+                          {timeAgo(t, n.created_at)}
                         </p>
                       </div>
                       {!n.read_at && (
@@ -148,7 +150,7 @@ function NotificationBell() {
                           setBlockTarget({ userId: n.related_id, name: (n.title || '').replace('رسالة جديدة من ', '') });
                         }}
                         className="flex-shrink-0 w-11 h-11 mt-1 flex items-center justify-center press-effect no-tap-highlight"
-                        aria-label="حظر هذا اللاعب"
+                        aria-label={t('notifications.blockPlayer')}
                       >
                         <i className="fi fi-rr-ban" aria-hidden="true" style={{ fontSize: '14px', color: '#B91C1C' }} />
                       </button>
@@ -160,7 +162,7 @@ function NotificationBell() {
                           setReportTarget({ userId: n.related_id, notificationId: n.id });
                         }}
                         className="flex-shrink-0 w-11 h-11 mt-1 flex items-center justify-center press-effect no-tap-highlight"
-                        aria-label="إبلاغ عن هذه الرسالة"
+                        aria-label={t('notifications.reportMessage')}
                       >
                         <i className="fi fi-rr-flag" aria-hidden="true" style={{ fontSize: '14px', color: '#8B5A2B' }} />
                       </button>
@@ -174,18 +176,18 @@ function NotificationBell() {
       </AnimatePresence>
 
       {blockTarget && createPortal(
-        <div className="fixed inset-0 z-[60] flex items-center justify-center px-6" role="alertdialog" aria-label="تأكيد الحظر">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center px-6" role="alertdialog" aria-label={t('notifications.confirmBlockLabel')}>
           <div className="absolute inset-0" style={{ backgroundColor: 'rgba(0,0,0,0.5)' }} onClick={() => !blockBusy && setBlockTarget(null)} />
           <div className="relative w-full max-w-sm rounded-3xl p-6" style={{ backgroundColor: '#FDF3E3', fontFamily: "'Cairo', sans-serif" }}>
-            <h2 className="font-black text-base mb-2 text-center" style={{ color: '#3D2B1F' }}>حظر {blockTarget.name || 'هذا اللاعب'}؟</h2>
+            <h2 className="font-black text-base mb-2 text-center" style={{ color: '#3D2B1F' }}>{t('notifications.blockTitle', { name: blockTarget.name || t('notifications.defaultPlayer') })}</h2>
             <p className="text-xs text-center mb-4 leading-relaxed" style={{ color: '#6B4A1F' }}>
-              مش هيقدر يبعتلك رسائل أو دعوات، وهتتشال رسائله من إشعاراتك. تقدر ترفع الحظر من الإعدادات.
+              {t('notifications.blockBody')}
             </p>
             {blockError && <p role="alert" className="text-xs font-bold text-center mb-3" style={{ color: '#B91C1C' }}>{blockError}</p>}
             <div className="flex gap-3">
-              <button onClick={() => setBlockTarget(null)} disabled={blockBusy} className="flex-1 py-3 rounded-xl font-bold" style={{ backgroundColor: '#F3F4F6', color: '#4B5563' }}>إلغاء</button>
+              <button onClick={() => setBlockTarget(null)} disabled={blockBusy} className="flex-1 py-3 rounded-xl font-bold" style={{ backgroundColor: '#F3F4F6', color: '#4B5563' }}>{t('common.cancel')}</button>
               <button onClick={confirmBlock} disabled={blockBusy} className="flex-1 py-3 rounded-xl font-bold text-white" style={{ backgroundColor: blockBusy ? '#A9793F' : '#B91C1C' }}>
-                {blockBusy ? 'جاري الحظر...' : 'حظر'}
+                {blockBusy ? t('notifications.blocking') : t('notifications.block')}
               </button>
             </div>
           </div>

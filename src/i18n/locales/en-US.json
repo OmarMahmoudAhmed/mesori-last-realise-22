@@ -48,5 +48,41 @@
     "defaultPlayer": "this player",
     "playerName": "Report {{name}}",
     "send": "Send report"
+  },
+  "header": {
+    "back": "Back to previous page",
+    "vsMode": "One-vs-one mode",
+    "settings": "Settings"
+  },
+  "nav": {
+    "profile": "My info",
+    "home": "Home",
+    "leaderboard": "Leaderboard"
+  },
+  "settings": {
+    "soundOn": "Sound on",
+    "about": "About the developer",
+    "support": "Support Mesori",
+    "privacy": "Privacy and terms",
+    "blockedPlayers": "Blocked players",
+    "soundOff": "Sound off"
+  },
+  "notifications": {
+    "blockError": "Couldn't block. Please try again",
+    "title": "Notifications",
+    "markAllRead": "Mark all as read",
+    "empty": "No notifications yet",
+    "blockPlayer": "Block this player",
+    "reportMessage": "Report this message",
+    "confirmBlockLabel": "Confirm block",
+    "blockTitle": "Block {{name}}?",
+    "defaultPlayer": "this player",
+    "blockBody": "They won't be able to send you messages or invitations, and their messages will be removed from your notifications. You can unblock them in Settings.",
+    "blocking": "Blocking...",
+    "block": "Block",
+    "now": "Just now",
+    "minutes": "{{count}}m ago",
+    "hours": "{{count}}h ago",
+    "days": "{{count}}d ago"
   }
 }

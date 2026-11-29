@@ -11,6 +11,7 @@
  * - يحترم إعداد "تقليل الحركة" في الجهاز.
  */
 
+import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { isNative } from '../../lib/platform';
@@ -39,6 +40,7 @@ const ANDROID_BOTTOM_FALLBACK_PX = 48;
 const WEB_BOTTOM_FALLBACK_PX = 16;
 
 function BottomNav({ activePage = 'home' }) {
+  const { t } = useTranslation();
   const { navigateTo } = useApp();
   const [dimmed, setDimmed] = useState(false);
   const bottomFallbackPx = isNative() ? ANDROID_BOTTOM_FALLBACK_PX : WEB_BOTTOM_FALLBACK_PX;
@@ -64,9 +66,9 @@ function BottomNav({ activePage = 'home' }) {
   }, [activePage]);
 
   const navItems = [
-    { id: 'profile', page: 'profile', iconClass: 'fi fi-rr-info', label: 'معلوماتي' },
-    { id: 'home', page: 'home', iconClass: 'fi fi-rr-home', label: 'الرئيسية' },
-    { id: 'leaderboard', page: 'leaderboard', iconClass: 'fi fi-rr-leaderboard', label: 'المتصدرين' },
+    { id: 'profile', page: 'profile', iconClass: 'fi fi-rr-info', labelKey: 'nav.profile' },
+    { id: 'home', page: 'home', iconClass: 'fi fi-rr-home', labelKey: 'nav.home' },
+    { id: 'leaderboard', page: 'leaderboard', iconClass: 'fi fi-rr-leaderboard', labelKey: 'nav.leaderboard' },
   ];
 
   const activeIndex = Math.max(0, navItems.findIndex((item) => item.id === activePage));
@@ -116,7 +118,7 @@ function BottomNav({ activePage = 'home' }) {
               <button
                 onClick={() => navigateTo(item.page)}
                 className="relative z-10 flex items-center justify-center press-effect no-tap-highlight w-14 h-14"
-                aria-label={item.label}
+                aria-label={t(item.labelKey)}
                 aria-current={isActive ? 'page' : undefined}
               >
                 <i

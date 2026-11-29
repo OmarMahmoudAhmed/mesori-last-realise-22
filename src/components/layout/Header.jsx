@@ -21,12 +21,14 @@
  * =====================================================
  */
 
+import { useTranslation } from 'react-i18next';
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import NotificationBell from './NotificationBell';
 import SettingsDropdown from './SettingsDropdown';
 
 function Header({ showBack = false, showNotifications = false, showVsIcon = false, onBack = null }) {
+  const { t } = useTranslation();
 
   const { goBack, navigateTo } = useApp();
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
@@ -55,7 +57,7 @@ function Header({ showBack = false, showNotifications = false, showVsIcon = fals
         <button
           onClick={handleBack}
           className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-card press-effect no-tap-highlight active:scale-95 transition-transform duration-100"
-          aria-label="رجوع للصفحة السابقة"
+          aria-label={t('header.back')}
         >
           <i className="fi fi-rr-arrow-right" aria-hidden="true" style={{ fontSize: '22px', color: '#3D2B1F' }} />
         </button>
@@ -75,7 +77,7 @@ function Header({ showBack = false, showNotifications = false, showVsIcon = fals
           onClick={() => navigateTo('vs-lobby')}
           className="w-14 h-14 rounded-2xl flex items-center justify-center press-effect no-tap-highlight transition-transform duration-100"
           style={{ backgroundColor: '#7A1F1F', boxShadow: '0 4px 14px rgba(122,31,31,0.4)' }}
-          aria-label="نمط اللعب 1 ضد 1"
+          aria-label={t('header.vsMode')}
         >
           <i className="fi fi-sr-sword" aria-hidden="true" style={{ fontSize: '22px', color: '#FDBA74' }} />
         </button>
@@ -88,7 +90,7 @@ function Header({ showBack = false, showNotifications = false, showVsIcon = fals
       <div className="relative justify-self-end">
         <button
           className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-card press-effect no-tap-highlight transition-transform duration-100"
-          aria-label="الإعدادات"
+          aria-label={t('header.settings')}
           onClick={() => setIsSettingsOpen(prev => !prev)}
         >
           <i className="fi fi-rr-settings" aria-hidden="true" style={{ fontSize: '22px', color: '#3D2B1F' }} />

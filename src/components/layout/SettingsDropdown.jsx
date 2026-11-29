@@ -12,6 +12,7 @@
  * =====================================================
  */
 
+import { useTranslation } from 'react-i18next';
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useApp } from '../../context/AppContext';
@@ -21,6 +22,7 @@ import LegalModal from '../shared/LegalModal';
 
 const SUPPORT_URL = 'https://buymeacoffee.com/omarmahmoudahmed'; // ⬅️ بدّله برابط الدعم الحقيقي (Patreon/GoFundMe)
 function SettingsDropdown({ isOpen, onClose }) {
+  const { t } = useTranslation();
   const { isSoundOn, toggleSound, navigateTo, session } = useApp();
   const [showDelete, setShowDelete] = useState(false);
   const [showBlocked, setShowBlocked] = useState(false);
@@ -30,33 +32,33 @@ function SettingsDropdown({ isOpen, onClose }) {
     {
       key: 'sound',
       icon: isSoundOn ? 'fi-rr-volume' : 'fi-rr-volume-mute',
-      label: isSoundOn ? 'الصوت مُفعّل' : 'الصوت مكتوم',
+      labelKey: isSoundOn ? 'settings.soundOn' : 'settings.soundOff',
       onClick: toggleSound,
       keepOpen: true, // ما يقفلش القائمة عشان تقدر تجرّب تشغيل/كتم أكتر من مرة
     },
     {
       key: 'info',
       icon: 'fi-rr-info',
-      label: 'عن المطوّر',
+      labelKey: 'settings.about',
       onClick: () => navigateTo('developer-info'),
     },
     {
       key: 'support',
       icon: 'fi-rr-heart',
-      label: 'ادعم ميسوري',
+      labelKey: 'settings.support',
       onClick: () => window.open(SUPPORT_URL, '_blank', 'noopener,noreferrer'),
     },
     {
       key: 'legal',
       icon: 'fi-rr-shield-check',
-      label: 'الخصوصية وشروط الاستخدام',
+      labelKey: 'settings.privacy',
       onClick: () => setShowLegal(true),
     },
     // اللاعبون المحظورون: للمسجّلين فقط
     ...(session?.user?.id ? [{
       key: 'blocked-users',
       icon: 'fi-rr-user-slash',
-      label: 'اللاعبون المحظورون',
+      labelKey: 'settings.blockedPlayers',
       onClick: () => setShowBlocked(true),
     }] : []),
   ];
@@ -97,7 +99,7 @@ function SettingsDropdown({ isOpen, onClose }) {
               >
                 <i className={`fi ${item.icon}`} aria-hidden="true" style={{ fontSize: '18px', color: item.danger ? '#B91C1C' : '#805D1B' }} />
                 <span className="font-bold text-sm" style={{ fontFamily: "'Cairo', sans-serif", color: item.danger ? '#B91C1C' : '#3D2B1F' }}>
-                  {item.label}
+                  {t(item.labelKey)}
                 </span>
               </button>
             ))}
