@@ -125,5 +125,36 @@
     "badges": "Badges",
     "personalData": "Personal details",
     "character": "Character"
+  },
+  "quiz": {
+    "loading": "Loading questions...",
+    "loadError": "Something went wrong while loading the questions",
+    "backToStages": "Back to the stages list",
+    "unavailableTitle": "This quiz is not available yet",
+    "unavailableBody": "Questions for the \"{{stage}}\" stage are coming soon.",
+    "stageComplete": "You completed the \"{{stage}}\" stage",
+    "correctAnswer": "Correct answer",
+    "points": "+{{count}} points",
+    "allCompleted": "You completed all five levels and 25 stages! You can replay any stage from the stages list to improve your score.",
+    "backToStagesShort": "Back to stages",
+    "progress": "Question {{current}} of {{total}}",
+    "correctCount": "{{count}} correct answers",
+    "exitTitle": "Leave the quiz?",
+    "exitBody": "If you leave now, you will lose your progress in this quiz.",
+    "continueQuiz": "Continue the quiz",
+    "exit": "Leave",
+    "result": {
+      "legend": "Legendary! You completed your whole journey through ancient Egyptian history! 🏆",
+      "perfect": "Excellent! You are a true Egyptian historian!",
+      "great": "Well done! Your knowledge of ancient Egypt is impressive!",
+      "good": "Good! Keep learning and discover more!",
+      "retry": "That's okay, try again and you will definitely improve!"
+    },
+    "nextLevel": "Go to the next level",
+    "nextStage": "Next stage",
+    "correctExclaim": "Correct!",
+    "wrongAnswer": "Wrong answer. Correct: {{answer}}",
+    "showResult": "Show result",
+    "nextQuestion": "Next question"
   }
 }

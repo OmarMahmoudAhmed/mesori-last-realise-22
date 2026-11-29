@@ -62,6 +62,7 @@
  * =====================================================
  */
 
+import { useTranslation } from 'react-i18next';
 import React, { useState, useEffect } from 'react';
 import AppWrapper        from '../components/layout/AppWrapper';
 import Header            from '../components/layout/Header';
@@ -143,6 +144,7 @@ function AnswerOption({ text, state, onClick, disabled }) {
 
 
 function QuizPage() {
+  const { t } = useTranslation();
 
   /*
    * نجلب من Context:
@@ -336,7 +338,7 @@ function QuizPage() {
             className="text-sm font-semibold"
             style={{ fontFamily: "'Cairo', sans-serif", color: '#8B5A2B' }}
           >
-            جاري تحميل الأسئلة...
+            {t('quiz.loading')}
           </p>
         </main>
       </AppWrapper>
@@ -358,7 +360,7 @@ function QuizPage() {
         >
           <i className="fi fi-rr-exclamation" aria-hidden="true" style={{ fontSize: '46px', color: '#DC2626' }} />
           <h2 className="font-black text-xl" style={{ fontFamily: "'Cairo', sans-serif", color: '#3D2B1F' }}>
-            حدث خطأ في تحميل الأسئلة
+            {t('quiz.loadError')}
           </h2>
           <p className="text-sm leading-relaxed" style={{ fontFamily: "'Cairo', sans-serif", color: '#8B5A2B' }}>
             {error}
@@ -368,7 +370,7 @@ function QuizPage() {
             className="mt-2 px-6 py-3 rounded-2xl font-bold text-white press-effect no-tap-highlight"
             style={{ backgroundColor: '#2D6A3F', fontFamily: "'Cairo', sans-serif" }}
           >
-            الرجوع لقائمة المراحل
+            {t('quiz.backToStages')}
           </button>
         </main>
       </AppWrapper>
@@ -393,17 +395,17 @@ function QuizPage() {
         >
           <i className="fi fi-rr-hourglass-start" aria-hidden="true" style={{ fontSize: '46px', color: '#805D1B' }} />
           <h2 className="font-black text-xl" style={{ fontFamily: "'Cairo', sans-serif", color: '#3D2B1F' }}>
-            هذا الاختبار غير متاح بعد
+            {t('quiz.unavailableTitle')}
           </h2>
           <p className="text-sm leading-relaxed" style={{ fontFamily: "'Cairo', sans-serif", color: '#8B5A2B' }}>
-            سيتم إضافة أسئلة مرحلة "{currentStage?.title}" قريباً.
+            {t('quiz.unavailableBody', { stage: currentStage?.title })}
           </p>
           <button
             onClick={goBack}
             className="mt-2 px-6 py-3 rounded-2xl font-bold text-white press-effect no-tap-highlight"
             style={{ backgroundColor: '#2D6A3F', fontFamily: "'Cairo', sans-serif" }}
           >
-            الرجوع لقائمة المراحل
+            {t('quiz.backToStages')}
           </button>
         </main>
       </AppWrapper>
@@ -557,11 +559,11 @@ function QuizPage() {
   const scorePercentage = Math.round((correctCount / totalQuestions) * 100);
   const justFinishedEverything = completionResult?.isLastStageOverall && completionResult?.wasFirstCompletion;
   const resultMessage =
-    justFinishedEverything  ? 'أسطوري! أكملت رحلتك بالكامل عبر تاريخ مصر القديمة! 🏆' :
-    scorePercentage === 100 ? 'ممتاز! أنت مؤرخ مصري حقيقي!' :
-    scorePercentage >= 70   ? 'أحسنت! معرفتك بتاريخ مصر القديمة رائعة!' :
-    scorePercentage >= 40   ? 'جيد! استمر في التعلم واكتشف المزيد!' :
-                               'لا بأس، حاول مرة أخرى وستتحسن بالتأكيد!';
+    justFinishedEverything  ? t('quiz.result.legend') :
+    scorePercentage === 100 ? t('quiz.result.perfect') :
+    scorePercentage >= 70   ? t('quiz.result.great') :
+    scorePercentage >= 40   ? t('quiz.result.good') :
+                               t('quiz.result.retry');
 
   /* هل المرحلة التالية تقع في مستوى جديد كلياً؟ (يستحق تسمية مختلفة للزر) */
   const nextIsNewLevel = completionResult?.nextStage && completionResult.nextStage.levelId !== levelId;
@@ -603,7 +605,7 @@ function QuizPage() {
               className="text-sm mt-1 text-center"
               style={{ fontFamily: "'Cairo', sans-serif", color: '#8B4513' }}
             >
-              أكملت مرحلة "{currentStage?.title}"
+              {t('quiz.stageComplete', { stage: currentStage?.title })}
             </p>
 
             {/* دائرة الدرجة */}
@@ -624,7 +626,7 @@ function QuizPage() {
                 className="text-xs font-semibold mt-0.5"
                 style={{ fontFamily: "'Cairo', sans-serif", color: currentLevel.badgeText }}
               >
-                إجابة صحيحة
+                {t('quiz.correctAnswer')}
               </span>
             </div>
 
@@ -638,7 +640,7 @@ function QuizPage() {
                 className="font-bold text-sm"
                 style={{ fontFamily: "'Cairo', sans-serif", color: '#3D2B1F' }}
               >
-                +{finalPoints} نقطة
+                {t('quiz.points', { count: finalPoints })}
               </span>
             </div>
 
@@ -649,7 +651,7 @@ function QuizPage() {
                 className="w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl font-bold text-white press-effect no-tap-highlight mb-3"
                 style={{ backgroundColor: '#C8922A', fontFamily: "'Cairo', sans-serif" }}
               >
-                <span>{nextIsNewLevel ? 'الانتقال للمستوى التالي' : 'المرحلة التالية'}</span>
+                <span>{nextIsNewLevel ? t('quiz.nextLevel') : t('quiz.nextStage')}</span>
                 <i className="fi fi-rr-arrow-small-right" aria-hidden="true" style={{ fontSize: '14px' }} />
               </button>
             )}
@@ -661,7 +663,7 @@ function QuizPage() {
                 className="text-xs text-center mb-3 px-4"
                 style={{ fontFamily: "'Cairo', sans-serif", color: '#8B5A2B' }}
               >
-                أكملت كل المستويات الخمسة و25 مرحلة! يمكنك إعادة أي مرحلة من قائمة المراحل لتحسين نتيجتك.
+                {t('quiz.allCompleted')}
               </p>
             )}
 
@@ -672,14 +674,14 @@ function QuizPage() {
                 className="flex-1 py-3.5 rounded-2xl font-bold press-effect no-tap-highlight"
                 style={{ backgroundColor: '#F3F4F6', color: '#6B7280', fontFamily: "'Cairo', sans-serif" }}
               >
-                إعادة المحاولة
+                {t('common.retry')}
               </button>
               <button
                 onClick={handleBackToStages}
                 className="flex-1 py-3.5 rounded-2xl font-bold text-white press-effect no-tap-highlight"
                 style={{ backgroundColor: '#2D6A3F', fontFamily: "'Cairo', sans-serif" }}
               >
-                العودة للمراحل
+                {t('quiz.backToStagesShort')}
               </button>
             </div>
           </div>
@@ -724,13 +726,13 @@ function QuizPage() {
                 className="text-xs font-bold"
                 style={{ fontFamily: "'Cairo', sans-serif", color: '#8B5A2B' }}
               >
-                السؤال {currentQuestionIndex + 1} من {totalQuestions}
+                {t('quiz.progress', { current: currentQuestionIndex + 1, total: totalQuestions })}
               </span>
               <span
                 className="text-xs font-bold"
                 style={{ fontFamily: "'Cairo', sans-serif", color: '#8B5A2B' }}
               >
-                {correctCount} إجابة صحيحة
+                {t('quiz.correctCount', { count: correctCount })}
               </span>
             </div>
             <div
@@ -803,8 +805,8 @@ function QuizPage() {
                     style={{ fontFamily: "'Cairo', sans-serif", color: isCorrectAnswer ? '#2D6A3F' : '#DC2626' }}
                   >
                     {isCorrectAnswer
-                      ? 'إجابة صحيحة!'
-                      : `إجابة خاطئة، الصحيحة: ${question.options[question.correctIndex]}`}
+                      ? t('quiz.correctExclaim')
+                      : t('quiz.wrongAnswer', { answer: question.options[question.correctIndex] })}
                   </span>
                 </div>
                 {question.explanation && (
@@ -832,7 +834,7 @@ function QuizPage() {
                     className="w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl font-bold text-white press-effect no-tap-highlight"
                     style={{ backgroundColor: '#2D6A3F', fontFamily: "'Cairo', sans-serif" }}
                   >
-                    {isLastQuestion ? 'عرض النتيجة' : 'السؤال التالي'}
+                    {isLastQuestion ? t('quiz.showResult') : t('quiz.nextQuestion')}
                     <i className="fi fi-rr-arrow-small-right" aria-hidden="true" style={{ fontSize: '13px', color: '#FFFFFF' }} />
                   </button>
           </div>
@@ -866,13 +868,13 @@ function QuizPage() {
               className="font-bold text-lg mb-2 text-center"
               style={{ fontFamily: "'Cairo', sans-serif", color: '#3D2B1F' }}
             >
-              الخروج من الاختبار؟
+              {t('quiz.exitTitle')}
             </h3>
             <p
               className="text-sm text-center mb-4"
               style={{ fontFamily: "'Cairo', sans-serif", color: '#8B5A2B' }}
             >
-              لو خرجت الآن، ستفقد تقدمك في هذا الاختبار.
+              {t('quiz.exitBody')}
             </p>
             <div className="flex gap-3">
               <button
@@ -880,14 +882,14 @@ function QuizPage() {
                 className="flex-1 py-3 rounded-xl font-bold text-white"
                 style={{ fontFamily: "'Cairo', sans-serif", backgroundColor: '#2D6A3F' }}
               >
-                متابعة الاختبار
+                {t('quiz.continueQuiz')}
               </button>
               <button
                 onClick={confirmExit}
                 className="flex-1 py-3 rounded-xl font-bold"
                 style={{ fontFamily: "'Cairo', sans-serif", backgroundColor: '#F3F4F6', color: '#6B7280' }}
               >
-                الخروج
+                {t('quiz.exit')}
               </button>
             </div>
           </div>
