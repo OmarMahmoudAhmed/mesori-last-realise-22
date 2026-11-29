@@ -139,7 +139,7 @@ Key check (section 6): no missing keys in either locale; 312 keys per locale.
 ### D. Phase 7 — cleanup (in progress)
 - `src/data/quizzes.js`: archived in place (done). Keep.
 - `public/sw.js`: checked — there is no cache at all (every GET goes to the network), so no stale-language issue. Done.
-- `src/data/avatars.jsx`: six Arabic avatar `label` values are used as image `alt` text. Convert to `avatar.*` keys.
+- `src/data/avatars.jsx`: DONE — the six avatar labels use `avatar.*` keys (`cc2d1e8`).
 - `src/data/userProfile.js`, `src/data/levels.js`: Arabic fallback data shown only before Supabase content loads
   (and in tests with an empty DB). Keep Arabic for `ar-EG`; localize via keys or archive only when live
   data is guaranteed.
