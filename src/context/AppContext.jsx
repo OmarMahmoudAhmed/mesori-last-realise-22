@@ -1,4 +1,5 @@
 import { asset } from '../lib/assetUrl';
+import i18next from 'i18next';
 /*
  * =====================================================
  * AppContext.jsx - قلب التطبيق وذاكرته المشتركة
@@ -104,9 +105,9 @@ export function AppProvider({ children }) {
   // ---- بيانات المستخدم (تُملأ فعلياً من profiles بعد تسجيل الدخول) ----
   const [userProfile, setUserProfile] = useState({
     id:                  null,
-    name:                'مكتشف',
+    name:                i18next.t('common.discoverer'),
     age:                 null,
-    country:             'مصر',
+    country:             i18next.t('common.egypt'),
     countryFlag:         '🇪🇬',
     character:           'boy',
     gender:              null,   // 'male' | 'female' | null — منفصل تماماً عن الأفاتار المُختار
@@ -197,7 +198,7 @@ export function AppProvider({ children }) {
           id:                  data.id,
           name:                data.username,
           age:                 data.age,
-          country:             data.country || 'مصر',
+          country:             data.country || i18next.t('common.egypt'),
           countryFlag:         data.country_flag || '🇪🇬',
           character:           data.character,
           gender:              data.gender,
@@ -261,7 +262,13 @@ export function AppProvider({ children }) {
         // 2. تحويل البيانات إلى الشكل المتوقع من المكونات
         const formattedLevels = levelsData.map(level => {
           // ترتيب المراحل حسب order_index
-          const LEVEL_NAMES_AR = { 1: 'الأول', 2: 'الثاني', 3: 'الثالث', 4: 'الرابع', 5: 'الخامس' };
+          const LEVEL_ORDINAL_KEYS = {
+            1: 'appContext.levelOrdinal1',
+            2: 'appContext.levelOrdinal2',
+            3: 'appContext.levelOrdinal3',
+            4: 'appContext.levelOrdinal4',
+            5: 'appContext.levelOrdinal5',
+          };
           const stages = (level.stages || [])
             .sort((a, b) => a.order_index - b.order_index)
             .map(stage => ({
@@ -278,8 +285,10 @@ export function AppProvider({ children }) {
               // المرحلة 1 من أي مستوى تحتاج إكمال المستوى السابق،
               // وأي مرحلة تانية تحتاج إكمال المرحلة اللي قبلها فقط
               unlockCondition: stage.id === 1
-                ? `أكمل المستوى ${LEVEL_NAMES_AR[level.id - 1] || 'السابق'} لفتح هذا المستوى`
-                : `أكمل المرحلة ${stage.id - 1} لفتح هذه المرحلة`,
+                ? i18next.t('appContext.unlockLevel', {
+                    level: i18next.t(LEVEL_ORDINAL_KEYS[level.id - 1] || 'appContext.levelPrevious'),
+                  })
+                : i18next.t('appContext.unlockStage', { stage: stage.id - 1 }),
             }));
 
           return {
@@ -591,7 +600,7 @@ export function AppProvider({ children }) {
   /* تُستدعى من شاشة Onboarding بعد اختيار الاسم/العمر/الشخصية/الجنس */
   const completeOnboarding = useCallback(async (name, age, character, gender) => {
     if (!session?.user?.id) {
-      return { error: new Error('لا يوجد مستخدم مسجّل دخول') };
+      return { error: new Error(i18next.t('errors.noSignedInUser')) };
     }
     const { error } = await supabase
       .from('profiles')
@@ -756,7 +765,7 @@ export function AppProvider({ children }) {
    */
   const deleteAccount = useCallback(async () => {
     const userId = session?.user?.id;
-    if (!userId) return { error: new Error('لا يوجد مستخدم مسجّل دخول') };
+    if (!userId) return { error: new Error(i18next.t('errors.noSignedInUser')) };
 
     const { data, error } = await supabase.functions.invoke('delete-user-account', { method: 'POST' });
     if (error || !data?.success) {

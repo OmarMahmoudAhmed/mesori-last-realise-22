@@ -18,7 +18,9 @@
     "cancel": "Cancel",
     "logoAlt": "Mesori logo",
     "save": "Save",
-    "back": "Back"
+    "back": "Back",
+    "discoverer": "Explorer",
+    "egypt": "Egypt"
   },
   "ageBlocked": {
     "title": "Sorry, Mesori is not available to you right now",
@@ -337,7 +339,8 @@
   "errors": {
     "messageBlockedByMe": "You have blocked this player. Unblock them in Settings if you want to contact them.",
     "messageUnavailable": "We can't deliver the message to this player.",
-    "rateLimited": "You sent too many messages. Wait a while and try again."
+    "rateLimited": "You sent too many messages. Wait a while and try again.",
+    "noSignedInUser": "No signed-in user"
   },
   "messageFilter": {
     "email": "an email address",
@@ -345,5 +348,15 @@
     "phone": "a phone number",
     "social": "a social media account",
     "warning": "This message can't be sent because it contains {{type}}. Remove it to protect your privacy."
+  },
+  "appContext": {
+    "levelOrdinal1": "1",
+    "levelOrdinal2": "2",
+    "levelOrdinal3": "3",
+    "levelOrdinal4": "4",
+    "levelOrdinal5": "5",
+    "levelPrevious": "previous",
+    "unlockLevel": "Complete level {{level}} to unlock this level",
+    "unlockStage": "Complete stage {{stage}} to unlock this stage"
   }
 }

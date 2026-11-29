@@ -18,7 +18,9 @@
     "cancel": "إلغاء",
     "logoAlt": "شعار ميسوري",
     "save": "حفظ",
-    "back": "رجوع"
+    "back": "رجوع",
+    "discoverer": "مكتشف",
+    "egypt": "مصر"
   },
   "ageBlocked": {
     "title": "عذراً، ميسوري غير متاح لك حالياً",
@@ -337,7 +339,8 @@
   "errors": {
     "messageBlockedByMe": "أنت حاظر هذا اللاعب. ارفع الحظر من الإعدادات لو عايز تتواصل معاه.",
     "messageUnavailable": "مش قادرين نوصّل الرسالة لهذا اللاعب.",
-    "rateLimited": "بعتّ رسائل كتير. استنى شوية وحاول تاني."
+    "rateLimited": "بعتّ رسائل كتير. استنى شوية وحاول تاني.",
+    "noSignedInUser": "لا يوجد مستخدم مسجّل دخول"
   },
   "messageFilter": {
     "email": "بريد إلكتروني",
@@ -345,5 +348,15 @@
     "phone": "رقم هاتف",
     "social": "حساب تواصل اجتماعي",
     "warning": "لا يمكن إرسال الرسالة لأنها تحتوي على {{type}}. شيله عشان نحمي خصوصيتك."
+  },
+  "appContext": {
+    "levelOrdinal1": "الأول",
+    "levelOrdinal2": "الثاني",
+    "levelOrdinal3": "الثالث",
+    "levelOrdinal4": "الرابع",
+    "levelOrdinal5": "الخامس",
+    "levelPrevious": "السابق",
+    "unlockLevel": "أكمل المستوى {{level}} لفتح هذا المستوى",
+    "unlockStage": "أكمل المرحلة {{stage}} لفتح هذه المرحلة"
   }
 }
