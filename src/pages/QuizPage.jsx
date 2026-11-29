@@ -244,7 +244,7 @@ function QuizPage() {
 
         if (fetchError) {
           console.error('❌ خطأ في تحميل الأسئلة:', fetchError);
-          setError(fetchError.message);
+          setError(t('quiz.loadErrorBody'));
           setQuestions([]);
           return;
         }
@@ -290,7 +290,7 @@ function QuizPage() {
 
       } catch (err) {
         console.error('❌ خطأ غير متوقع:', err);
-        setError(err.message);
+        setError(t('quiz.loadErrorBody'));
         setQuestions([]);
       } finally {
         setLoading(false);

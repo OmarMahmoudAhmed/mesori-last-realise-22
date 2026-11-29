@@ -139,6 +139,7 @@
   "quiz": {
     "loading": "جاري تحميل الأسئلة...",
     "loadError": "حدث خطأ في تحميل الأسئلة",
+    "loadErrorBody": "حاول تاني بعد شوية.",
     "backToStages": "الرجوع لقائمة المراحل",
     "unavailableTitle": "هذا الاختبار غير متاح بعد",
     "unavailableBody": "سيتم إضافة أسئلة مرحلة \"{{stage}}\" قريباً.",
@@ -337,6 +338,18 @@
     "unknown": "فشل تسجيل الدخول بجوجل. جرب تاني أو استخدم البريد وكلمة المرور."
   },
   "errors": {
+    "authRequired": "يجب تسجيل الدخول أولاً",
+    "termsNotAccepted": "لازم توافق على شروط الاستخدام الأول.",
+    "messageSelf": "مينفعش تبعت رسالة لنفسك",
+    "messageEmpty": "الرسالة فارغة",
+    "messageTooLong": "الرسالة طويلة",
+    "userNotFound": "اللاعب غير موجود",
+    "inviteSelf": "مينفعش تدعو نفسك",
+    "reportSelf": "مينفعش تبلّغ عن نفسك",
+    "reportInvalidReason": "سبب البلاغ غير صالح",
+    "reportUserNotFound": "اللاعب غير موجود",
+    "reportDailyLimit": "وصلت للحد اليومي من البلاغات، حاول بكرة",
+    "reportMessageNotFound": "الرسالة غير موجودة",
     "messageBlockedByMe": "أنت حاظر هذا اللاعب. ارفع الحظر من الإعدادات لو عايز تتواصل معاه.",
     "messageUnavailable": "مش قادرين نوصّل الرسالة لهذا اللاعب.",
     "rateLimited": "بعتّ رسائل كتير. استنى شوية وحاول تاني.",

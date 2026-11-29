@@ -15,6 +15,7 @@ import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
 import { useApp } from '../../context/AppContext';
+import { reportErrorText } from '../../lib/serverErrors';
 
 const REASONS = [
   { id: 'harassment',    labelKey: 'report.reasons.harassment' },
@@ -43,8 +44,8 @@ function ReportModal({ reportedUserId, reportedName, notificationId = null, onCl
     setState('sending');
     const { error } = await reportUser({ reportedUserId, reason, details: details.trim(), notificationId });
     if (error) {
-      // رسالة الحد اليومي مكتوبة بالعربي من السيرفر؛ أي خطأ تاني نعرض له رسالة عامة
-      setErrorText(error.message?.includes('الحد اليومي') ? error.message : t('report.genericError'));
+      // السيرفر بيرمي أكواد ثابتة؛ أي كود مش معروف نعرض له رسالة عامة
+      setErrorText(reportErrorText(error, t) || t('report.genericError'));
       setState('error');
     } else {
       setState('sent');

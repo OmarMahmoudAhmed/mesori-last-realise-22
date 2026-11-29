@@ -139,6 +139,7 @@
   "quiz": {
     "loading": "Loading questions...",
     "loadError": "Something went wrong while loading the questions",
+    "loadErrorBody": "Please try again in a moment.",
     "backToStages": "Back to the stages list",
     "unavailableTitle": "This quiz is not available yet",
     "unavailableBody": "Questions for the \"{{stage}}\" stage are coming soon.",
@@ -337,6 +338,18 @@
     "unknown": "Google sign-in failed. Try again or use email and password."
   },
   "errors": {
+    "authRequired": "Please sign in first",
+    "termsNotAccepted": "Please accept the terms of use first.",
+    "messageSelf": "You can't send a message to yourself",
+    "messageEmpty": "The message is empty",
+    "messageTooLong": "The message is too long",
+    "userNotFound": "Player not found",
+    "inviteSelf": "You can't invite yourself",
+    "reportSelf": "You can't report yourself",
+    "reportInvalidReason": "Invalid report reason",
+    "reportUserNotFound": "Player not found",
+    "reportDailyLimit": "You've reached the daily report limit. Try again tomorrow.",
+    "reportMessageNotFound": "Message not found",
     "messageBlockedByMe": "You have blocked this player. Unblock them in Settings if you want to contact them.",
     "messageUnavailable": "We can't deliver the message to this player.",
     "rateLimited": "You sent too many messages. Wait a while and try again.",
