@@ -1,0 +1,194 @@
+# Mesori i18n — handoff for the next agent
+
+Arabic summary (ملخص): المشروع بقى بيدعم لغات متعددة. المحتوى من الداتابيز بيتقرأ باللغة المختارة،
+والواجهة متترجمة جزئياً (حوالي 70%). الإنجليزي (en-US) لسه مخفي (`ready: false`) لحد ما الترجمة تكتمل.
+الشغل المتبقي موضح تحت بالترتيب.
+
+## 1. Where things are
+
+- Repo: `repo/` (git, branch `i18n/infrastructure`, base `main`). Last commit: `f04af44`.
+- The repo has NO push credentials in the sandbox. The user pushes from their machine.
+- Project Supabase id: `nblmltwjkqlcixguiioq`. Migrations **001–021 are applied**; new migrations
+  **022 and 023 are written but NOT applied** (apply them from Supabase after the user approves).
+- Tests: `npx vitest run` → 152 pass, 3 fail. The 3 failures are pre-existing age-gate tests in
+  `src/core-flows.test.jsx` (5s timeouts). They were failing before any i18n work. Do not "fix" them as part of i18n.
+- Build: `npx vite build` passes.
+- After pulling on a machine with Android: run `npx cap sync android` once (registers `@capacitor/device`).
+
+## 2. Commits on the branch (oldest → newest)
+
+- `90ab436` archive unused `src/data/quizzes.js` in place (not deleted, header comment added)
+- `0cce446` deps: i18next, react-i18next, @capacitor/device (+ android gradle registration)
+- `94ea09c` i18n infrastructure: `src/i18n/*`, `main.jsx` waits for init
+- `2216a67` DB: migrations 018, 019, 020
+- `2130594` client reads content by language (AppContext, QuizPage, ProfilePage, PlayerProfileModal, content.js) + migration 021
+- `b8741ed` phase 3: direction follows document language, physical→logical CSS utilities
+- `7937d54`, `144e8ee`, `dd00ab2`, `1721b5f`, `97fa847`, `f36dc12`, `3043966`, `930c5ad`, `dc49ed8`: phase 4 batches 1–9
+- `0679e47`, `5b886d7`, `03d5c6d`, `1fb99de`, `0195326`, `3fb3dfa`: phase 4 batches 10–15
+- `9590379`: phase 5 batch 16 — stable `report_user` codes (migration 022), localized quiz load errors
+- `85a3873`: phase 5 batch 17 — i18n keys on message/match-invite notifications (migration 023),
+  stable `send_message` / `invite_friendly_match` codes
+- `cc2d1e8`: phase 7 batch 18 — localized avatar labels (`avatar.*`)
+
+## 3. Architecture (what exists and how it works)
+
+### Languages
+- `src/i18n/languages.js`: `LANGUAGES` registry. Each entry: `nativeName`, `dir`, `ready`.
+  - `ar-EG`: ready, base language (content in DB base tables is Arabic).
+  - `en-US`: `ready: false`. Flip to `true` ONLY when all visible UI strings are translated.
+  - `BASE_LANGUAGE = 'ar-EG'`, `DEFAULT_LANGUAGE = 'en-US'`, `STORAGE_KEY = 'mesori.language'`.
+- `src/i18n/resolveLanguage.js`: pure function. Order: saved choice (if ready) → device languages
+  (exact match, then primary subtag: `en-GB`→`en-US`, `ar-SA`→`ar-EG`) → default (`en-US` if ready, else `ar-EG`).
+- `src/i18n/deviceLanguages.js`: Capacitor `Device.getLanguageTag()` (1s timeout) + `navigator.languages`.
+- `src/i18n/index.js`: `initI18n()` (called in `main.jsx` before render), `loadLanguage()` (lazy JSON import),
+  `setLanguage(code)` (throws if not ready), `applyDocumentLanguage()` (sets `<html lang dir>`).
+- `src/i18n/locales/ar-EG.json`, `en-US.json`: nested JSON, same key set (currently 308 keys each).
+- `src/lib/serverErrors.js`: stable-code → `t()` mapping for messages/invites/reports; keeps legacy Arabic fallbacks.
+- `src/lib/notificationText.js`: reads `title_key/title_params/body_key/body_params` from server notifications,
+  falls back to stored Arabic text for old rows.
+
+### Content (DB)
+- `src/i18n/content.js`: `getContentLanguage()`, `fetchContent(lang)` (cached per language, failed requests
+  not cached), `fetchBadgeCatalog(lang)`, `resetContentCache()` (tests only).
+- Use `get_content` for levels/stages/badges, `get_stage_questions` for a stage's questions.
+
+### Component pattern (use this everywhere)
+```js
+import { useTranslation } from 'react-i18next';
+// inside the component, first line:
+const { t } = useTranslation();
+// JSX text:      {t('section.key')}
+// attributes:    placeholder={t('section.key')}  aria-label={t('section.key')}
+// interpolation: {t('section.key', { name: value })}   locale value: "Hi {{name}}"
+// counts:        {t('section.key', { count: n })}
+// module-level data (cannot call hooks): store labelKey, call t(item.labelKey) in render
+```
+- Keep the Arabic value in `ar-EG.json` EXACTLY equal to the original Arabic in the source (copy-paste).
+- Keys are namespaced: `common.*`, `auth.*`, `profile.*`, `quiz.*`, `vs.*`, `vsLobby.*`, `leaderboard.*`,
+  `report.*`, `notifications.*`, `ageGate.*`, `ageBlocked.*`, `blockedUsers.*`, `onboarding.*`, `settings.*`, `nav.*`, `header.*`.
+- Reuse existing keys when the text is identical (e.g. `common.cancel`, `common.close`, `common.retry`,
+  `common.loading`, `common.back`, `common.save`, `report.sending`).
+
+### Direction
+- `index.html` keeps static `lang="ar" dir="rtl"` (no flash for Arabic). `applyDocumentLanguage` overrides at startup.
+- Components must NOT hardcode `dir=`. Use logical Tailwind classes: `ms-/me-`, `ps-/pe-`, `start-/end-`, `text-start/text-end`.
+  Tailwind is 3.4+. Keep centering `left-1/2` as-is.
+- Remaining `dir="ltr"` on BottomNav/Header/QuizPage is intentional (keeps those specific elements LTR).
+
+### Database (applied)
+- `018_i18n_read_functions.sql` + `018b` (live-only fix recorded as `i18n_018b_get_content_difficulty`): `localized_question(level, stage, id, lang)`, `get_content(lang)`.
+- `019_i18n_rpc_language_param.sql`: `get_match_question(uuid, int, text default 'ar-EG')`,
+  `get_current_match_state(uuid, text default 'ar-EG')`, `submit_quiz_answer(int,int,int,int,text default 'ar-EG')`.
+  Old signatures dropped. Grants: authenticated + service_role. Correct answer always from base table.
+- `020_translation_integrity.sql`: `question_translations.correct_index` (NOT NULL, equals base).
+  Triggers reject translations with different option count or correct index; reject base option-count changes
+  when translations disagree. Limitation: changing a base `correct_index` is NOT guarded — update translations manually.
+- `021_i18n_client_reads.sql`: `get_content` now also returns `name_ar`/`name_en`; `get_stage_questions(level, stage, lang)`.
+- Translations exist for all 393 questions, 5 levels, 25 stages, 6 badges (en-US). Verified option counts and correct_index.
+- Question key everywhere is the triple `(level_id, stage_id, id)`. Never look up questions by `id` alone.
+
+## 4. Remaining work (in priority order)
+
+### A. Finish phase 4 — DONE (batches 10–15)
+All user-visible UI strings are keyed. Remaining Arabic is comments/console logs, legal modals (phase 6),
+intentional `messageFilter` rules/fallbacks, and legacy server-error fallbacks.
+Key check (section 6): no missing keys in either locale; 308 keys per locale.
+
+### B. Phase 5 — error codes / server notifications — mostly done
+- Migration `022_report_error_codes.sql`: `report_user()` raises stable codes
+  (`AUTH_REQUIRED`, `REPORT_SELF`, `REPORT_INVALID_REASON`, `REPORT_TARGET_NOT_FOUND`,
+  `REPORT_DAILY_LIMIT`, `REPORT_MESSAGE_NOT_FOUND`). `ReportModal.jsx` uses `reportErrorText()`.
+  Note: the old client check for `'الحد اليومي'` never matched the real `'للحد اليومي'` server text — fixed by codes.
+- Migration `023_notification_i18n_keys.sql`: adds `title_key/title_params/body_key/body_params`,
+  backfills old message/match-invite rows, and redefines `send_message` / `invite_friendly_match`
+  with stable codes plus i18n keys. `NotificationBell.jsx` reads them through `notificationText.js`.
+- `QuizPage.jsx` no longer renders raw `fetchError.message` / `err.message`.
+- Client keeps legacy Arabic mapping during rollout (`serverErrors.js`, `notificationText.js`).
+- Still optional / lower priority: stable codes and i18n keys for the VS functions
+  (`finalize_match`, `finalize_match_as_forfeit`, `void_match`, `award_badge_if_new`) and their Arabic
+  `RAISE EXCEPTION` / notification bodies. The client does not parse those texts today, so they only
+  surface as raw Arabic while `en-US` is hidden.
+- **Migrations 022 and 023 are not applied to the live project yet.**
+
+### C. Phase 6 — legal and filter (needs human/lawyer)
+- `src/lib/legal.js`, `LegalModal.jsx`, `TermsConsentModal.jsx`: English US terms and privacy policy must be written and reviewed
+  by a qualified lawyer. Do not ship machine-drafted legal text as final.
+- Bump `TERMS_VERSION` when the text changes so users re-consent.
+- The app targets school-age users. Review US children's privacy rules (COPPA) before enabling en-US.
+- `messageFilter.js`: English rules (see A).
+
+### D. Phase 7 — cleanup (in progress)
+- `src/data/quizzes.js`: archived in place (done). Keep.
+- `public/sw.js`: checked — there is no cache at all (every GET goes to the network), so no stale-language issue. Done.
+- `src/data/avatars.jsx`: six Arabic avatar `label` values are used as image `alt` text. Convert to `avatar.*` keys.
+- `src/data/userProfile.js`, `src/data/levels.js`: Arabic fallback data shown only before Supabase content loads
+  (and in tests with an empty DB). Keep Arabic for `ar-EG`; localize via keys or archive only when live
+  data is guaranteed.
+- Duplicate level names: `AppContext` reads localized `level.name` plus `name_ar`/`name_en`.
+  `nameEn` currently means the "Level N" card label, not translated content — decide before en-US launch.
+
+### E. Phase 8 — verification (needs a real device)
+- Device language matrix: `ar` → Arabic RTL; `en` → English LTR; `ja` / `fr` (unsupported) → English once en-US is ready.
+- Visual RTL/LTR check on every screen (Arabic must look identical to before).
+- VS match between two devices in different languages (options order must be identical for both players).
+- Offline behaviour.
+- Android: run `npx cap sync android`, rebuild native app.
+
+### F. Japanese and more languages (later, user request)
+- Planned: ja-JP, ko-KR, es-ES, de-DE, fr-FR. Steps: add entry in `languages.js`, add JSON locale + loader in `index.js`,
+  add rows in `languages` table and the four `*_translations` tables, add `question_translations` rows (393 questions),
+  add a CJK-capable font fallback for Japanese/Korean. Get native review for the Egyptian-history content.
+
+## 5. Known issues / risks
+
+- `questions.correct_index` is readable by anyone with the anon key (RLS `Public questions read` + client selects it).
+  Pre-existing. A fix would serve quiz questions via an RPC that omits `correct_index` and validates answers server-side.
+  `get_stage_questions` currently still returns `correct_index` to keep behaviour unchanged.
+- `.env` with a service-role key is tracked in git (commit `33110e0`). The user has said they will handle it before upload.
+  Do not print or copy the key. Rotate it and untrack `.env`.
+- Commits are authored as "Claude <claude@anthropic.com>". Amend the author if needed.
+- Japanese is NOT added yet (user will add later).
+- `en-US` is `ready: false`. Do not flip it until visible strings and legal text are done, otherwise English users see mixed languages.
+
+## 6. Verification snippets
+
+Build and tests:
+```
+npx vite build
+npx vitest run
+```
+Key check (every used key exists in both locales):
+```
+python3 - <<'PY'
+import json, re, os
+def flat(d, p=''):
+    o = {}
+    for k, v in d.items():
+        o.update(flat(v, f'{p}{k}.') if isinstance(v, dict) else {f'{p}{k}': v})
+    return o
+ar = flat(json.load(open('src/i18n/locales/ar-EG.json', encoding='utf-8')))
+en = flat(json.load(open('src/i18n/locales/en-US.json', encoding='utf-8')))
+used = set()
+for root, _, fs in os.walk('src'):
+    for f in fs:
+        if f.endswith(('.jsx', '.js')) and '.test.' not in f:
+            txt = open(os.path.join(root, f), encoding='utf-8').read()
+            used.update(re.findall(r"\bt\(\s*'([a-zA-Z0-9_.]+)'", txt))
+            used.update(re.findall(r"labelKey:\s*'([a-zA-Z0-9_.]+)'", txt))
+print('missing ar:', sorted(k for k in used if k not in ar))
+print('missing en:', sorted(k for k in used if k not in en))
+PY
+```
+Leftover visible Arabic in a file (excludes comments and console):
+```
+grep -nP '[\x{0600}-\x{06FF}]' FILE | grep -vP '^\d+:\s*(\*|//|/\*|\{/\*|\s*\*)' | grep -vP "// |/\*|\*/|console"
+```
+
+## 7. Batch method (how earlier batches were done)
+
+`i18n_util.py` (repo root, not `tools/`) provides `run(path, sig_regex, items)`. Each item: `('sub'|'line', search, replacement, expected_count, key, ar, en)`.
+- `sub` = substring that must occur exactly `expected_count` times.
+- `line` = whole stripped line equal to `search`.
+- Nothing is written unless every item matches; the Arabic value is asserted to exist in the original file (`git show HEAD:`).
+- The hook `const { t } = useTranslation();` is inserted after the component signature and the import after the last top-level import.
+- Put every batch in its own commit. Build and test after each batch.
