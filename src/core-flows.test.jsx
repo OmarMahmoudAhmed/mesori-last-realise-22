@@ -9,6 +9,19 @@ vi.mock('./lib/ads', () => ({
   // showRewardedAd: vi.fn(async () => ({ rewarded: false })),
   // grantAdFreeHour: vi.fn(),
 }));
+
+/*
+ * بوابة السن بتشتغل على تطبيق الأندرويد الأصلي بس (`isNative()` في App.jsx)،
+ * والاختبارات دي بتجرب مسار الأندرويد، فبنعمل mock للمنصة كأنها native
+ * عشان ما نغيّرش سلوك التطبيق الحقيقي.
+ */
+vi.mock('./lib/platform', () => ({
+  isNative: () => true,
+  isIOS: () => false,
+  isStandalone: () => false,
+  isIOSWeb: () => false,
+}));
+
 import { AppProvider, useApp } from './context/AppContext';
 import { supabase } from './lib/supabaseClient';
 import App from './App';
