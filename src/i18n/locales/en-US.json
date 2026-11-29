@@ -197,7 +197,21 @@
     "sendError": "Something went wrong while sending. Please try again.",
     "send": "Send",
     "rankUpAria": "Your rank went up {{count}} places",
-    "rankDownAria": "Your rank went down {{count}} places"
+    "rankDownAria": "Your rank went down {{count}} places",
+    "trophyGold": "First place",
+    "trophySilver": "Second place",
+    "trophyBronze": "Third place",
+    "title": "Leaderboard",
+    "description1": "Here you can see the best players",
+    "description2": "on their journey through ancient Egyptian history!",
+    "loading": "Loading the leaderboard...",
+    "empty": "No one is on the leaderboard yet — be the first player!",
+    "pointLabel": "points",
+    "overtakenToast": "Someone passed you in the leaderboard! 😬 Keep playing and take your place back",
+    "improvedToast": "You passed someone in the leaderboard! 🎉 You are now rank {{rank}}",
+    "rank": "Rank",
+    "player": "Player",
+    "pointsHeader": "Points"
   },
   "quizGroup": {
     "chooseStage": "Choose a stage",

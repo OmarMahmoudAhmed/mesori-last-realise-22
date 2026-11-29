@@ -39,6 +39,7 @@
  * =====================================================
  */
 
+import { useTranslation } from 'react-i18next';
 import React, { useState, useEffect, useRef } from 'react';
 import AppWrapper        from '../components/layout/AppWrapper';
 import Header            from '../components/layout/Header';
@@ -55,26 +56,29 @@ import { getLastSeenRank, saveLastSeenRank, computeRankChange } from '../lib/ran
 import { notifyRankOvertaken, notifyRankImproved } from '../lib/notifications';
 
 const TROPHY_STYLES = {
-  gold:   { iconClass: 'fi-sr-first-medal',  color: '#F5B700', label: 'المركز الأول'  },
-  silver: { iconClass: 'fi-sr-second-medal', color: '#A8A8B3', label: 'المركز الثاني' },
-  bronze: { iconClass: 'fi-sr-third-medal',  color: '#CD7F32', label: 'المركز الثالث' },
+  gold:   { iconClass: 'fi-sr-first-medal',  color: '#F5B700', labelKey: 'leaderboard.trophyGold'  },
+  silver: { iconClass: 'fi-sr-second-medal', color: '#A8A8B3', labelKey: 'leaderboard.trophySilver' },
+  bronze: { iconClass: 'fi-sr-third-medal',  color: '#CD7F32', labelKey: 'leaderboard.trophyBronze' },
 };
 
 function TrophyIcon({ type }) {
+  const { t } = useTranslation();
+
   if (!type || !TROPHY_STYLES[type]) return null;
-  const { iconClass, color, label } = TROPHY_STYLES[type];
+  const { iconClass, color, labelKey } = TROPHY_STYLES[type];
 
   return (
     <i
       className={`fi ${iconClass}`}
       role="img"
-      aria-label={label}
+      aria-label={t(labelKey)}
       style={{ fontSize: '28px', color, filter: `drop-shadow(0 2px 3px ${color}66)` }}
     />
   );
 }
 
 function LeaderboardPage() {
+  const { t } = useTranslation();
 
   const { goBack, userProfile, session } = useApp();
 
@@ -133,8 +137,8 @@ function LeaderboardPage() {
           id: Date.now(),
           direction: change.overtaken ? 'down' : 'up',
           message: change.overtaken
-            ? 'حد تخطاك في الترتيب! 😬 كمّل العب وارجع مكانك'
-            : `تخطيت حد في الترتيب! 🎉 دلوقتي في المركز ${current.rank}`,
+            ? t('leaderboard.overtakenToast')
+            : t('leaderboard.improvedToast', { rank: current.rank }),
         });
         toastTimeoutRef.current = setTimeout(() => setToast(null), 4000);
       }
@@ -185,7 +189,7 @@ function LeaderboardPage() {
         <div className="flex items-end justify-between px-4 pt-2 gap-2">
           <img
             src={EgyptianLogo}
-            alt="شعار ميسوري"
+            alt={t('common.logoAlt')}
             width={82}
             height={82}
             className="drop-shadow-lg flex-shrink-0"
@@ -207,15 +211,15 @@ function LeaderboardPage() {
               className="font-bold text-base"
               style={{ fontFamily: "'Cairo', sans-serif", color: '#805D1B' }}
             >
-              قائمة المتصدرين
+              {t('leaderboard.title')}
             </span>
 
             <p
               className="text-center text-xs mt-2 px-1"
               style={{ fontFamily: "'Cairo', sans-serif", color: '#8B4513', lineHeight: 1.6 }}
             >
-              هنا يمكنك الاطلاع على أفضل اللاعبين
-              <br />في رحلتهم عبر تاريخ مصر القديمة!
+              {t('leaderboard.description1')}
+              <br />{t('leaderboard.description2')}
             </p>
           </div>
 
@@ -232,24 +236,24 @@ function LeaderboardPage() {
             className="grid grid-cols-3 px-4 py-2 rounded-t-xl mb-1"
             style={{ backgroundColor: '#3D2B1F' }}
           >
-            {['الترتيب', 'اللاعب', 'النقاط'].map((header) => (
+            {['leaderboard.rank', 'leaderboard.player', 'leaderboard.pointsHeader'].map((header) => (
               <span
                 key={header}
                 className="text-center text-xs font-bold text-white"
                 style={{ fontFamily: "'Cairo', sans-serif" }}
               >
-                {header}
+                {t(header)}
               </span>
             ))}
           </div>
 
           {loading ? (
             <p className="text-center text-sm py-8" style={{ fontFamily: "'Cairo', sans-serif", color: '#8B5A2B' }}>
-              جاري تحميل الترتيب...
+              {t('leaderboard.loading')}
             </p>
           ) : players.length === 0 ? (
             <p className="text-center text-sm py-8" style={{ fontFamily: "'Cairo', sans-serif", color: '#8B5A2B' }}>
-              لسه محدش ظهر في الترتيب — كن أول اللاعبين!
+              {t('leaderboard.empty')}
             </p>
           ) : (
           <div className="space-y-1.5">
@@ -312,7 +316,7 @@ function LeaderboardPage() {
                         className="text-xs"
                         style={{ fontFamily: "'Cairo', sans-serif", color: isMe ? 'rgba(255,255,255,0.7)' : '#8B5A2B' }}
                       >
-                        Level {player.levelReached}
+                        {t('leaderboard.levelReached', { level: player.levelReached })}
                       </p>
                     </div>
                   </div>
@@ -329,7 +333,7 @@ function LeaderboardPage() {
                       className="text-xs"
                       style={{ fontFamily: "'Cairo', sans-serif", color: isMe ? 'rgba(255,255,255,0.7)' : '#8B5A2B', fontSize: '10px' }}
                     >
-                      نقطة
+                      {t('leaderboard.pointLabel')}
                     </p>
                   </div>
 
