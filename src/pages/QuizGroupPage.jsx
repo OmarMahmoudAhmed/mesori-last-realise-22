@@ -23,6 +23,7 @@
  * =====================================================
  */
 
+import { useTranslation } from 'react-i18next';
 import React from 'react';
 import AppWrapper        from '../components/layout/AppWrapper';
 import Header            from '../components/layout/Header';
@@ -31,6 +32,7 @@ import ExplorerCharacter from '../components/shared/ExplorerCharacter';
 import { useApp }        from '../context/AppContext';
 
 function QuizGroupPage() {
+  const { t } = useTranslation();
 
   /*
    * نجلب من Context:
@@ -133,7 +135,7 @@ function QuizGroupPage() {
                   color:      '#8B4513',
                 }}
               >
-                اختر المرحلة
+                {t('quizGroup.chooseStage')}
               </span>
               <div className="w-7 h-px" style={{ backgroundColor: '#C8922A' }} />
             </div>
@@ -170,7 +172,7 @@ function QuizGroupPage() {
                 {currentLevel.maxPoints}
               </p>
               <p className="text-[11px] mt-0.5" style={{ color: '#8B5A2B', fontFamily: "'Cairo', sans-serif" }}>
-                نقطة ممكنة
+                {t('quizGroup.pointsPossible')}
               </p>
             </div>
           </div>
@@ -191,7 +193,7 @@ function QuizGroupPage() {
                 {currentLevel.quizCount}
               </p>
               <p className="text-[11px] mt-0.5" style={{ color: '#8B5A2B', fontFamily: "'Cairo', sans-serif" }}>
-                اختبارات
+                {t('quizGroup.quizzes')}
               </p>
             </div>
           </div>
@@ -301,7 +303,7 @@ function QuizGroupPage() {
                   }}
                   onClick={(e) => { e.stopPropagation(); handleStartStage(stage); }}
                 >
-                  ابدأ
+                  {t('quizGroup.start')}
                   {/* أيقونة Flaticon Uicons (fi fi-rr-arrow-small-right) بدلاً من صورة PNG */}
                   <i className="fi fi-rr-arrow-small-right" aria-hidden="true" style={{ fontSize: '14px', color: '#FFFFFF' }} />
                 </button>
