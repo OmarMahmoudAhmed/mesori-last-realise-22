@@ -227,5 +227,35 @@
     "creatingAccount": "جاري إنشاء الحساب...",
     "startJourney": "ابدأ الرحلة",
     "createAccount": "إنشاء الحساب"
+  },
+  "vsLobby": {
+    "inviteError": "تعذّر إرسال الدعوة، حاول تاني",
+    "title": "1 ضد 1",
+    "yourRating": "تصنيفك: {{rating}} · {{wins}} فوز / {{losses}} خسارة",
+    "randomMatch": "مباراة عشوائية",
+    "randomMatchHint": "خصم عشوائي، فوز يكسبك نقاط ورصيد إضافي",
+    "friendlyMatch": "مباراة ودّية مع صديق",
+    "searching": "بندوّر على خصم...",
+    "searchFriend": "ابحث عن صديق باسمه",
+    "usernamePlaceholder": "اكتب اسم المستخدم...",
+    "inviteSent": "تم إرسال الدعوة لـ {{name}}! هتوصله إشعار فوراً.",
+    "invite": "دعوة"
+  },
+  "onboarding": {
+    "removeError": "تعذّر إزالة بياناتك تلقائياً. حاول تاني، أو راسلنا من صفحة السياسات.",
+    "errorName": "من فضلك اكتب اسمك",
+    "errorGender": "من فضلك اختار الجنس",
+    "saveError": "حصلت مشكلة في الحفظ، حاول تاني",
+    "welcome": "أهلاً بيك في ميسوري!",
+    "intro": "قبل ما نبدأ رحلتك في مصر القديمة، عايزين نعرفك أكتر",
+    "chooseCharacter": "اختار شخصيتك",
+    "fields": {
+      "name": "اسمك",
+      "age": "عمرك",
+      "gender": "الجنس"
+    },
+    "namePlaceholder": "مثال: أحمد",
+    "saving": "جاري الحفظ...",
+    "start": "ابدأ المغامرة 🚀"
   }
 }

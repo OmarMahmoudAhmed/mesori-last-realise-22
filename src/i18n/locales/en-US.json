@@ -227,5 +227,35 @@
     "creatingAccount": "Creating account...",
     "startJourney": "Start your journey",
     "createAccount": "Create account"
+  },
+  "vsLobby": {
+    "inviteError": "Couldn't send the invite. Please try again.",
+    "title": "1 vs 1",
+    "yourRating": "Your rating: {{rating}} · {{wins}} wins / {{losses}} losses",
+    "randomMatch": "Random match",
+    "randomMatchHint": "A random opponent. Winning earns you points and extra balance.",
+    "friendlyMatch": "Friendly match with a friend",
+    "searching": "Looking for an opponent...",
+    "searchFriend": "Search for a friend by username",
+    "usernamePlaceholder": "Type a username...",
+    "inviteSent": "Invite sent to {{name}}! They will get a notification right away.",
+    "invite": "Invite"
+  },
+  "onboarding": {
+    "removeError": "We couldn't remove your data automatically. Please try again, or contact us from the policies page.",
+    "errorName": "Please enter your name",
+    "errorGender": "Please choose your gender",
+    "saveError": "Something went wrong while saving. Please try again.",
+    "welcome": "Welcome to Mesori!",
+    "intro": "Before we start your journey through ancient Egypt, we want to get to know you better.",
+    "chooseCharacter": "Choose your character",
+    "fields": {
+      "name": "Your name",
+      "age": "Your age",
+      "gender": "Gender"
+    },
+    "namePlaceholder": "e.g. Ahmed",
+    "saving": "Saving...",
+    "start": "Start the adventure 🚀"
   }
 }

@@ -9,6 +9,7 @@
  * =====================================================
  */
 
+import { useTranslation } from 'react-i18next';
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { AVATARS, AvatarDisplay } from '../data/avatars';
@@ -16,6 +17,7 @@ import AgeBlockedScreen from '../components/shared/AgeBlockedScreen';
 import { MIN_AGE, MAX_AGE, markDeviceAgeBlocked } from '../lib/ageGate';
 
 function OnboardingPage() {
+  const { t } = useTranslation();
   const { session, completeOnboarding, deleteAccount } = useApp();
 
   const [name, setName] = useState(session?.user?.user_metadata?.name || '');
@@ -37,7 +39,7 @@ function OnboardingPage() {
     const { error: delError } = await deleteAccount();
     setRemoving(false);
     // لو نجح، deleteAccount بيعمل signOut فالتطبيق بينقلنا لمسار غير المسجّلين تلقائياً
-    if (delError) setRemoveError('تعذّر إزالة بياناتك تلقائياً. حاول تاني، أو راسلنا من صفحة السياسات.');
+    if (delError) setRemoveError(t('onboarding.removeError'));
   };
 
   const handleSubmit = async (e) => {
@@ -48,11 +50,11 @@ function OnboardingPage() {
     const ageNum = parseInt(age, 10);
 
     if (!trimmedName) {
-      setError('من فضلك اكتب اسمك');
+      setError(t('onboarding.errorName'));
       return;
     }
     if (!age || isNaN(ageNum) || ageNum < 1 || ageNum > MAX_AGE) {
-      setError('من فضلك اكتب عمرك بالأرقام');
+      setError(t('ageGate.errorNumeric'));
       return;
     }
     if (ageNum < MIN_AGE) {
@@ -60,7 +62,7 @@ function OnboardingPage() {
       return;
     }
     if (!gender) {
-      setError('من فضلك اختار الجنس');
+      setError(t('onboarding.errorGender'));
       return;
     }
 
@@ -73,7 +75,7 @@ function OnboardingPage() {
         await removeUnderageAccount();
         return;
       }
-      setError('حصلت مشكلة في الحفظ، حاول تاني');
+      setError(t('onboarding.saveError'));
       console.error('❌ فشل حفظ بيانات Onboarding:', submitError);
     }
     // لو نجح: userProfile.onboardingCompleted بقت true تلقائياً،
@@ -93,10 +95,10 @@ function OnboardingPage() {
         <div className="text-center mb-8">
           <div className="text-5xl mb-3">🏺</div>
           <h1 className="text-2xl font-black mb-2" style={{ color: '#F4E2BC' }}>
-            أهلاً بيك في ميسوري!
+            {t('onboarding.welcome')}
           </h1>
           <p className="text-sm" style={{ color: '#805D1B' }}>
-            قبل ما نبدأ رحلتك في مصر القديمة، عايزين نعرفك أكتر
+            {t('onboarding.intro')}
           </p>
         </div>
 
@@ -108,7 +110,7 @@ function OnboardingPage() {
           {/* اختيار الشخصية */}
           <div className="mb-5">
             <label className="block font-bold text-sm mb-3" style={{ color: '#3D2B1F' }}>
-              اختار شخصيتك
+              {t('onboarding.chooseCharacter')}
             </label>
             <div className="grid grid-cols-3 gap-2.5">
               {AVATARS.map((a) => {
@@ -140,13 +142,13 @@ function OnboardingPage() {
           {/* الاسم */}
           <div className="mb-4">
             <label className="block font-bold text-sm mb-2" style={{ color: '#3D2B1F' }}>
-              اسمك
+              {t('onboarding.fields.name')}
             </label>
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="مثال: أحمد"
+              placeholder={t('onboarding.namePlaceholder')}
               maxLength={30}
               className="w-full px-4 py-3 rounded-xl text-sm font-semibold outline-none"
               style={{ backgroundColor: '#FFFFFF', border: '1px solid rgba(200,146,42,0.3)', color: '#3D2B1F' }}
@@ -156,14 +158,14 @@ function OnboardingPage() {
           {/* العمر */}
           <div className="mb-5">
             <label className="block font-bold text-sm mb-2" style={{ color: '#3D2B1F' }}>
-              عمرك
+              {t('onboarding.fields.age')}
             </label>
             <input
               type="number"
               inputMode="numeric"
               value={age}
               onChange={(e) => setAge(e.target.value)}
-              placeholder="اكتب عمرك"
+              placeholder={t('ageGate.placeholder')}
               min={1}
               max={100}
               className="w-full px-4 py-3 rounded-xl text-sm font-semibold outline-none"
@@ -174,10 +176,10 @@ function OnboardingPage() {
           {/* الجنس — منفصل تماماً عن اختيار الشخصية/الأفاتار فوق */}
           <div className="mb-5">
             <label className="block font-bold text-sm mb-2" style={{ color: '#3D2B1F' }}>
-              الجنس
+              {t('onboarding.fields.gender')}
             </label>
             <div className="grid grid-cols-2 gap-3">
-              {[{ id: 'male', label: 'ذكر' }, { id: 'female', label: 'أنثى' }].map((g) => (
+              {[{ id: 'male', labelKey: 'profile.genderMale' }, { id: 'female', labelKey: 'profile.genderFemale' }].map((g) => (
                 <button
                   key={g.id}
                   type="button"
@@ -189,7 +191,7 @@ function OnboardingPage() {
                     color: gender === g.id ? '#FFFFFF' : '#3D2B1F',
                   }}
                 >
-                  {g.label}
+                  {t(g.labelKey)}
                 </button>
               ))}
             </div>
@@ -207,7 +209,7 @@ function OnboardingPage() {
             className="w-full py-3.5 rounded-2xl font-bold text-white press-effect no-tap-highlight"
             style={{ backgroundColor: submitting ? '#A9793F' : '#C8922A', fontFamily: "'Cairo', sans-serif" }}
           >
-            {submitting ? 'جاري الحفظ...' : 'ابدأ المغامرة 🚀'}
+            {submitting ? t('onboarding.saving') : t('onboarding.start')}
           </button>
         </form>
       </div>

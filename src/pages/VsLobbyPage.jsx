@@ -7,6 +7,7 @@
  * =====================================================
  */
 
+import { useTranslation } from 'react-i18next';
 import React, { useState, useEffect, useRef } from 'react';
 import AppWrapper from '../components/layout/AppWrapper';
 import Header      from '../components/layout/Header';
@@ -16,6 +17,7 @@ import { supabase } from '../lib/supabaseClient';
 import { messageErrorTextAr } from '../lib/serverErrors';
 
 function VsLobbyPage() {
+  const { t } = useTranslation();
   const { userProfile, findRandomMatch, cancelMatchmaking, requestBotMatch, searchUsers, inviteFriendlyMatch, navigateTo } = useApp();
 
   const [mode, setMode] = useState('menu'); // menu | searching | friendly
@@ -107,7 +109,7 @@ function VsLobbyPage() {
     const { matchId: invitedMatchId, error } = await inviteFriendlyMatch(opponentId);
     if (error) {
       console.error('❌ خطأ في الدعوة:', error);
-      setInviteError(messageErrorTextAr(error) || 'تعذّر إرسال الدعوة، حاول تاني');
+      setInviteError(messageErrorTextAr(error) || t('vsLobby.inviteError'));
       return;
     }
     setInviteError('');
@@ -139,9 +141,9 @@ function VsLobbyPage() {
         {mode === 'menu' && (
           <div className="flex flex-col items-center justify-center flex-1 gap-4 text-center">
             <div className="text-6xl mb-2">⚔️</div>
-            <h1 className="text-xl font-black" style={{ color: '#3D2B1F' }}>1 ضد 1</h1>
+            <h1 className="text-xl font-black" style={{ color: '#3D2B1F' }}>{t('vsLobby.title')}</h1>
             <p className="text-xs mb-2" style={{ color: '#8B5A2B' }}>
-              تصنيفك: {userProfile.rating} · {userProfile.vsWins} فوز / {userProfile.vsLosses} خسارة
+              {t('vsLobby.yourRating', { rating: userProfile.rating, wins: userProfile.vsWins, losses: userProfile.vsLosses })}
             </p>
 
             <button
@@ -150,9 +152,9 @@ function VsLobbyPage() {
               style={{ backgroundColor: '#7A1F1F' }}
             >
               <i className="fi fi-sr-shuffle" aria-hidden="true" style={{ fontSize: '16px' }} />
-              <span>مباراة عشوائية</span>
+              <span>{t('vsLobby.randomMatch')}</span>
             </button>
-            <p className="text-[11px] -mt-2" style={{ color: '#686462' }}>خصم عشوائي، فوز يكسبك نقاط ورصيد إضافي</p>
+            <p className="text-[11px] -mt-2" style={{ color: '#686462' }}>{t('vsLobby.randomMatchHint')}</p>
 
             <button
               onClick={() => setMode('friendly')}
@@ -160,7 +162,7 @@ function VsLobbyPage() {
               style={{ backgroundColor: 'white', border: '2px solid #C8922A', color: '#805D1B' }}
             >
               <i className="fi fi-rr-user-add" aria-hidden="true" style={{ fontSize: '16px' }} />
-              <span>مباراة ودّية مع صديق</span>
+              <span>{t('vsLobby.friendlyMatch')}</span>
             </button>
           </div>
         )}
@@ -168,13 +170,13 @@ function VsLobbyPage() {
         {mode === 'searching' && (
           <div className="flex flex-col items-center justify-center flex-1 gap-4 text-center">
             <div className="text-5xl animate-pulse">⚔️</div>
-            <p className="font-bold text-sm" style={{ color: '#3D2B1F' }}>بندوّر على خصم...</p>
+            <p className="font-bold text-sm" style={{ color: '#3D2B1F' }}>{t('vsLobby.searching')}</p>
             <button
               onClick={cancelSearch}
               className="px-6 py-2.5 rounded-xl font-bold text-sm"
               style={{ backgroundColor: '#F3F4F6', color: '#6B7280' }}
             >
-              إلغاء
+              {t('common.cancel')}
             </button>
           </div>
         )}
@@ -182,14 +184,14 @@ function VsLobbyPage() {
         {mode === 'friendly' && (
           <div className="flex-1 pt-4">
             <button onClick={() => { setMode('menu'); setInviteSentTo(null); }} className="mb-4 text-xs font-bold" style={{ color: '#8B5A2B' }}>
-              ← رجوع
+              ← {t('common.back')}
             </button>
-            <h2 className="font-black text-base mb-3" style={{ color: '#3D2B1F' }}>ابحث عن صديق باسمه</h2>
+            <h2 className="font-black text-base mb-3" style={{ color: '#3D2B1F' }}>{t('vsLobby.searchFriend')}</h2>
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="اكتب اسم المستخدم..."
+              placeholder={t('vsLobby.usernamePlaceholder')}
               className="w-full px-4 py-3 rounded-xl text-sm outline-none mb-3"
               style={{ backgroundColor: 'white', border: '1px solid rgba(200,146,42,0.3)', color: '#3D2B1F' }}
             />
@@ -202,7 +204,7 @@ function VsLobbyPage() {
 
             {inviteSentTo && (
               <div className="rounded-xl p-3 mb-3 text-center text-sm font-bold" style={{ backgroundColor: 'rgba(45,106,63,0.1)', color: '#2D6A3F' }}>
-                تم إرسال الدعوة لـ {inviteSentTo}! هتوصله إشعار فوراً.
+                {t('vsLobby.inviteSent', { name: inviteSentTo })}
               </div>
             )}
 
@@ -215,7 +217,7 @@ function VsLobbyPage() {
                     className="px-4 py-2 rounded-lg font-bold text-xs text-white"
                     style={{ backgroundColor: '#C8922A' }}
                   >
-                    دعوة
+                    {t('vsLobby.invite')}
                   </button>
                 </div>
               ))}
