@@ -69,7 +69,7 @@ function DeleteAccountModal({ onClose }) {
         <p className="text-sm leading-relaxed mb-2" style={{ color: '#3D2B1F' }}>
           سيتم حذف حسابك وكل بياناتك المرتبطة به نهائياً، ولا يمكن استعادتها:
         </p>
-        <ul className="text-sm leading-relaxed mb-4 pr-5 list-disc" style={{ color: '#3D2B1F' }}>
+        <ul className="text-sm leading-relaxed mb-4 ps-5 list-disc" style={{ color: '#3D2B1F' }}>
           <li>الملف الشخصي والنقاط والشارات</li>
           <li>تقدّمك في المستويات والاختبارات</li>
           <li>مباريات 1 ضد 1 والرسائل والإشعارات</li>

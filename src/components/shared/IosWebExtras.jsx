@@ -82,7 +82,6 @@ export default function IosWebExtras() {
         <div
           role="dialog"
           aria-label="تثبيت ميسوري على الشاشة الرئيسية"
-          dir="rtl"
           style={{
             position: 'fixed', left: 12, right: 12, zIndex: 9998,
             opacity: entered ? 1 : 0,

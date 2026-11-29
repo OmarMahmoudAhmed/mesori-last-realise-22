@@ -81,7 +81,7 @@ function SettingsDropdown({ isOpen, onClose }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -6, scale: 0.95 }}
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute right-0 top-14 z-40 w-56 max-w-[calc(100vw-2rem)] rounded-2xl overflow-hidden origin-top-right"
+              className="absolute start-0 top-14 z-40 w-56 max-w-[calc(100vw-2rem)] rounded-2xl overflow-hidden origin-top-right"
               style={{ backgroundColor: 'white', boxShadow: '0 8px 24px rgba(61,43,31,0.2)', border: '1px solid rgba(200,146,42,0.15)' }}
             >
             {menuItems.map((item, idx) => (

@@ -36,9 +36,8 @@ function LegalModal({ onClose, onDeleteAccount }) {
         transition={{ type: 'spring', damping: 28, stiffness: 300 }}
         className="relative w-full max-w-md rounded-t-3xl p-6 max-h-[85dvh] overflow-y-auto"
         style={{ backgroundColor: '#FDF3E3', fontFamily: "'Cairo', sans-serif", paddingBottom: 'calc(2rem + env(safe-area-inset-bottom, 0px))' }}
-        dir="rtl"
       >
-        <button onClick={onClose} className="absolute left-4 top-4 w-8 h-8 rounded-full flex items-center justify-center"
+        <button onClick={onClose} className="absolute end-4 top-4 w-8 h-8 rounded-full flex items-center justify-center"
           style={{ backgroundColor: 'rgba(200,146,42,0.15)' }} aria-label="إغلاق">
           <i className="fi fi-rr-cross" aria-hidden="true" style={{ fontSize: '13px', color: '#8B5A2B' }} />
         </button>
@@ -49,7 +48,7 @@ function LegalModal({ onClose, onDeleteAccount }) {
             <li key={r.key}>
               <button
                 onClick={r.onClick}
-                className="w-full flex items-center gap-3 p-4 rounded-2xl text-right press-effect no-tap-highlight"
+                className="w-full flex items-center gap-3 p-4 rounded-2xl text-start press-effect no-tap-highlight"
                 style={{ backgroundColor: 'white', border: `1px solid ${r.danger ? 'rgba(185,28,28,0.3)' : 'rgba(200,146,42,0.25)'}` }}
               >
                 <i className={`fi ${r.icon}`} aria-hidden="true" style={{ fontSize: '18px', color: r.danger ? '#B91C1C' : '#805D1B' }} />

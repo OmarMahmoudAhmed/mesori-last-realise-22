@@ -69,7 +69,7 @@ function ReportModal({ reportedUserId, reportedName, notificationId = null, onCl
       >
         <button
           onClick={onClose}
-          className="absolute left-4 top-4 w-8 h-8 rounded-full flex items-center justify-center"
+          className="absolute end-4 top-4 w-8 h-8 rounded-full flex items-center justify-center"
           style={{ backgroundColor: 'rgba(200,146,42,0.15)' }}
           aria-label="إغلاق"
         >
@@ -101,7 +101,7 @@ function ReportModal({ reportedUserId, reportedName, notificationId = null, onCl
                     role="radio"
                     aria-checked={selected}
                     onClick={() => setReason(r.id)}
-                    className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-right press-effect no-tap-highlight"
+                    className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-start press-effect no-tap-highlight"
                     style={{
                       backgroundColor: selected ? 'rgba(200,146,42,0.18)' : 'white',
                       border: `1.5px solid ${selected ? '#805D1B' : 'rgba(200,146,42,0.25)'}`,

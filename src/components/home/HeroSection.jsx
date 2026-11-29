@@ -59,7 +59,6 @@ function TypedWelcomeText() {
 
   return (
     <p
-      dir="rtl"
       className="text-center font-semibold px-4"
       style={{
         fontFamily: "'Cairo', sans-serif",

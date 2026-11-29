@@ -543,7 +543,7 @@ function VsMatchPage() {
                       setSelectedIndex(idx);
                     }}
                     disabled={hasSubmittedRef.current}
-                    className="w-full text-right px-4 py-3.5 rounded-xl font-semibold text-sm press-effect no-tap-highlight"
+                    className="w-full text-start px-4 py-3.5 rounded-xl font-semibold text-sm press-effect no-tap-highlight"
                     style={{
                       backgroundColor: isRight ? 'rgba(45,106,63,0.15)' : isWrong ? 'rgba(220,38,38,0.1)' : isSelected ? 'rgba(200,146,42,0.08)' : 'white',
                       border: `2px solid ${isRight ? '#2D6A3F' : isWrong ? '#DC2626' : isSelected ? '#C8922A' : 'rgba(200,146,42,0.2)'}`,

@@ -61,10 +61,6 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 
-  /* dir=rtl في index.html يتحكم باتجاه الكتابة
-     لكن نُضيفه هنا أيضاً للتأكيد */
-  direction: rtl;
-
   /* نمنع ظهور شريط التمرير الأفقي */
   overflow-x: hidden;
 

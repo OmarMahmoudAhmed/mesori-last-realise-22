@@ -74,7 +74,7 @@ function NotificationBell() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -6, scale: 0.95 }}
                 transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute left-0 top-14 z-40 w-72 max-w-[calc(100vw-2rem)] max-h-96 overflow-y-auto rounded-2xl origin-top-left"
+                className="absolute end-0 top-14 z-40 w-72 max-w-[calc(100vw-2rem)] max-h-96 overflow-y-auto rounded-2xl origin-top-left"
                 style={{ backgroundColor: 'white', boxShadow: '0 8px 24px rgba(61,43,31,0.2)', border: '1px solid rgba(200,146,42,0.15)' }}
               >
               <div
@@ -114,7 +114,7 @@ function NotificationBell() {
                           navigateTo('vs-match', { matchId: n.related_id });
                         }
                       }}
-                      className="flex-1 min-w-0 flex items-start gap-2.5 px-4 py-3 text-right press-effect no-tap-highlight"
+                      className="flex-1 min-w-0 flex items-start gap-2.5 px-4 py-3 text-start press-effect no-tap-highlight"
                     >
                       <i
                         className={`fi ${n.type === 'badge' ? 'fi-sr-medal' : n.type === 'match_invite' || n.type === 'match_result' ? 'fi-sr-sword' : 'fi-sr-envelope'}`}
@@ -176,7 +176,7 @@ function NotificationBell() {
       {blockTarget && createPortal(
         <div className="fixed inset-0 z-[60] flex items-center justify-center px-6" role="alertdialog" aria-label="تأكيد الحظر">
           <div className="absolute inset-0" style={{ backgroundColor: 'rgba(0,0,0,0.5)' }} onClick={() => !blockBusy && setBlockTarget(null)} />
-          <div className="relative w-full max-w-sm rounded-3xl p-6" style={{ backgroundColor: '#FDF3E3', fontFamily: "'Cairo', sans-serif" }} dir="rtl">
+          <div className="relative w-full max-w-sm rounded-3xl p-6" style={{ backgroundColor: '#FDF3E3', fontFamily: "'Cairo', sans-serif" }}>
             <h2 className="font-black text-base mb-2 text-center" style={{ color: '#3D2B1F' }}>حظر {blockTarget.name || 'هذا اللاعب'}؟</h2>
             <p className="text-xs text-center mb-4 leading-relaxed" style={{ color: '#6B4A1F' }}>
               مش هيقدر يبعتلك رسائل أو دعوات، وهتتشال رسائله من إشعاراتك. تقدر ترفع الحظر من الإعدادات.

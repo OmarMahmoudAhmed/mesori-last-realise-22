@@ -19,7 +19,6 @@
   flex-direction: column;
   align-items: center;
   font-family: var(--font-body);
-  direction: rtl;
   background: transparent; /* الخلفية على #root فقط — مفيش gradient مستقل بيقطع الصورة */
   overflow-x: hidden;
 }
@@ -250,8 +249,7 @@
   font-family: var(--font-body);
   font-size: 0.95rem;
   color: var(--color-dark-brown);
-  text-align: right;
-  direction: rtl;
+  text-align: start;
 }
 
 .input-field__input::placeholder {

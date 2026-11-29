@@ -92,7 +92,7 @@ function BottomNav({ activePage = 'home' }) {
         {/* المؤشر المنزلق: عرضه عمود واحد، ويتحرك بمقدار index * 100% */}
         <span
           aria-hidden="true"
-          className="absolute top-2 left-4 h-14 flex items-center justify-center pointer-events-none"
+          className="absolute top-2 end-4 h-14 flex items-center justify-center pointer-events-none"
           style={{
             width: 'calc((100% - 2rem) / 3)',
             transform: `translateX(${activeIndex * 100}%)`,

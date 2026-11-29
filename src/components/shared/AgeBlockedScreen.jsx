@@ -14,7 +14,6 @@ function AgeBlockedScreen({ deleting = false, error = '', onRetry = null }) {
         paddingTop: 'calc(2.5rem + env(safe-area-inset-top, 0px))',
         paddingBottom: 'calc(2.5rem + env(safe-area-inset-bottom, 0px))',
       }}
-      dir="rtl"
     >
       <div className="w-full max-w-sm text-center">
         <div className="text-5xl mb-4">🏺</div>

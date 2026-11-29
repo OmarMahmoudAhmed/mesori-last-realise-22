@@ -112,7 +112,7 @@ function AnswerOption({ text, state, onClick, disabled }) {
       }}
     >
       <span
-        className="font-bold text-sm flex-1 text-right"
+        className="font-bold text-sm flex-1 text-start"
         style={{ fontFamily: "'Cairo', sans-serif", color: s.text }}
       >
         {text}

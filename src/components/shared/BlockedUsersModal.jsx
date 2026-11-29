@@ -46,9 +46,8 @@ function BlockedUsersModal({ onClose }) {
         transition={{ type: 'spring', damping: 28, stiffness: 300 }}
         className="relative w-full max-w-md rounded-t-3xl p-6 max-h-[80dvh] overflow-y-auto"
         style={{ backgroundColor: '#FDF3E3', fontFamily: "'Cairo', sans-serif", paddingBottom: 'calc(2rem + env(safe-area-inset-bottom, 0px))' }}
-        dir="rtl"
       >
-        <button onClick={onClose} className="absolute left-4 top-4 w-8 h-8 rounded-full flex items-center justify-center"
+        <button onClick={onClose} className="absolute end-4 top-4 w-8 h-8 rounded-full flex items-center justify-center"
           style={{ backgroundColor: 'rgba(200,146,42,0.15)' }} aria-label="إغلاق">
           <i className="fi fi-rr-cross" aria-hidden="true" style={{ fontSize: '13px', color: '#8B5A2B' }} />
         </button>

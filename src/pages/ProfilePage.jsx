@@ -54,7 +54,7 @@ function ProfileField({ icon, iconColor, label, value, onEdit }) {
 
       {/* القيمة */}
       <span
-        className="flex-1 font-bold text-sm text-left"
+        className="flex-1 font-bold text-sm text-end"
         style={{ fontFamily: "'Cairo', sans-serif", color: '#3D2B1F' }}
       >
         {value}
@@ -429,7 +429,7 @@ function ProfilePage() {
                 </span>
               </div>
               <span
-                className="flex-1 font-bold text-sm text-left truncate"
+                className="flex-1 font-bold text-sm text-end truncate"
                 style={{ fontFamily: "'Cairo', sans-serif", color: '#3D2B1F' }}
               >
                 {session?.user?.email}
@@ -548,7 +548,7 @@ function ProfilePage() {
               type={editingField === 'age' ? 'number' : 'text'}
               value={tempValue}
               onChange={(e) => setTempValue(e.target.value)}
-              className="w-full px-4 py-3 rounded-xl text-right outline-none font-semibold"
+              className="w-full px-4 py-3 rounded-xl text-start outline-none font-semibold"
               style={{
                 fontFamily: "'Cairo', sans-serif",
                 border: '2px solid #C8922A',

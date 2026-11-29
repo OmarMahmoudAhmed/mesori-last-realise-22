@@ -56,7 +56,6 @@ function TermsConsentModal({ onAccepted, onClose }) {
           fontFamily: "'Cairo', sans-serif",
           paddingBottom: 'calc(2rem + env(safe-area-inset-bottom, 0px))',
         }}
-        dir="rtl"
       >
         <h2 className="font-black text-base mb-1 text-center" style={{ color: '#3D2B1F' }}>قبل ما تبعت رسالة</h2>
         <p className="text-xs text-center mb-4" style={{ color: '#6B4A1F' }}>

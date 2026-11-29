@@ -88,7 +88,6 @@ function OnboardingPage() {
     <div
       className="min-h-screen w-full flex flex-col items-center justify-center px-6 py-10"
       style={{ backgroundColor: '#0F2D18', fontFamily: "'Cairo', sans-serif" }}
-      dir="rtl"
     >
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">

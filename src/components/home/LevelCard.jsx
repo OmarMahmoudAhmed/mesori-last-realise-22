@@ -61,7 +61,7 @@ function LevelCard({ level }) {
             alt="مقفول"
             width={14}
             height={14}
-            className="absolute left-2 top-1/2 -translate-y-1/2 opacity-90"
+            className="absolute end-2 top-1/2 -translate-y-1/2 opacity-90"
           />
         )}
       </div>

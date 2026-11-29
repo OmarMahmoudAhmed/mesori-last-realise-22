@@ -110,7 +110,7 @@ function PlayerProfileModal({ player, onClose }) {
         >
           <button
             onClick={onClose}
-            className="absolute left-4 top-4 w-8 h-8 rounded-full flex items-center justify-center"
+            className="absolute end-4 top-4 w-8 h-8 rounded-full flex items-center justify-center"
             style={{ backgroundColor: 'rgba(200,146,42,0.15)' }}
             aria-label="إغلاق"
           >

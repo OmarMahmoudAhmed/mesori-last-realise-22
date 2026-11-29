@@ -34,7 +34,6 @@ function AgeGate({ onPassed, onBlocked }) {
         paddingTop: 'calc(2.5rem + env(safe-area-inset-top, 0px))',
         paddingBottom: 'calc(2.5rem + env(safe-area-inset-bottom, 0px))',
       }}
-      dir="rtl"
     >
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
