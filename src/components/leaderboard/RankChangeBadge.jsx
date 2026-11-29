@@ -9,10 +9,13 @@
  * سهم SVG بسيط (مثلث) بدل خط أيقونات خارجي — عشان نضمن ظهوره
  * صح دايماً بدل الاعتماد على اسم كلاس أيقونة معيّن.
  */
+import { useTranslation } from 'react-i18next';
 import React from 'react';
 import { motion } from 'framer-motion';
 
 function RankChangeBadge({ rankDelta }) {
+  const { t } = useTranslation();
+
   if (!rankDelta) return null;
   const isUp = rankDelta > 0;
 
@@ -26,7 +29,7 @@ function RankChangeBadge({ rankDelta }) {
         backgroundColor: isUp ? '#2D6A3F' : '#B91C1C',
         boxShadow: `0 2px 6px ${isUp ? 'rgba(45,106,63,0.5)' : 'rgba(185,28,28,0.5)'}`,
       }}
-      aria-label={isUp ? `ترتيبك ارتفع ${rankDelta} مركز` : `ترتيبك نزل ${Math.abs(rankDelta)} مركز`}
+      aria-label={isUp ? t('leaderboard.rankUpAria', { count: rankDelta }) : t('leaderboard.rankDownAria', { count: Math.abs(rankDelta) })}
     >
       <svg width="8" height="8" viewBox="0 0 24 24" style={{ display: 'block', transform: isUp ? 'none' : 'rotate(180deg)' }}>
         <path d="M12 5L19 15H5Z" fill="white" />

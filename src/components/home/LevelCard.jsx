@@ -15,17 +15,20 @@ import { asset } from '../../lib/assetUrl';
  * =====================================================
  */
 
+import { useTranslation } from 'react-i18next';
 import React from 'react';
 import { useApp } from '../../context/AppContext';
 
 function LevelCard({ level }) {
+  const { t } = useTranslation();
+
   const { navigateTo } = useApp();
 
   const handlePress = () => {
     if (level.isUnlocked) {
       navigateTo('quiz-group', { levelId: level.id });
     } else {
-      alert(`🔒 المستوى ${level.nameAr} مقفول حالياً!\nأكمل المستوى السابق لفتحه.`);
+      alert(t('home.levelLocked', { level: level.name }));
     }
   };
 
@@ -58,7 +61,7 @@ function LevelCard({ level }) {
         {!level.isUnlocked && (
           <img
             src={asset('/assets/icons/badges/lock.webp')}
-            alt="مقفول"
+            alt={t('home.locked')}
             width={14}
             height={14}
             className="absolute end-2 top-1/2 -translate-y-1/2 opacity-90"
@@ -72,14 +75,14 @@ function LevelCard({ level }) {
           className="font-black truncate max-w-full"
           style={{ fontFamily: "'Cairo', sans-serif", fontSize: '13px', color: level.textColor }}
         >
-          {level.nameAr}
+          {level.name}
         </span>
 
         {/* منطقة الصورة — تتقلص/تكبر مع المساحة المتاحة، الصورة نفسها من غير أي تعديل */}
         <div className="flex-1 min-h-0 w-full flex items-center justify-center">
           <img
             src={level.iconSrc}
-            alt={level.nameAr}
+            alt={level.name}
             className="max-w-[86%] max-h-full w-auto h-auto"
             style={{ objectFit: 'contain' }}
           />
@@ -96,7 +99,7 @@ function LevelCard({ level }) {
             className="font-semibold truncate"
             style={{ fontFamily: "'Cairo', sans-serif", fontSize: '9px', color: '#5C4530' }}
           >
-            {level.quizCount} اختبارات
+            {t('home.quizCount', { count: level.quizCount })}
           </span>
         </div>
 
@@ -108,7 +111,7 @@ function LevelCard({ level }) {
             className="font-semibold truncate"
             style={{ fontFamily: "'Cairo', sans-serif", fontSize: '9px', color: '#5C4530' }}
           >
-            {level.maxPoints} نقطة ممكنة
+            {t('home.pointsPossible', { maxPoints: level.maxPoints })}
           </span>
         </div>
       </div>

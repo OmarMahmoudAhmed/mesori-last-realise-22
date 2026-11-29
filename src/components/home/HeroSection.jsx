@@ -13,18 +13,20 @@
  */
 
 import React, { useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
 import Typed from 'typed.js';
 import logoImage from '../shared/EgyptianLogo.png';
 
 /* الشعار: طفو خفيف بس (بدون أي توهّج ذهبي) */
 function AnimatedLogo({ size = 92 }) {
+  const { t } = useTranslation();
   const prefersReducedMotion = useReducedMotion();
 
   return (
     <motion.img
       src={logoImage}
-      alt="شعار ميسوري"
+      alt={t('common.logoAlt')}
       width={size}
       height={size}
       className="drop-shadow-lg"
@@ -37,15 +39,19 @@ function AnimatedLogo({ size = 92 }) {
 
 /* النص الترحيبي بتأثير كتابة (Typed.js) */
 function TypedWelcomeText() {
+  const { t } = useTranslation();
   const typedEl = useRef(null);
   const typedInstance = useRef(null);
   const prefersReducedMotion = useReducedMotion();
+  const taglinePrefix = t('home.heroPrefix');
+  const taglineHighlight = t('home.heroHighlight');
+  const taglineHtml = `${taglinePrefix}<span style="color:#8B4513;font-weight:700">${taglineHighlight}</span>`;
 
   useEffect(() => {
     if (prefersReducedMotion || !typedEl.current) return;
 
     typedInstance.current = new Typed(typedEl.current, {
-      strings: ['اختبر معرفتك <span style="color:#8B4513;font-weight:700">بتاريخ مصر القديم!</span>'],
+      strings: [taglineHtml],
       typeSpeed: 32,
       startDelay: 200,
       showCursor: true,
@@ -55,7 +61,7 @@ function TypedWelcomeText() {
     });
 
     return () => typedInstance.current?.destroy();
-  }, [prefersReducedMotion]);
+  }, [prefersReducedMotion, taglineHtml]);
 
   return (
     <p
@@ -71,7 +77,8 @@ function TypedWelcomeText() {
     >
       {prefersReducedMotion ? (
         <>
-          اختر معرفتك <span style={{ color: '#8B4513', fontWeight: 700 }}>بتاريخ مصر القديم!</span>
+          {taglinePrefix}
+          <span style={{ color: '#8B4513', fontWeight: 700 }}>{taglineHighlight}</span>
         </>
       ) : (
         <span ref={typedEl} />
@@ -81,6 +88,7 @@ function TypedWelcomeText() {
 }
 
 function HeroSection() {
+  const { t } = useTranslation();
 
   return (
     <section className="pt-2 pb-1 px-4 flex-shrink-0 flex flex-col items-center animate-fade-in-up">
@@ -92,14 +100,16 @@ function HeroSection() {
         className="font-black mt-1"
         style={{ fontFamily: "'Cinzel', serif", fontSize: '20px', color: '#3D2B1F', letterSpacing: '0.5px' }}
       >
-        Mesori
+        {t('app.name')}
       </span>
-      <span
-        className="font-bold"
-        style={{ fontFamily: "'Cairo', sans-serif", fontSize: '12px', color: '#805D1B' }}
-      >
-        ميسوري
-      </span>
+      {t('app.nameArabic') && (
+        <span
+          className="font-bold"
+          style={{ fontFamily: "'Cairo', sans-serif", fontSize: '12px', color: '#805D1B' }}
+        >
+          {t('app.nameArabic')}
+        </span>
+      )}
 
       {/* ===== النص الترحيبي — بتأثير كتابة، سطر مستقل تماماً ===== */}
       <TypedWelcomeText />

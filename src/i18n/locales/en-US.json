@@ -195,7 +195,9 @@
     "messageSent": "Message sent!",
     "messagePlaceholder": "Write your message here...",
     "sendError": "Something went wrong while sending. Please try again.",
-    "send": "Send"
+    "send": "Send",
+    "rankUpAria": "Your rank went up {{count}} places",
+    "rankDownAria": "Your rank went down {{count}} places"
   },
   "quizGroup": {
     "chooseStage": "Choose a stage",
@@ -264,5 +266,17 @@
     "namePlaceholder": "e.g. Ahmed",
     "saving": "Saving...",
     "start": "Start the adventure 🚀"
+  },
+  "home": {
+    "levelLocked": "🔒 Level {{level}} is locked!\\nComplete the previous level to unlock it.",
+    "locked": "Locked",
+    "quizCount": "{{count}} quizzes",
+    "pointsPossible": "{{maxPoints}} points possible",
+    "heroPrefix": "Test your knowledge of ",
+    "heroHighlight": "ancient Egyptian history!"
+  },
+  "explorer": {
+    "girlAlt": "Girl explorer",
+    "boyAlt": "Boy explorer"
   }
 }

@@ -195,7 +195,9 @@
     "messageSent": "تم إرسال الرسالة!",
     "messagePlaceholder": "اكتب رسالتك هنا...",
     "sendError": "حصلت مشكلة في الإرسال، حاول تاني",
-    "send": "إرسال"
+    "send": "إرسال",
+    "rankUpAria": "ترتيبك ارتفع {{count}} مركز",
+    "rankDownAria": "ترتيبك نزل {{count}} مركز"
   },
   "quizGroup": {
     "chooseStage": "اختر المرحلة",
@@ -264,5 +266,17 @@
     "namePlaceholder": "مثال: أحمد",
     "saving": "جاري الحفظ...",
     "start": "ابدأ المغامرة 🚀"
+  },
+  "home": {
+    "levelLocked": "🔒 المستوى {{level}} مقفول حالياً!\\nأكمل المستوى السابق لفتحه.",
+    "locked": "مقفول",
+    "quizCount": "{{count}} اختبارات",
+    "pointsPossible": "{{maxPoints}} نقطة ممكنة",
+    "heroPrefix": "اختبر معرفتك ",
+    "heroHighlight": "بتاريخ مصر القديم!"
+  },
+  "explorer": {
+    "girlAlt": "المستكشفة الصغيرة",
+    "boyAlt": "المستكشف الصغير"
   }
 }
