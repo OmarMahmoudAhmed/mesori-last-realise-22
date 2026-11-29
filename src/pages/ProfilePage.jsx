@@ -245,7 +245,7 @@ function ProfilePage() {
 
           {/* خيارات الأفاتار (6 خيارات: صورتان + 4 أيقونات مصرية) */}
           <div className="grid grid-cols-3 gap-3">
-            {AVATARS.map(({ id, label }) => {
+            {AVATARS.map(({ id, labelKey }) => {
 
               const isSelected = userProfile.character === id;
 
@@ -282,7 +282,7 @@ function ProfilePage() {
                     className="font-bold text-xs"
                     style={{ fontFamily: "'Cairo', sans-serif", color: isSelected ? '#2D6A3F' : '#8B4513' }}
                   >
-                    {label}
+                    {t(labelKey)}
                   </span>
                 </button>
               );

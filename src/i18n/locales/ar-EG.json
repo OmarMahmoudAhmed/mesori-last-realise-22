@@ -3,6 +3,14 @@
     "name": "Mesori",
     "nameArabic": "ميسوري"
   },
+  "avatar": {
+    "boy": "ولد",
+    "girl": "بنت",
+    "horus": "حورس",
+    "isis": "إيزيس",
+    "thutmose": "تحتمس",
+    "hatshepsut": "حتشبسوت"
+  },
   "ageGate": {
     "errorNumeric": "من فضلك اكتب عمرك بالأرقام",
     "welcome": "أهلاً بيك في ميسوري",

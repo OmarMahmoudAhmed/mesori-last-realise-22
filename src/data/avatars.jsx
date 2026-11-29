@@ -15,6 +15,7 @@
  */
 
 import React from 'react';
+import i18next from 'i18next';
 import boyImage  from '../components/shared/Character1_Pic.png';
 import girlImage from '../components/shared/Character2_Pic.png';
 import Horus from '../components/shared/Horus_Pic.png';
@@ -23,12 +24,12 @@ import Thutmose from '../components/shared/Thutmose_Pic.png';
 import Hatshepsut from '../components/shared/Hatshepsut_Pic.png';
 
 export const AVATARS = [
-  { id: 'boy',     type: 'image', label: 'ولد',     src: boyImage },
-  { id: 'girl',    type: 'image', label: 'بنت',     src: girlImage },
-  { id: 'Horus',   type: 'image',  label: 'حورس',   src: Horus },
-  { id: 'Isis',    type: 'image',  label: 'إيزيس',   src: Isis },
-  { id: 'Thutmose', type: 'image',  label: 'تحتمس', src: Thutmose },
-  { id: 'Hatshepsut', type: 'image',  label: 'حتشبسوت', src: Hatshepsut },
+  { id: 'boy',     type: 'image', labelKey: 'avatar.boy',     src: boyImage },
+  { id: 'girl',    type: 'image', labelKey: 'avatar.girl',    src: girlImage },
+  { id: 'Horus',   type: 'image', labelKey: 'avatar.horus',   src: Horus },
+  { id: 'Isis',    type: 'image', labelKey: 'avatar.isis',    src: Isis },
+  { id: 'Thutmose', type: 'image', labelKey: 'avatar.thutmose', src: Thutmose },
+  { id: 'Hatshepsut', type: 'image', labelKey: 'avatar.hatshepsut', src: Hatshepsut },
 ];
 
 const AVATAR_BY_ID = Object.fromEntries(AVATARS.map(a => [a.id, a]));
@@ -53,7 +54,7 @@ export function AvatarDisplay({ avatarKey, size = 48 }) {
       >
         <img
           src={avatar.src}
-          alt={avatar.label}
+          alt={i18next.t(avatar.labelKey)}
           className="w-full h-full"
           style={{ objectFit: 'cover', objectPosition: 'top center' }}
         />

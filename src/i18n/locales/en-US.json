@@ -3,6 +3,14 @@
     "name": "Mesori",
     "nameArabic": ""
   },
+  "avatar": {
+    "boy": "Boy",
+    "girl": "Girl",
+    "horus": "Horus",
+    "isis": "Isis",
+    "thutmose": "Thutmose",
+    "hatshepsut": "Hatshepsut"
+  },
   "ageGate": {
     "errorNumeric": "Please enter your age in numbers",
     "welcome": "Welcome to Mesori",

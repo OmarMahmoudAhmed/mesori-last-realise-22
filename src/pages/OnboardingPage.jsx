@@ -131,7 +131,7 @@ function OnboardingPage() {
                       className="font-bold text-xs"
                       style={{ color: isSelected ? '#2D6A3F' : '#8B5A2B' }}
                     >
-                      {a.label}
+                      {t(a.labelKey)}
                     </span>
                   </button>
                 );
