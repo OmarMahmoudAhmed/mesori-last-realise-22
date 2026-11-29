@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { FiEye, FiEyeOff } from 'react-icons/fi';
 
@@ -29,6 +30,8 @@ const InputField = ({
   onChange,
   showToggle = false,
 }) => {
+  const { t } = useTranslation();
+
   const [isVisible, setIsVisible] = useState(false);
   const inputType = showToggle ? (isVisible ? 'text' : 'password') : type;
 
@@ -51,7 +54,7 @@ const InputField = ({
           type="button"
           className="input-field__toggle"
           onClick={() => setIsVisible((prev) => !prev)}
-          aria-label={isVisible ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'}
+          aria-label={isVisible ? t('auth.hidePassword') : t('auth.showPassword')}
         >
           {isVisible ? <FiEyeOff size={20} /> : <FiEye size={20} />}
         </button>

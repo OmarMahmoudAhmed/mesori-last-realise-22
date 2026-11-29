@@ -1,6 +1,7 @@
 {
   "app": {
-    "name": "Mesori"
+    "name": "Mesori",
+    "nameArabic": "ميسوري"
   },
   "ageGate": {
     "errorNumeric": "من فضلك اكتب عمرك بالأرقام",
@@ -226,7 +227,13 @@
     "signingIn": "جاري الدخول...",
     "creatingAccount": "جاري إنشاء الحساب...",
     "startJourney": "ابدأ الرحلة",
-    "createAccount": "إنشاء الحساب"
+    "createAccount": "إنشاء الحساب",
+    "tabLogin": "تسجيل الدخول",
+    "tabSignup": "إنشاء حساب",
+    "showPassword": "إظهار كلمة المرور",
+    "hidePassword": "إخفاء كلمة المرور",
+    "orContinueWith": "أو سجل الدخول باستخدام",
+    "signInWithProvider": "تسجيل الدخول عبر {{provider}}"
   },
   "vsLobby": {
     "inviteError": "تعذّر إرسال الدعوة، حاول تاني",

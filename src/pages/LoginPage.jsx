@@ -1,4 +1,5 @@
 import { asset } from '../lib/assetUrl';
+import { useTranslation } from 'react-i18next';
 import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import AuthTabs from '../components/auth/AuthTabs';
@@ -42,6 +43,8 @@ const LotusIcon = ({ className }) => (
  * وسيتم ربطها لاحقًا (Supabase) في مرحلة منفصلة.
  */
 const LoginPage = () => {
+  const { t } = useTranslation();
+
   const [activeTab, setActiveTab] = useState('login');
 
   /*
@@ -166,10 +169,10 @@ const LoginPage = () => {
               },
             }}
           >
-            <img src={APP_LOGO} alt="شعار ميسوري" className="auth-header__logo" />
+            <img src={APP_LOGO} alt={t('common.logoAlt')} className="auth-header__logo" />
           </motion.div>
 
-          <h1 className="auth-header__title">ميسوري</h1>
+          <h1 className="auth-header__title">{t('app.nameArabic') || t('app.name')}</h1>
 
           <div className="auth-header__divider">
             <span className="auth-header__divider-line" />

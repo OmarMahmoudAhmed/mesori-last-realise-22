@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { FaUserPlus } from 'react-icons/fa';
 
@@ -22,9 +23,11 @@ const AnkhIcon = ({ className }) => (
  * تم اعتماده مطابقًا تمامًا للصورة المرجعية.
  */
 const AuthTabs = ({ activeTab, onChange }) => {
+  const { t } = useTranslation();
+
   const tabs = [
-    { id: 'login', label: 'تسجيل الدخول', icon: AnkhIcon },
-    { id: 'signup', label: 'إنشاء حساب', icon: FaUserPlus },
+    { id: 'login', labelKey: 'auth.tabLogin', icon: AnkhIcon },
+    { id: 'signup', labelKey: 'auth.tabSignup', icon: FaUserPlus },
   ];
 
   return (
@@ -49,7 +52,7 @@ const AuthTabs = ({ activeTab, onChange }) => {
               />
             )}
             <Icon className="auth-tabs__tab-icon" />
-            {tab.label}
+            {t(tab.labelKey)}
           </button>
         );
       })}

@@ -1,6 +1,7 @@
 {
   "app": {
-    "name": "Mesori"
+    "name": "Mesori",
+    "nameArabic": ""
   },
   "ageGate": {
     "errorNumeric": "Please enter your age in numbers",
@@ -226,7 +227,13 @@
     "signingIn": "Signing in...",
     "creatingAccount": "Creating account...",
     "startJourney": "Start your journey",
-    "createAccount": "Create account"
+    "createAccount": "Create account",
+    "tabLogin": "Sign in",
+    "tabSignup": "Create account",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "orContinueWith": "Or continue with",
+    "signInWithProvider": "Sign in with {{provider}}"
   },
   "vsLobby": {
     "inviteError": "Couldn't send the invite. Please try again.",

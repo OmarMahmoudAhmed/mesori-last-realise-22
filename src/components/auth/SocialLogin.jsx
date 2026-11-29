@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { FcGoogle } from 'react-icons/fc';
 // فيسبوك وآبل متوقفين مؤقتاً (راجع الملاحظة تحت) — رجّع السطر ده لما يترجعوا
@@ -15,6 +16,8 @@ import { signInWithGoogle } from '../../lib/googleAuth';
  */
 
 const SocialLogin = () => {
+  const { t } = useTranslation();
+
   const handleGoogle = async () => {
     try {
       await signInWithGoogle();
@@ -46,7 +49,7 @@ const SocialLogin = () => {
     >
       <div className="social-login__divider">
         <span className="social-login__divider-line" />
-        <span>أو سجل الدخول باستخدام</span>
+        <span>{t('auth.orContinueWith')}</span>
         <span className="social-login__divider-line" />
       </div>
 
@@ -59,7 +62,7 @@ const SocialLogin = () => {
             onClick={onClick}
             whileHover={{ y: -3 }}
             whileTap={{ scale: 0.92 }}
-            aria-label={`تسجيل الدخول عبر ${label}`}
+            aria-label={t('auth.signInWithProvider', { provider: label })}
           >
             <Icon color={color} />
           </motion.button>
