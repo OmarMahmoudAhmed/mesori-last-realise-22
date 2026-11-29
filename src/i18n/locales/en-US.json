@@ -16,7 +16,8 @@
     "loading": "Loading...",
     "cancel": "Cancel",
     "logoAlt": "Mesori logo",
-    "save": "Save"
+    "save": "Save",
+    "back": "Back"
   },
   "ageBlocked": {
     "title": "Sorry, Mesori is not available to you right now",
@@ -181,5 +182,18 @@
     "backToLobby": "Back to the lobby",
     "questionProgress": "Question {{current}} / {{total}}",
     "confirmAnswer": "Confirm answer"
+  },
+  "leaderboard": {
+    "levelReached": "Level {{level}}",
+    "points": "{{count}} points",
+    "noBadges": "No badges earned yet",
+    "sendMessage": "Send message",
+    "blockConfirm": "Block {{name}}? They will not be able to send you messages or invitations, and will not show up for you in search. You can unblock them in Settings.",
+    "blocked": "You blocked {{name}}. You can unblock them in Settings.",
+    "messageTo": "Message to {{name}}",
+    "messageSent": "Message sent!",
+    "messagePlaceholder": "Write your message here...",
+    "sendError": "Something went wrong while sending. Please try again.",
+    "send": "Send"
   }
 }

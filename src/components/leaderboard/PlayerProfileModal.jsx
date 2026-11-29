@@ -7,6 +7,7 @@
  * =====================================================
  */
 
+import { useTranslation } from 'react-i18next';
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { AvatarDisplay } from '../../data/avatars';
@@ -20,6 +21,7 @@ import TermsConsentModal from '../shared/TermsConsentModal';
 import { messageErrorCode, MESSAGE_ERRORS_AR } from '../../lib/serverErrors';
 
 function PlayerProfileModal({ player, onClose }) {
+  const { t } = useTranslation();
   const { sendMessage, session, userProfile, blockUser } = useApp();
 
   const [badges, setBadges] = useState([]);
@@ -112,7 +114,7 @@ function PlayerProfileModal({ player, onClose }) {
             onClick={onClose}
             className="absolute end-4 top-4 w-8 h-8 rounded-full flex items-center justify-center"
             style={{ backgroundColor: 'rgba(200,146,42,0.15)' }}
-            aria-label="إغلاق"
+            aria-label={t('common.close')}
           >
             <i className="fi fi-rr-cross" aria-hidden="true" style={{ fontSize: '13px', color: '#8B5A2B' }} />
           </button>
@@ -136,21 +138,21 @@ function PlayerProfileModal({ player, onClose }) {
                 </div>
                 <div className="flex gap-4 mt-2">
                   <span className="text-xs font-bold" style={{ color: '#8B5A2B' }}>
-                    المستوى {player.levelReached}
+                    {t('leaderboard.levelReached', { level: player.levelReached })}
                   </span>
                   <span className="text-xs font-bold" style={{ color: '#805D1B' }}>
-                    {player.points} نقطة
+                    {t('leaderboard.points', { count: player.points })}
                   </span>
                 </div>
               </div>
 
               {/* الشارات */}
               <div className="mb-5">
-                <p className="font-bold text-sm mb-2" style={{ color: '#3D2B1F' }}>الشارات</p>
+                <p className="font-bold text-sm mb-2" style={{ color: '#3D2B1F' }}>{t('profile.badges')}</p>
                 {loadingBadges ? (
-                  <p className="text-xs" style={{ color: '#8B5A2B' }}>جاري التحميل...</p>
+                  <p className="text-xs" style={{ color: '#8B5A2B' }}>{t('common.loading')}</p>
                 ) : badges.length === 0 ? (
-                  <p className="text-xs" style={{ color: '#8B5A2B' }}>لسه ما كسبش أي شارة</p>
+                  <p className="text-xs" style={{ color: '#8B5A2B' }}>{t('leaderboard.noBadges')}</p>
                 ) : (
                   <div className="flex gap-3 flex-wrap">
                     {badges.map(b => (
@@ -171,7 +173,7 @@ function PlayerProfileModal({ player, onClose }) {
                 style={{ backgroundColor: '#C8922A' }}
               >
                 <i className="fi fi-rr-paper-plane" aria-hidden="true" style={{ fontSize: '14px' }} />
-                <span>إرسال رسالة</span>
+                <span>{t('leaderboard.sendMessage')}</span>
               </button>
 
               {canReport && blockState !== 'blocked' && (
@@ -182,7 +184,7 @@ function PlayerProfileModal({ player, onClose }) {
                     style={{ color: '#8B5A2B' }}
                   >
                     <i className="fi fi-rr-flag" aria-hidden="true" style={{ fontSize: '12px' }} />
-                    <span>إبلاغ</span>
+                    <span>{t('report.title')}</span>
                   </button>
                   <button
                     onClick={() => setBlockState('confirm')}
@@ -190,52 +192,52 @@ function PlayerProfileModal({ player, onClose }) {
                     style={{ color: '#B91C1C' }}
                   >
                     <i className="fi fi-rr-ban" aria-hidden="true" style={{ fontSize: '12px' }} />
-                    <span>حظر هذا اللاعب</span>
+                    <span>{t('notifications.blockPlayer')}</span>
                   </button>
                 </div>
               )}
 
               {blockState === 'confirm' && (
-                <div role="alertdialog" aria-label="تأكيد الحظر" className="mt-3 p-4 rounded-2xl" style={{ backgroundColor: 'white', border: '1px solid rgba(185,28,28,0.3)' }}>
+                <div role="alertdialog" aria-label={t('notifications.confirmBlockLabel')} className="mt-3 p-4 rounded-2xl" style={{ backgroundColor: 'white', border: '1px solid rgba(185,28,28,0.3)' }}>
                   <p className="text-xs font-bold text-center mb-3" style={{ color: '#3D2B1F' }}>
-                    هتحظر {player.name}؟ مش هيقدر يبعتلك رسائل أو دعوات، ومش هتظهر له في البحث. تقدر ترفع الحظر من الإعدادات.
+                    {t('leaderboard.blockConfirm', { name: player.name })}
                   </p>
                   <div className="flex gap-3">
-                    <button onClick={() => setBlockState('idle')} className="flex-1 py-2.5 rounded-xl font-bold text-sm" style={{ backgroundColor: '#F3F4F6', color: '#4B5563' }}>إلغاء</button>
-                    <button onClick={handleBlock} className="flex-1 py-2.5 rounded-xl font-bold text-sm text-white" style={{ backgroundColor: '#B91C1C' }}>حظر</button>
+                    <button onClick={() => setBlockState('idle')} className="flex-1 py-2.5 rounded-xl font-bold text-sm" style={{ backgroundColor: '#F3F4F6', color: '#4B5563' }}>{t('common.cancel')}</button>
+                    <button onClick={handleBlock} className="flex-1 py-2.5 rounded-xl font-bold text-sm text-white" style={{ backgroundColor: '#B91C1C' }}>{t('notifications.block')}</button>
                   </div>
                 </div>
               )}
               {blockState === 'blocking' && (
-                <p className="text-xs font-bold text-center mt-3" style={{ color: '#8B5A2B' }}>جاري الحظر...</p>
+                <p className="text-xs font-bold text-center mt-3" style={{ color: '#8B5A2B' }}>{t('notifications.blocking')}</p>
               )}
               {blockState === 'blocked' && (
                 <p role="status" className="text-xs font-bold text-center mt-3" style={{ color: '#2D6A3F' }}>
-                  تم حظر {player.name}. تقدر ترفع الحظر من الإعدادات.
+                  {t('leaderboard.blocked', { name: player.name })}
                 </p>
               )}
               {blockState === 'error' && (
-                <p role="alert" className="text-xs font-bold text-center mt-3" style={{ color: '#B91C1C' }}>تعذّر الحظر، حاول تاني</p>
+                <p role="alert" className="text-xs font-bold text-center mt-3" style={{ color: '#B91C1C' }}>{t('notifications.blockError')}</p>
               )}
             </>
           ) : (
             <>
               <h2 className="font-black text-base mb-4 text-center" style={{ color: '#3D2B1F' }}>
-                رسالة إلى {player.name}
+                {t('leaderboard.messageTo', { name: player.name })}
               </h2>
 
               {sendState === 'sent' ? (
                 <div className="text-center py-6">
                   <i className="fi fi-sr-check-circle" aria-hidden="true" style={{ fontSize: '36px', color: '#2D6A3F' }} />
-                  <p className="font-bold text-sm mt-3" style={{ color: '#2D6A3F' }}>تم إرسال الرسالة!</p>
-                  <button onClick={onClose} className="mt-4 text-sm font-bold" style={{ color: '#8B5A2B' }}>إغلاق</button>
+                  <p className="font-bold text-sm mt-3" style={{ color: '#2D6A3F' }}>{t('leaderboard.messageSent')}</p>
+                  <button onClick={onClose} className="mt-4 text-sm font-bold" style={{ color: '#8B5A2B' }}>{t('common.close')}</button>
                 </div>
               ) : (
                 <>
                   <textarea
                     value={messageText}
                     onChange={(e) => setMessageText(e.target.value)}
-                    placeholder="اكتب رسالتك هنا..."
+                    placeholder={t('leaderboard.messagePlaceholder')}
                     maxLength={500}
                     rows={4}
                     className="w-full p-3 rounded-xl text-sm outline-none resize-none"
@@ -251,7 +253,7 @@ function PlayerProfileModal({ player, onClose }) {
                     </p>
                   ) : sendState === 'error' ? (
                     <p className="text-xs font-bold text-center mt-2" style={{ color: '#DC2626' }}>
-                      حصلت مشكلة في الإرسال، حاول تاني
+                      {t('leaderboard.sendError')}
                     </p>
                   ) : null}
                   <div className="flex gap-3 mt-4">
@@ -260,7 +262,7 @@ function PlayerProfileModal({ player, onClose }) {
                       className="flex-1 py-3 rounded-xl font-bold"
                       style={{ backgroundColor: '#F3F4F6', color: '#6B7280' }}
                     >
-                      رجوع
+                      {t('common.back')}
                     </button>
                     <button
                       onClick={handleSend}
@@ -268,7 +270,7 @@ function PlayerProfileModal({ player, onClose }) {
                       className="flex-1 py-3 rounded-xl font-bold text-white"
                       style={{ backgroundColor: sendState === 'sending' || sensitiveType ? '#A9793F' : '#2D6A3F' }}
                     >
-                      {sendState === 'sending' ? 'جاري الإرسال...' : 'إرسال'}
+                      {sendState === 'sending' ? t('report.sending') : t('leaderboard.send')}
                     </button>
                   </div>
                 </>

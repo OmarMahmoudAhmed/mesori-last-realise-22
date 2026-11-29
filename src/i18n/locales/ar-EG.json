@@ -16,7 +16,8 @@
     "loading": "جاري التحميل...",
     "cancel": "إلغاء",
     "logoAlt": "شعار ميسوري",
-    "save": "حفظ"
+    "save": "حفظ",
+    "back": "رجوع"
   },
   "ageBlocked": {
     "title": "عذراً، ميسوري غير متاح لك حالياً",
@@ -181,5 +182,18 @@
     "backToLobby": "العودة للبوابة",
     "questionProgress": "سؤال {{current}} / {{total}}",
     "confirmAnswer": "تأكيد الإجابة"
+  },
+  "leaderboard": {
+    "levelReached": "المستوى {{level}}",
+    "points": "{{count}} نقطة",
+    "noBadges": "لسه ما كسبش أي شارة",
+    "sendMessage": "إرسال رسالة",
+    "blockConfirm": "هتحظر {{name}}؟ مش هيقدر يبعتلك رسائل أو دعوات، ومش هتظهر له في البحث. تقدر ترفع الحظر من الإعدادات.",
+    "blocked": "تم حظر {{name}}. تقدر ترفع الحظر من الإعدادات.",
+    "messageTo": "رسالة إلى {{name}}",
+    "messageSent": "تم إرسال الرسالة!",
+    "messagePlaceholder": "اكتب رسالتك هنا...",
+    "sendError": "حصلت مشكلة في الإرسال، حاول تاني",
+    "send": "إرسال"
   }
 }
