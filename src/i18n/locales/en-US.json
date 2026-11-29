@@ -278,5 +278,32 @@
   "explorer": {
     "girlAlt": "Girl explorer",
     "boyAlt": "Boy explorer"
+  },
+  "deleteAccount": {
+    "confirmWord": "DELETE",
+    "dialogLabel": "Delete account",
+    "title": "Delete my account permanently",
+    "intro": "Your account and all related data will be permanently deleted and cannot be recovered:",
+    "profileData": "Your profile, points and badges",
+    "progressData": "Your progress in levels and quizzes",
+    "socialData": "Your 1-vs-1 matches, messages and notifications",
+    "confirmHint": "To confirm, type “{{word}}”",
+    "failed": "We couldn't delete your account. Check your internet connection and try again. If the problem continues, contact us from “About the developer”.",
+    "deleting": "Deleting...",
+    "delete": "Delete permanently"
+  },
+  "iosInstall": {
+    "aria": "Install Mesori on your home screen",
+    "title": "Install Mesori on your iPhone",
+    "bodyPrefix": "Tap the install button ",
+    "bodySuffix": "at the bottom or top of the browser, or choose “Add to Home Screen” so the app opens full screen.",
+    "done": "Got it"
+  },
+  "developer": {
+    "title": "About Mesori",
+    "about": "Mesori is an interactive educational app for exploring the history and civilization of ancient Egypt in a fun way. It is designed to be an engaging learning companion for anyone who loves Egyptian history.",
+    "contact": "Contact us",
+    "portfolio": "Developer portfolio",
+    "version": "Version 1.0"
   }
 }

@@ -8,6 +8,7 @@
  * =====================================================
  */
 
+import { useTranslation } from 'react-i18next';
 import React from 'react';
 import AppWrapper from '../components/layout/AppWrapper';
 import Header      from '../components/layout/Header';
@@ -21,6 +22,8 @@ const CONTACT_EMAIL = 'omar.mahmoud.ahmed.01@gmail.com'; // ⬅️ بدّله ب
 const PORTFOLIO_URL = import.meta.env.VITE_DEVELOPER_PORTFOLIO_URL || '';
 
 function DeveloperInfoPage() {
+  const { t } = useTranslation();
+
   return (
     <AppWrapper>
       <Header showBack={true} />
@@ -29,7 +32,7 @@ function DeveloperInfoPage() {
         <div className="text-center mb-6">
           <div className="text-5xl mb-3"></div>
           <h1 className="text-xl font-black" style={{ fontFamily: "'Cairo', sans-serif", color: '#3D2B1F' }}>
-            عن ميسوري
+            {t('developer.title')}
           </h1>
         </div>
 
@@ -38,7 +41,7 @@ function DeveloperInfoPage() {
           style={{ backgroundColor: '#FDF3E3', border: '1px solid rgba(200,146,42,0.25)' }}
         >
           <p className="text-sm leading-relaxed" style={{ fontFamily: "'Cairo', sans-serif", color: '#3D2B1F' }}>
-            ميسوري تطبيق تعليمي تفاعلي لاكتشاف تاريخ وحضارة مصر القديمة بأسلوب ممتع، صُمم ليكون رفيق تعلّم شيّق لكل من يحب التاريخ المصري.
+            {t('developer.about')}
           </p>
         </div>
 
@@ -49,7 +52,7 @@ function DeveloperInfoPage() {
         >
           <i className="fi fi-rr-envelope" aria-hidden="true" style={{ fontSize: '16px', color: '#805D1B' }} />
           <span className="font-bold text-sm" style={{ fontFamily: "'Cairo', sans-serif", color: '#3D2B1F' }}>
-            تواصل معنا
+            {t('developer.contact')}
           </span>
         </a>
 
@@ -63,13 +66,13 @@ function DeveloperInfoPage() {
           >
             <i className="fi fi-rr-briefcase" aria-hidden="true" style={{ fontSize: '16px', color: '#805D1B' }} />
             <span className="font-bold text-sm" style={{ fontFamily: "'Cairo', sans-serif", color: '#3D2B1F' }}>
-              صحيفة أعمال المطوّر
+              {t('developer.portfolio')}
             </span>
           </a>
         )}
 
         <p className="text-center text-xs mt-4" style={{ fontFamily: "'Cairo', sans-serif", color: '#686462' }}>
-          الإصدار 1.0
+          {t('developer.version')}
         </p>
       </main>
 

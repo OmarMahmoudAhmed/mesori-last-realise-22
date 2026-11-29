@@ -9,15 +9,19 @@
  * =====================================================
  */
 
+import { useTranslation } from 'react-i18next';
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
 import { useApp } from '../../context/AppContext';
 
-const CONFIRM_WORD = 'حذف';
+/* كلمة التأكيد تُقرأ من الترجمة داخل المكوّن */
 
 function DeleteAccountModal({ onClose }) {
+  const { t } = useTranslation();
+
   const { deleteAccount } = useApp();
+  const confirmWord = t('deleteAccount.confirmWord');
   const [typed, setTyped] = useState('');
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -28,7 +32,7 @@ function DeleteAccountModal({ onClose }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose, busy]);
 
-  const canDelete = typed.trim() === CONFIRM_WORD && !busy;
+  const canDelete = typed.trim().toLocaleUpperCase() === confirmWord.toLocaleUpperCase() && !busy;
 
   const handleDelete = async () => {
     if (!canDelete) return;
@@ -47,7 +51,7 @@ function DeleteAccountModal({ onClose }) {
     <motion.div
       className="fixed inset-0 z-[60] flex items-end justify-center"
       initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-      role="dialog" aria-modal="true" aria-label="حذف الحساب"
+      role="dialog" aria-modal="true" aria-label={t('deleteAccount.dialogLabel')}
     >
       <div className="absolute inset-0" style={{ backgroundColor: 'rgba(0,0,0,0.55)' }} onClick={busy ? undefined : onClose} />
 
@@ -63,20 +67,20 @@ function DeleteAccountModal({ onClose }) {
       >
         <div className="text-center mb-4">
           <i className="fi fi-sr-triangle-warning" aria-hidden="true" style={{ fontSize: '30px', color: '#B91C1C' }} />
-          <h2 className="font-black text-base mt-2" style={{ color: '#3D2B1F' }}>حذف حسابي نهائياً</h2>
+          <h2 className="font-black text-base mt-2" style={{ color: '#3D2B1F' }}>{t('deleteAccount.title')}</h2>
         </div>
 
         <p className="text-sm leading-relaxed mb-2" style={{ color: '#3D2B1F' }}>
-          سيتم حذف حسابك وكل بياناتك المرتبطة به نهائياً، ولا يمكن استعادتها:
+          {t('deleteAccount.intro')}
         </p>
         <ul className="text-sm leading-relaxed mb-4 ps-5 list-disc" style={{ color: '#3D2B1F' }}>
-          <li>الملف الشخصي والنقاط والشارات</li>
-          <li>تقدّمك في المستويات والاختبارات</li>
-          <li>مباريات 1 ضد 1 والرسائل والإشعارات</li>
+          <li>{t('deleteAccount.profileData')}</li>
+          <li>{t('deleteAccount.progressData')}</li>
+          <li>{t('deleteAccount.socialData')}</li>
         </ul>
 
         <label htmlFor="delete-confirm" className="block text-xs font-bold mb-1.5" style={{ color: '#6B4A1F' }}>
-          للتأكيد اكتب كلمة «{CONFIRM_WORD}»
+          {t('deleteAccount.confirmHint', { word: confirmWord })}
         </label>
         <input
           id="delete-confirm"
@@ -92,7 +96,7 @@ function DeleteAccountModal({ onClose }) {
 
         {failed && (
           <p role="alert" className="text-xs font-bold text-center mt-3" style={{ color: '#B91C1C' }}>
-            ما قدرناش نحذف الحساب. اتأكد من الإنترنت وحاول تاني، ولو المشكلة استمرت راسلنا من «عن المطوّر».
+            {t('deleteAccount.failed')}
           </p>
         )}
 
@@ -103,7 +107,7 @@ function DeleteAccountModal({ onClose }) {
             className="flex-1 py-3 rounded-xl font-bold"
             style={{ backgroundColor: '#F3F4F6', color: '#4B5563' }}
           >
-            إلغاء
+            {t('common.cancel')}
           </button>
           <button
             onClick={handleDelete}
@@ -111,7 +115,7 @@ function DeleteAccountModal({ onClose }) {
             className="flex-1 py-3 rounded-xl font-bold text-white"
             style={{ backgroundColor: canDelete ? '#B91C1C' : '#C98B8B' }}
           >
-            {busy ? 'جاري الحذف...' : 'حذف نهائياً'}
+            {busy ? t('deleteAccount.deleting') : t('deleteAccount.delete')}
           </button>
         </div>
       </motion.div>

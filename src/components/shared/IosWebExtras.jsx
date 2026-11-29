@@ -9,6 +9,7 @@
  *     الرئيسية». بيظهر في الصفحة الرئيسية بس، في كل مرة يفتح فيها المستخدم التطبيق
  *     (كل تحميل للصفحة)، ولو المستخدم قفله بزر «تمام» ما بيرجعش إلا لما يفتح التطبيق من جديد.
  */
+import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
 import { isIOSWeb, isStandalone } from '../../lib/platform';
 import { useApp } from '../../context/AppContext';
@@ -30,6 +31,8 @@ function HomeAddIcon() {
 }
 
 export default function IosWebExtras() {
+  const { t } = useTranslation();
+
   const { currentPage } = useApp();
   const onHome = currentPage === SHOWN_PAGE;
   const ios = isIOSWeb();
@@ -41,8 +44,8 @@ export default function IosWebExtras() {
   /* مؤقّت واحد لكل تحميل للتطبيق */
   useEffect(() => {
     if (!ios || standalone) return undefined;
-    const t = setTimeout(() => setArmed(true), SHOW_DELAY_MS);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setArmed(true), SHOW_DELAY_MS);
+    return () => clearTimeout(timer);
   }, [ios, standalone]);
 
   const showHint = armed && !dismissed && onHome;
@@ -81,7 +84,7 @@ export default function IosWebExtras() {
       {showHint && (
         <div
           role="dialog"
-          aria-label="تثبيت ميسوري على الشاشة الرئيسية"
+          aria-label={t('iosInstall.aria')}
           style={{
             position: 'fixed', left: 12, right: 12, zIndex: 9998,
             opacity: entered ? 1 : 0,
@@ -97,10 +100,10 @@ export default function IosWebExtras() {
             fontFamily: "'Cairo', sans-serif", lineHeight: 1.7,
           }}
         >
-          <p style={{ fontWeight: 800, fontSize: 15, marginBottom: 4 }}>ثبّت ميسوري على الآيفون</p>
+          <p style={{ fontWeight: 800, fontSize: 15, marginBottom: 4 }}>{t('iosInstall.title')}</p>
           <p style={{ fontSize: 13.5 }}>
-            اضغط زر التثبيت <span style={{ display: 'inline-flex', verticalAlign: 'middle', color: '#805D1B' }}><HomeAddIcon /></span>
-            {' '}في أسفل أو أعلى المتصفح، أو اختر «إضافة إلى الشاشة الرئيسية» ليفتح التطبيق بملء الشاشة.
+            {t('iosInstall.bodyPrefix')}<span style={{ display: 'inline-flex', verticalAlign: 'middle', color: '#805D1B' }}><HomeAddIcon /></span>
+            {' '}{t('iosInstall.bodySuffix')}
           </p>
           <button
             type="button"
@@ -111,7 +114,7 @@ export default function IosWebExtras() {
               fontWeight: 800, fontSize: 14, fontFamily: 'inherit',
             }}
           >
-            تمام
+            {t('iosInstall.done')}
           </button>
         </div>
       )}
