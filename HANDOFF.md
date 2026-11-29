@@ -12,9 +12,8 @@ Arabic summary (ملخص): المشروع بقى بيدعم لغات متعدد�
   022 and 023 live and verified that anonymous `report_user`, `send_message` and
   `invite_friendly_match` calls all return `AUTH_REQUIRED`; the four notification i18n columns exist
   and no old rows needed backfilling. The user then applied 024, 025 and 026 in order.
-- Tests: `npx vitest run` → 154 pass, 3 fail (the extra pass is the new gameplay-code test in batch 21).
-  The 3 failures are pre-existing age-gate tests in
-  `src/core-flows.test.jsx` (5s timeouts). They were failing before any i18n work. Do not "fix" them as part of i18n.
+  **Migration `027_translation_table_grants.sql` is written but NOT applied yet** (see §5, live bug).
+- Tests: `npx vitest run` → **157 pass, 0 fail** (9 test files).
 - Build: `npx vite build` passes.
 - After pulling on a machine with Android: run `npx cap sync android` once (registers `@capacitor/device`).
 
@@ -42,6 +41,8 @@ Arabic summary (ملخص): المشروع بقى بيدعم لغات متعدد�
 - `3119243`: phase 5 batch 21 — migration 026 (gameplay stable codes); all latest-definition Arabic
   `RAISE EXCEPTION` texts are now stable codes
 - `HEAD`: docs — mark migrations 024–026 applied live
+- `7e445a7`: test — mock `./lib/platform` as native in `src/core-flows.test.jsx` (fixes the 3 age-gate failures)
+- `HEAD`: fix(live bug) — migration 027: SELECT grants on the four `*_translations` tables (see §5)
 
 ## 3. Architecture (what exists and how it works)
 
@@ -149,6 +150,16 @@ Key check (section 6): no missing keys in either locale; 324 keys per locale.
   with legacy Arabic mappings kept in `serverErrors.js` during rollout. The latest-definition scan
   now finds **0 functions raising Arabic text**. All client call sites already show generic localized
   errors, so the UI is unchanged.
+- Migration `027_translation_table_grants.sql` (batch 22, **NOT applied yet**): live browser smoke test
+  found `get_content` failing for anon with `42501 permission denied for table level_translations`
+  (HTTP 401). Root cause: the four `*_translations` tables never got a table-level `GRANT SELECT`,
+  and PostgREST needs a GRANT in addition to RLS (same lesson as `levels`/`stages`/`questions` in 001).
+  Live check: `level_translations`, `stage_translations`, `badge_translations` → 42501;
+  `question_translations` already had SELECT → OK. The migration grants SELECT on all four to
+  `anon`/`authenticated`/`service_role` and adds a permissive `Public translations read` policy
+  (idempotent, no data changes). Until it runs, the app falls back to static levels with
+  `❌ خطأ غير متوقع في تحميل المستويات` in the console.
+  (`app_config` → 42501 for anon is INTENTIONAL: authenticated-only by design, migration 017.)
 
 ### C. Phase 6 — legal and filter (needs human/lawyer)
 - `src/lib/legal.js`, `LegalModal.jsx`, `TermsConsentModal.jsx`: English US terms and privacy policy must be written and reviewed
@@ -181,6 +192,13 @@ Key check (section 6): no missing keys in either locale; 324 keys per locale.
 
 ## 5. Known issues / risks
 
+- **Migration 027 is written but not applied.** Run
+  `supabase/migrations/027_translation_table_grants.sql` on the live project, then reload the app and
+  confirm `get_content` returns 200 (no `❌ خطأ غير متوقع في تحميل المستويات` in the console).
+  This is the only thing currently broken at runtime.
+- The 3 age-gate tests in `src/core-flows.test.jsx` are fixed test-only in `7e445a7`: `App.jsx` skips
+  the gate when `!isNative()` (added in `ebac4b5` for the web/PWA), so the tests now mock
+  `./lib/platform` as native to exercise the Android path. Product behavior unchanged.
 - `questions.correct_index` is readable by anyone with the anon key (RLS `Public questions read` + client selects it).
   Pre-existing. A fix would serve quiz questions via an RPC that omits `correct_index` and validates answers server-side.
   `get_stage_questions` currently still returns `correct_index` to keep behaviour unchanged.
