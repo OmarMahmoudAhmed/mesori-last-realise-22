@@ -73,7 +73,8 @@ import { supabase }      from '../lib/supabaseClient';import { getContentLanguag
 import { playSound }     from '../lib/sounds';
 import { maybeShowInterstitial } from '../lib/ads';
 // import RewardedAdButton from '../components/shared/RewardedAdButton'; // معلّق مؤقتاً
-import { shuffleArray, shuffleQuestionOptions } from '../lib/shuffle';
+import { shuffleArray } from '../lib/shuffle';
+import { serverErrorText } from '../lib/serverErrors';
 
 
 /*
@@ -155,7 +156,7 @@ function QuizPage() {
    * levelsData   = بيانات المستويات/المراحل (ديناميكية الآن)
    * completeStage= إنهاء المرحلة + فتح التالية + تحديث النقاط
    */
-  const { pageData, userProfile, navigateTo, goBack, levelsData, completeStage } = useApp();
+  const { pageData, userProfile, navigateTo, goBack, levelsData, completeStage, session } = useApp();
 
   /* احتياطياً: لو دخل حد الصفحة من غير pageData صحيحة، نفترض المرحلة الأولى */
   const levelId = pageData?.levelId ?? 1;
@@ -183,6 +184,10 @@ function QuizPage() {
    * -------------------------------------------------- */
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [selectedIndex,        setSelectedIndex]        = useState(null);
+  /* نتيجة التصحيح من السيرفر: { isCorrect, correctIndex, explanation } */
+  const [answerResult,         setAnswerResult]         = useState(null);
+  const [answerError,          setAnswerError]          = useState(null);
+  const [isSubmitting,         setIsSubmitting]         = useState(false);
   const [correctCount,         setCorrectCount]         = useState(0);
   const [isFinished,           setIsFinished]           = useState(false);
   const [showExitConfirm,      setShowExitConfirm]      = useState(false);
@@ -211,7 +216,7 @@ function QuizPage() {
      * حاجة" من منظور المستخدم رغم إن التنقّل حصل فعلياً.
      */
     setCurrentQuestionIndex(0);
-    setSelectedIndex(null);
+    setSelectedIndex(null); setAnswerResult(null); setAnswerError(null);
     setCorrectCount(0);
     setIsFinished(false);
     setCompletionResult(null);
@@ -236,6 +241,20 @@ function QuizPage() {
         console.log(`🔄 تحميل أسئلة المستوى ${levelId} / المرحلة ${stageId}...`);
 
         // 🔑 المرحلة بتتحدد بـ level_id + stage_id مع بعض: stage_id لوحدها بتتكرر 1-10 عبر المستويات
+        // محاولة جديدة لو السابقة اتقفلت؛ لازم قبل جلب الأسئلة عشان ترتيب الاختيارات يتطابق
+        if (session?.user?.id) {
+          const { error: startError } = await supabase.rpc('start_stage_attempt', {
+            p_level_id: Number(levelId),
+            p_stage_id: Number(stageId),
+          });
+          if (startError) {
+            console.error('❌ فشل بدء المحاولة:', startError);
+            setError(serverErrorText(startError) || startError.message);
+            setQuestions([]);
+            return;
+          }
+        }
+
         const { data, error: fetchError } = await supabase.rpc('get_stage_questions', {
           p_level_id: Number(levelId),
           p_stage_id: Number(stageId),
@@ -244,7 +263,7 @@ function QuizPage() {
 
         if (fetchError) {
           console.error('❌ خطأ في تحميل الأسئلة:', fetchError);
-          setError(t('quiz.loadErrorBody'));
+          setError(fetchError.message);
           setQuestions([]);
           return;
         }
@@ -255,18 +274,13 @@ function QuizPage() {
           return;
         }
 
-        // تحويل البيانات إلى الشكل المتوقع من المكون
-        // ⬅️ ترتيب الأسئلة + ترتيب الاختيارات جوه كل سؤال بيتبعترا
-        //    هنا — كل مرة تفتح المرحلة، وحتى لو نفس المستخدم كرّر
-        //    نفس المرحلة تاني، الترتيب مختلف من غير ما يبان نمط
-        //    ثابت (زي "الإجابة الصح دايماً أول اختيار")
+        // الاختيارات متخلطة على السيرفر، والإجابة الصح ما بتوصلش للمتصفح
         const formattedQuestions = shuffleArray(
-          data.map((q) => shuffleQuestionOptions({
+          data.map((q) => ({
             id: q.id,
             question: q.question,
             options: q.options || [],
-            correctIndex: q.correct_index,
-            explanation: q.explanation || '',
+            explanation: '',
           }))
         );
 
@@ -290,7 +304,7 @@ function QuizPage() {
 
       } catch (err) {
         console.error('❌ خطأ غير متوقع:', err);
-        setError(t('quiz.loadErrorBody'));
+        setError(err.message);
         setQuestions([]);
       } finally {
         setLoading(false);
@@ -419,14 +433,12 @@ function QuizPage() {
   const totalQuestions  = questions.length || 1;
   const question        = questions[currentQuestionIndex];
   const isAnswered       = selectedIndex !== null;
-  const isCorrectAnswer  = selectedIndex === question.correctIndex;
+  const isCorrectAnswer  = answerResult?.isCorrect === true;
   const isLastQuestion   = currentQuestionIndex === totalQuestions - 1;
 
-  /* نقاط كل سؤال، محسوبة ديناميكياً من بيانات المستوى (راجع الشرح أعلى الملف) */
-  const pointsPerQuestion = Math.max(
-    1,
-    Math.round((currentLevel.maxPoints / (currentLevel.totalStages || 1)) / totalQuestions)
-  );
+  /* نقاط المرحلة: نفس معادلة السيرفر (finalize_quiz_stage) عشان العرض يطابق المحفوظ */
+  const stagePoints = (correct) =>
+    Math.round(((currentLevel.maxPoints || 100) / (currentLevel.totalStages || 1) / totalQuestions) * correct);
 
   /* نسبة تقدم شريط التقدم: تقفز فوراً عند الإجابة، مش عند الضغط على "التالي" فقط */
   const progressPercentage = Math.round(
@@ -440,7 +452,7 @@ function QuizPage() {
    */
   const getOptionState = (index) => {
     if (!isAnswered) return 'default';
-    if (index === question.correctIndex) return 'correct';
+    if (answerResult && index === answerResult.correctIndex) return 'correct';
     if (index === selectedIndex) return 'incorrect';
     return 'dimmed';
   };
@@ -449,10 +461,31 @@ function QuizPage() {
   /* --------------------------------------------------
    * handleSelectOption - عند ضغط المستخدم على اختيار
    * -------------------------------------------------- */
-  const handleSelectOption = (index) => {
-    if (isAnswered) return; /* منع تغيير الإجابة بعد اختيارها */
+  const handleSelectOption = async (index) => {
+    if (isAnswered || isSubmitting) return; /* منع تغيير الإجابة بعد اختيارها */
+    setIsSubmitting(true);
+    setAnswerError(null);
+    const { data, error: submitError } = await supabase.rpc('submit_quiz_answer', {
+      p_level_id: Number(levelId),
+      p_stage_id: Number(stageId),
+      p_question_id: question.id,
+      p_selected_index: index,
+      p_language: getContentLanguage(),
+    });
+    setIsSubmitting(false);
+    if (submitError || !data?.[0]) {
+      console.error('❌ فشل تصحيح الإجابة:', submitError);
+      setAnswerError(serverErrorText(submitError) || submitError?.message || '');
+      return;
+    }
+    const result = data[0];
+    setAnswerResult({
+      isCorrect: result.is_correct,
+      correctIndex: result.correct_index,
+      explanation: result.explanation || '',
+    });
     setSelectedIndex(index);
-    if (index === question.correctIndex) {
+    if (result.is_correct) {
       setCorrectCount(prev => prev + 1);
       playSound('correct');
     } else {
@@ -477,14 +510,14 @@ function QuizPage() {
        * وتفتح المرحلة/المستوى التالي تلقائياً — وتُرجع لنا مكان
        * "التالي" بالضبط لنعرض له زراً مباشراً في شاشة النتيجة.
        */
-      const result = completeStage(levelId, stageId, correctCount * pointsPerQuestion);
+      const result = completeStage(levelId, stageId, stagePoints(correctCount));
       setCompletionResult(result);
       // إعلان بيني بين المراحل (لحظة توقف طبيعية)، والـ lib بيحترم الفاصل وإعدادات Supabase
       void maybeShowInterstitial();
       setIsFinished(true);
     } else {
       setCurrentQuestionIndex(prev => prev + 1);
-      setSelectedIndex(null);
+      setSelectedIndex(null); setAnswerResult(null); setAnswerError(null);
     }
   };
 
@@ -494,7 +527,7 @@ function QuizPage() {
    * -------------------------------------------------- */
   const handleRetry = () => {
     setCurrentQuestionIndex(0);
-    setSelectedIndex(null);
+    setSelectedIndex(null); setAnswerResult(null); setAnswerError(null);
     setCorrectCount(0);
     setIsFinished(false);
     setCompletionResult(null);
@@ -568,7 +601,7 @@ function QuizPage() {
   /* هل المرحلة التالية تقع في مستوى جديد كلياً؟ (يستحق تسمية مختلفة للزر) */
   const nextIsNewLevel = completionResult?.nextStage && completionResult.nextStage.levelId !== levelId;
 
-  const finalPoints = correctCount * pointsPerQuestion;
+  const finalPoints = stagePoints(correctCount);
 
 
   return (
@@ -806,15 +839,18 @@ function QuizPage() {
                   >
                     {isCorrectAnswer
                       ? t('quiz.correctExclaim')
-                      : t('quiz.wrongAnswer', { answer: question.options[question.correctIndex] })}
+                      : t('quiz.wrongAnswer', { answer: question.options[answerResult?.correctIndex] })}
                   </span>
                 </div>
-                {question.explanation && (
+                {answerError && (
+                  <p className="text-sm font-bold mt-2" style={{ color: '#DC2626' }}>{answerError}</p>
+                )}
+                {answerResult?.explanation && (
                   <p
                     className="text-xs leading-relaxed"
                     style={{ fontFamily: "'Cairo', sans-serif", color: '#8B5A2B' }}
                   >
-                    {question.explanation}
+                    {answerResult.explanation}
                   </p>
                 )}
               </div>

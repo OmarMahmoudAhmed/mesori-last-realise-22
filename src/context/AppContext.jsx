@@ -1,5 +1,4 @@
 import { asset } from '../lib/assetUrl';
-import i18next from 'i18next';
 /*
  * =====================================================
  * AppContext.jsx - قلب التطبيق وذاكرته المشتركة
@@ -50,7 +49,6 @@ import { TERMS_VERSION } from '../lib/legal';
 import { initAds } from '../lib/ads';
 import { clearLastSeenRank } from '../lib/rankTracking';
 import { cancelInactivityReminder } from '../lib/notifications';
-import { initPushNotifications, unregisterPushToken } from '../lib/pushNotifications';
 
 /*
  * تُعيد حساب حالة "مفتوحة/مقفولة" لكل مستوى ومرحلة من الصفر بناءً
@@ -106,9 +104,9 @@ export function AppProvider({ children }) {
   // ---- بيانات المستخدم (تُملأ فعلياً من profiles بعد تسجيل الدخول) ----
   const [userProfile, setUserProfile] = useState({
     id:                  null,
-    name:                i18next.t('common.discoverer'),
+    name:                'مكتشف',
     age:                 null,
-    country:             i18next.t('common.egypt'),
+    country:             'مصر',
     countryFlag:         '🇪🇬',
     character:           'boy',
     gender:              null,   // 'male' | 'female' | null — منفصل تماماً عن الأفاتار المُختار
@@ -199,7 +197,7 @@ export function AppProvider({ children }) {
           id:                  data.id,
           name:                data.username,
           age:                 data.age,
-          country:             data.country || i18next.t('common.egypt'),
+          country:             data.country || 'مصر',
           countryFlag:         data.country_flag || '🇪🇬',
           character:           data.character,
           gender:              data.gender,
@@ -263,13 +261,7 @@ export function AppProvider({ children }) {
         // 2. تحويل البيانات إلى الشكل المتوقع من المكونات
         const formattedLevels = levelsData.map(level => {
           // ترتيب المراحل حسب order_index
-          const LEVEL_ORDINAL_KEYS = {
-            1: 'appContext.levelOrdinal1',
-            2: 'appContext.levelOrdinal2',
-            3: 'appContext.levelOrdinal3',
-            4: 'appContext.levelOrdinal4',
-            5: 'appContext.levelOrdinal5',
-          };
+          const LEVEL_NAMES_AR = { 1: 'الأول', 2: 'الثاني', 3: 'الثالث', 4: 'الرابع', 5: 'الخامس' };
           const stages = (level.stages || [])
             .sort((a, b) => a.order_index - b.order_index)
             .map(stage => ({
@@ -286,10 +278,8 @@ export function AppProvider({ children }) {
               // المرحلة 1 من أي مستوى تحتاج إكمال المستوى السابق،
               // وأي مرحلة تانية تحتاج إكمال المرحلة اللي قبلها فقط
               unlockCondition: stage.id === 1
-                ? i18next.t('appContext.unlockLevel', {
-                    level: i18next.t(LEVEL_ORDINAL_KEYS[level.id - 1] || 'appContext.levelPrevious'),
-                  })
-                : i18next.t('appContext.unlockStage', { stage: stage.id - 1 }),
+                ? `أكمل المستوى ${LEVEL_NAMES_AR[level.id - 1] || 'السابق'} لفتح هذا المستوى`
+                : `أكمل المرحلة ${stage.id - 1} لفتح هذه المرحلة`,
             }));
 
           return {
@@ -530,24 +520,6 @@ export function AppProvider({ children }) {
   }, []);
 
   /*
-   * إشعارات (push): بتتهيّأ لما يكون فيه session، وبتسجّل توكن الجهاز.
-   * الضغط على الإشعار بيوجّه للصفحة المناسبة حسب نوع الإشعار.
-   */
-  const pushUserId = session?.user?.id ?? null;
-  useEffect(() => {
-    if (!pushUserId) return;
-    initPushNotifications({
-      onOpenPush: ({ type, relatedId }) => {
-        if (type === 'match_invite' && relatedId) navigateTo('vs-match', { matchId: relatedId });
-        else if (type === 'rank_change') navigateTo('leaderboard');
-        else if (type === 'badge') navigateTo('profile');
-        else navigateTo('home');
-      },
-    });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pushUserId]);
-
-  /*
    * تحديث أي حقل في البروفايل (الاسم/العمر/الدولة/الأفاتار) — تحديث
    * محلي فوري (تجربة استخدام سلسة) + مزامنة مع Supabase في الخلفية.
    * ⚠️ قبل كده كانت هذه الدالة محلية فقط، فتعديلات الملف الشخصي
@@ -613,14 +585,13 @@ export function AppProvider({ children }) {
   }, []);
 
   const signOut = useCallback(async () => {
-    await unregisterPushToken();
     await supabase.auth.signOut();
   }, []);
 
   /* تُستدعى من شاشة Onboarding بعد اختيار الاسم/العمر/الشخصية/الجنس */
   const completeOnboarding = useCallback(async (name, age, character, gender) => {
     if (!session?.user?.id) {
-      return { error: new Error(i18next.t('errors.noSignedInUser')) };
+      return { error: new Error('لا يوجد مستخدم مسجّل دخول') };
     }
     const { error } = await supabase
       .from('profiles')
@@ -785,7 +756,7 @@ export function AppProvider({ children }) {
    */
   const deleteAccount = useCallback(async () => {
     const userId = session?.user?.id;
-    if (!userId) return { error: new Error(i18next.t('errors.noSignedInUser')) };
+    if (!userId) return { error: new Error('لا يوجد مستخدم مسجّل دخول') };
 
     const { data, error } = await supabase.functions.invoke('delete-user-account', { method: 'POST' });
     if (error || !data?.success) {
@@ -875,7 +846,7 @@ export function AppProvider({ children }) {
      */
     if (session?.user?.id) {
       supabase
-        .rpc('record_stage_progress', { p_level_id: levelId, p_stage_id: stageId, p_score: bestPoints })
+        .rpc('finalize_quiz_stage', { p_level_id: levelId, p_stage_id: stageId })
         .then(({ error }) => {
           if (error) console.error('❌ فشل حفظ التقدّم في Supabase:', error);
         });

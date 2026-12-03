@@ -1,15 +1,6 @@
 {
   "app": {
-    "name": "Mesori",
-    "nameArabic": ""
-  },
-  "avatar": {
-    "boy": "Boy",
-    "girl": "Girl",
-    "horus": "Horus",
-    "isis": "Isis",
-    "thutmose": "Thutmose",
-    "hatshepsut": "Hatshepsut"
+    "name": "Mesori"
   },
   "ageGate": {
     "errorNumeric": "Please enter your age in numbers",
@@ -26,9 +17,7 @@
     "cancel": "Cancel",
     "logoAlt": "Mesori logo",
     "save": "Save",
-    "back": "Back",
-    "discoverer": "Explorer",
-    "egypt": "Egypt"
+    "back": "Back"
   },
   "ageBlocked": {
     "title": "Sorry, Mesori is not available to you right now",
@@ -98,15 +87,9 @@
     "minutes": "{{count}}m ago",
     "hours": "{{count}}h ago",
     "days": "{{count}}d ago",
-    "rankOvertakenTitle": "Someone passed you in the leaderboard! 🏆",
-    "rankOvertakenBody": "Your rank dropped from {{previousRank}} to {{newRank}} — come back and take your place!",
-    "rankImprovedTitle": "You passed someone in the leaderboard! 🎉",
-    "rankImprovedBody": "You moved from {{previousRank}} to {{newRank}} — keep it up and hold your place!",
-    "inactivityTitle": "We missed you! 🏺",
-    "inactivityBody": "It's been two days... come back and continue your adventure in ancient Egypt",
     "newMessageFrom": "New message from {{name}}",
     "matchInviteFrom": "Match invite from {{name}}",
-    "matchInviteBody": "Tap to accept and start now"
+    "matchInviteBody": "Tap to accept and start right away"
   },
   "profile": {
     "shareText1": "Play Mesori and learn about ancient Egypt in a fun, interactive way! ",
@@ -150,7 +133,6 @@
   "quiz": {
     "loading": "Loading questions...",
     "loadError": "Something went wrong while loading the questions",
-    "loadErrorBody": "Please try again in a moment.",
     "backToStages": "Back to the stages list",
     "unavailableTitle": "This quiz is not available yet",
     "unavailableBody": "Questions for the \"{{stage}}\" stage are coming soon.",
@@ -215,23 +197,7 @@
     "messageSent": "Message sent!",
     "messagePlaceholder": "Write your message here...",
     "sendError": "Something went wrong while sending. Please try again.",
-    "send": "Send",
-    "rankUpAria": "Your rank went up {{count}} places",
-    "rankDownAria": "Your rank went down {{count}} places",
-    "trophyGold": "First place",
-    "trophySilver": "Second place",
-    "trophyBronze": "Third place",
-    "title": "Leaderboard",
-    "description1": "Here you can see the best players",
-    "description2": "on their journey through ancient Egyptian history!",
-    "loading": "Loading the leaderboard...",
-    "empty": "No one is on the leaderboard yet — be the first player!",
-    "pointLabel": "points",
-    "overtakenToast": "Someone passed you in the leaderboard! 😬 Keep playing and take your place back",
-    "improvedToast": "You passed someone in the leaderboard! 🎉 You are now rank {{rank}}",
-    "rank": "Rank",
-    "player": "Player",
-    "pointsHeader": "Points"
+    "send": "Send"
   },
   "quizGroup": {
     "chooseStage": "Choose a stage",
@@ -263,13 +229,7 @@
     "signingIn": "Signing in...",
     "creatingAccount": "Creating account...",
     "startJourney": "Start your journey",
-    "createAccount": "Create account",
-    "tabLogin": "Sign in",
-    "tabSignup": "Create account",
-    "showPassword": "Show password",
-    "hidePassword": "Hide password",
-    "orContinueWith": "Or continue with",
-    "signInWithProvider": "Sign in with {{provider}}"
+    "createAccount": "Create account"
   },
   "vsLobby": {
     "inviteError": "Couldn't send the invite. Please try again.",
@@ -301,102 +261,33 @@
     "saving": "Saving...",
     "start": "Start the adventure 🚀"
   },
-  "home": {
-    "levelLocked": "🔒 Level {{level}} is locked!\\nComplete the previous level to unlock it.",
-    "locked": "Locked",
-    "quizCount": "{{count}} quizzes",
-    "pointsPossible": "{{maxPoints}} points possible",
-    "heroPrefix": "Test your knowledge of ",
-    "heroHighlight": "ancient Egyptian history!"
-  },
-  "explorer": {
-    "girlAlt": "Girl explorer",
-    "boyAlt": "Boy explorer"
-  },
-  "deleteAccount": {
-    "confirmWord": "DELETE",
-    "dialogLabel": "Delete account",
-    "title": "Delete my account permanently",
-    "intro": "Your account and all related data will be permanently deleted and cannot be recovered:",
-    "profileData": "Your profile, points and badges",
-    "progressData": "Your progress in levels and quizzes",
-    "socialData": "Your 1-vs-1 matches, messages and notifications",
-    "confirmHint": "To confirm, type “{{word}}”",
-    "failed": "We couldn't delete your account. Check your internet connection and try again. If the problem continues, contact us from “About the developer”.",
-    "deleting": "Deleting...",
-    "delete": "Delete permanently"
-  },
-  "iosInstall": {
-    "aria": "Install Mesori on your home screen",
-    "title": "Install Mesori on your iPhone",
-    "bodyPrefix": "Tap the install button ",
-    "bodySuffix": "at the bottom or top of the browser, or choose “Add to Home Screen” so the app opens full screen.",
-    "done": "Got it"
-  },
-  "developer": {
-    "title": "About Mesori",
-    "about": "Mesori is an interactive educational app for exploring the history and civilization of ancient Egypt in a fun way. It is designed to be an engaging learning companion for anyone who loves Egyptian history.",
-    "contact": "Contact us",
-    "portfolio": "Developer portfolio",
-    "version": "Version 1.0"
-  },
-  "googleAuth": {
-    "cancelled": "Sign-in was cancelled.",
-    "noAccount": "No Google account was found on this device, or Google Play services are unavailable. Add a Google account and try again.",
-    "network": "There is a problem with your internet connection. Check your network and try again.",
-    "tokenRejected": "We couldn't verify your Google account. Try again or use email and password.",
-    "notConfigured": "Google sign-in isn't configured in this version. Use email and password.",
-    "unknown": "Google sign-in failed. Try again or use email and password."
-  },
   "errors": {
     "AUTH_REQUIRED": "Please sign in first",
-    "TERMS_NOT_ACCEPTED": "Please accept the terms of use first.",
+    "TERMS_NOT_ACCEPTED": "You need to accept the terms first",
     "MESSAGE_SELF": "You can't send a message to yourself",
     "MESSAGE_EMPTY": "The message is empty",
     "MESSAGE_TOO_LONG": "The message is too long",
     "USER_NOT_FOUND": "Player not found",
-    "MESSAGE_BLOCKED_BY_ME": "You have blocked this player. Unblock them in Settings if you want to contact them.",
+    "MESSAGE_BLOCKED_BY_ME": "You blocked this player. Unblock them in Settings to contact them.",
     "MESSAGE_UNAVAILABLE": "We can't deliver the message to this player.",
-    "RATE_LIMITED": "You reached the message limit. Try again later.",
+    "RATE_LIMITED": "You sent too many messages. Wait a bit and try again.",
+    "CONTACT_INFO_EMAIL": "Messages can't include an email address.",
+    "CONTACT_INFO_LINK": "Messages can't include links.",
+    "CONTACT_INFO_PHONE": "Messages can't include phone numbers.",
+    "CONTACT_INFO_SOCIAL": "Messages can't include social media accounts.",
     "INVITE_SELF": "You can't invite yourself",
-    "BLOCK_SELF": "You can't block yourself",
-    "INVITE_NOT_FOUND": "This invite is no longer available.",
-    "BOT_TOO_EARLY": "It's too early to start a bot match. Please wait a moment.",
-    "NO_BOTS_AVAILABLE": "No bot opponents are available right now. Please try again later.",
-    "NOT_PARTICIPANT": "You are not a participant in this match.",
-    "MATCH_NOT_ACTIVE": "This match is not active right now.",
-    "QUESTION_NOT_OPEN": "This question is not open right now (a different question is available).",
-    "INVALID_QUESTION_INDEX": "Invalid question number.",
-    "QUESTION_NOT_FOUND": "This question was not found.",
-    "PROGRESS_AUTH_REQUIRED": "Please sign in to save your progress.",
-    "BOT_MATCH_NOT_YOURS": "This is not your bot match.",
-    "MATCH_STILL_ACTIVE": "This match is still active, so you cannot forfeit it yet.",
-    "CONTACT_INFO_EMAIL": "This message can't be sent because it contains an email address. Remove it to protect your privacy.",
-    "CONTACT_INFO_LINK": "This message can't be sent because it contains a link. Remove it to protect your privacy.",
-    "CONTACT_INFO_PHONE": "This message can't be sent because it contains a phone number. Remove it to protect your privacy.",
-    "CONTACT_INFO_SOCIAL": "This message can't be sent because it contains a social media account. Remove it to protect your privacy.",
     "REPORT_SELF": "You can't report yourself",
     "REPORT_INVALID_REASON": "Invalid report reason",
     "REPORT_TARGET_NOT_FOUND": "Player not found",
-    "REPORT_DAILY_LIMIT": "You've reached the daily report limit. Try again tomorrow.",
+    "REPORT_DAILY_LIMIT": "You've reached today's report limit. Try again tomorrow.",
     "REPORT_MESSAGE_NOT_FOUND": "Message not found",
-    "noSignedInUser": "No signed-in user"
-  },
-  "messageFilter": {
-    "email": "an email address",
-    "link": "a link",
-    "phone": "a phone number",
-    "social": "a social media account",
-    "warning": "This message can't be sent because it contains {{type}}. Remove it to protect your privacy."
-  },
-  "appContext": {
-    "levelOrdinal1": "1",
-    "levelOrdinal2": "2",
-    "levelOrdinal3": "3",
-    "levelOrdinal4": "4",
-    "levelOrdinal5": "5",
-    "levelPrevious": "previous",
-    "unlockLevel": "Complete level {{level}} to unlock this level",
-    "unlockStage": "Complete stage {{stage}} to unlock this stage"
+    "ATTEMPT_CLOSED": "This attempt is closed. Start a new one.",
+    "ATTEMPT_NOT_STARTED": "Start the stage again.",
+    "STAGE_INCOMPLETE": "Answer all the questions first.",
+    "STAGE_CONFIG_INVALID": "This stage is not configured correctly.",
+    "STAGE_NOT_FOUND": "This stage was not found.",
+    "QUESTION_NOT_FOUND": "This question was not found.",
+    "INVALID_OPTION": "That option is not valid.",
+    "PROGRESS_AUTH_REQUIRED": "Sign in to save your progress."
   }
 }

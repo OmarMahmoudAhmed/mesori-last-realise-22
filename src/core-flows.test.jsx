@@ -9,19 +9,6 @@ vi.mock('./lib/ads', () => ({
   // showRewardedAd: vi.fn(async () => ({ rewarded: false })),
   // grantAdFreeHour: vi.fn(),
 }));
-
-/*
- * بوابة السن بتشتغل على تطبيق الأندرويد الأصلي بس (`isNative()` في App.jsx)،
- * والاختبارات دي بتجرب مسار الأندرويد، فبنعمل mock للمنصة كأنها native
- * عشان ما نغيّرش سلوك التطبيق الحقيقي.
- */
-vi.mock('./lib/platform', () => ({
-  isNative: () => true,
-  isIOS: () => false,
-  isStandalone: () => false,
-  isIOSWeb: () => false,
-}));
-
 import { AppProvider, useApp } from './context/AppContext';
 import { supabase } from './lib/supabaseClient';
 import App from './App';
@@ -140,7 +127,19 @@ vi.mock('./lib/supabaseClient', () => {
         }
         if (name === 'get_stage_questions') {
           const rows = state.questionsFor ? state.questionsFor(args.p_level_id, args.p_stage_id) : [];
-          return Promise.resolve({ data: rows, error: null });
+          return Promise.resolve({ data: rows.map(({ id, question, options }) => ({ id, question, options })), error: null });
+        }
+        if (name === 'start_stage_attempt') {
+          return Promise.resolve({ data: 1, error: null });
+        }
+        if (name === 'submit_quiz_answer') {
+          const rows = state.questionsFor ? state.questionsFor(args.p_level_id, args.p_stage_id) : [];
+          const row = rows.find((r) => r.id === args.p_question_id);
+          const correct = row?.correct_index ?? 0;
+          return Promise.resolve({ data: [{ is_correct: args.p_selected_index === correct, correct_index: correct, explanation: row?.explanation ?? '' }], error: null });
+        }
+        if (name === 'finalize_quiz_stage') {
+          return Promise.resolve({ data: [{ correct_count: 0, total_questions: 0, score: 0 }], error: null });
         }
         state.rpcCalls.push({ name, args });
         return Promise.resolve({ error: null });
