@@ -53,7 +53,7 @@ import PlayerProfileModal from '../components/leaderboard/PlayerProfileModal';
 import RankChangeBadge   from '../components/leaderboard/RankChangeBadge';
 import RankChangeToast   from '../components/leaderboard/RankChangeToast';
 import { getLastSeenRank, saveLastSeenRank, computeRankChange } from '../lib/rankTracking';
-import { notifyRankOvertaken, notifyRankImproved } from '../lib/notifications';
+import { notifyRankImproved } from '../lib/notifications';
 
 const TROPHY_STYLES = {
   gold:   { iconClass: 'fi-sr-first-medal',  color: '#F5B700', labelKey: 'leaderboard.trophyGold'  },
@@ -143,9 +143,9 @@ function LeaderboardPage() {
         toastTimeoutRef.current = setTimeout(() => setToast(null), 4000);
       }
 
-      if (change.overtaken) {
-        notifyRankOvertaken({ newRank: current.rank, previousRank: previous.rank });
-      } else {
+      // إشعار "حد تخطاك" بيجي من السيرفر (push + in-app) — مانبعتوش محلياً هنا
+      // عشان المستخدم ماياخدش نفس الإشعار مرتين.
+      if (!change.overtaken) {
         notifyRankImproved({ newRank: current.rank, previousRank: previous.rank });
       }
     }

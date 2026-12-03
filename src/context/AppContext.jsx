@@ -50,6 +50,7 @@ import { TERMS_VERSION } from '../lib/legal';
 import { initAds } from '../lib/ads';
 import { clearLastSeenRank } from '../lib/rankTracking';
 import { cancelInactivityReminder } from '../lib/notifications';
+import { initPushNotifications, unregisterPushToken } from '../lib/pushNotifications';
 
 /*
  * تُعيد حساب حالة "مفتوحة/مقفولة" لكل مستوى ومرحلة من الصفر بناءً
@@ -529,6 +530,24 @@ export function AppProvider({ children }) {
   }, []);
 
   /*
+   * إشعارات (push): بتتهيّأ لما يكون فيه session، وبتسجّل توكن الجهاز.
+   * الضغط على الإشعار بيوجّه للصفحة المناسبة حسب نوع الإشعار.
+   */
+  const pushUserId = session?.user?.id ?? null;
+  useEffect(() => {
+    if (!pushUserId) return;
+    initPushNotifications({
+      onOpenPush: ({ type, relatedId }) => {
+        if (type === 'match_invite' && relatedId) navigateTo('vs-match', { matchId: relatedId });
+        else if (type === 'rank_change') navigateTo('leaderboard');
+        else if (type === 'badge') navigateTo('profile');
+        else navigateTo('home');
+      },
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pushUserId]);
+
+  /*
    * تحديث أي حقل في البروفايل (الاسم/العمر/الدولة/الأفاتار) — تحديث
    * محلي فوري (تجربة استخدام سلسة) + مزامنة مع Supabase في الخلفية.
    * ⚠️ قبل كده كانت هذه الدالة محلية فقط، فتعديلات الملف الشخصي
@@ -594,6 +613,7 @@ export function AppProvider({ children }) {
   }, []);
 
   const signOut = useCallback(async () => {
+    await unregisterPushToken();
     await supabase.auth.signOut();
   }, []);
 

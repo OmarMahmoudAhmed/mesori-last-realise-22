@@ -9,6 +9,8 @@ dist/
 keystore.properties
 google-services.json
 service-account*.json
+push-credentials.json
+*.credentials.json
 
 # Android
 android/.gradle/

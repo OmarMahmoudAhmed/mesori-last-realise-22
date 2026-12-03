@@ -123,7 +123,7 @@ function NotificationBell() {
                       className="flex-1 min-w-0 flex items-start gap-2.5 px-4 py-3 text-start press-effect no-tap-highlight"
                     >
                       <i
-                        className={`fi ${n.type === 'badge' ? 'fi-sr-medal' : n.type === 'match_invite' || n.type === 'match_result' ? 'fi-sr-sword' : 'fi-sr-envelope'}`}
+                        className={`fi ${n.type === 'badge' ? 'fi-sr-medal' : n.type === 'match_invite' || n.type === 'match_result' ? 'fi-sr-sword' : n.type === 'rank_change' ? 'fi-sr-trophy' : 'fi-sr-envelope'}`}
                         aria-hidden="true"
                         style={{ fontSize: '14px', color: '#805D1B', marginTop: '2px' }}
                       />

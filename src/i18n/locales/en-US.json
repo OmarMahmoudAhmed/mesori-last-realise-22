@@ -357,7 +357,7 @@
     "USER_NOT_FOUND": "Player not found",
     "MESSAGE_BLOCKED_BY_ME": "You have blocked this player. Unblock them in Settings if you want to contact them.",
     "MESSAGE_UNAVAILABLE": "We can't deliver the message to this player.",
-    "RATE_LIMITED": "You sent too many messages. Wait a while and try again.",
+    "RATE_LIMITED": "You reached the message limit. Try again later.",
     "INVITE_SELF": "You can't invite yourself",
     "BLOCK_SELF": "You can't block yourself",
     "INVITE_NOT_FOUND": "This invite is no longer available.",
