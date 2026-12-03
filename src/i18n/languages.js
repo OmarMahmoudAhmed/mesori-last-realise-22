@@ -15,7 +15,7 @@
 
 export const LANGUAGES = {
   'ar-EG': { nativeName: 'العربية (مصر)', dir: 'rtl', ready: true },
-  'en-US': { nativeName: 'English (US)', dir: 'ltr', ready: false },
+  'en-US': { nativeName: 'English (US)', dir: 'ltr', ready: true },
 };
 
 /* اللغة الأصلية للمحتوى في قاعدة البيانات (الجداول الأساسية) */

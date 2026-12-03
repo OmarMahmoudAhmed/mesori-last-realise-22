@@ -12,6 +12,7 @@ import { useTranslation } from 'react-i18next';
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useApp } from '../../context/AppContext';
+import { setLanguage } from '../../i18n';
 import DeleteAccountModal from '../shared/DeleteAccountModal';
 import BlockedUsersModal from '../shared/BlockedUsersModal';
 import LegalModal from '../shared/LegalModal';
@@ -27,13 +28,13 @@ function SettingsDropdown({ isOpen, onClose }) {
 
   const isEn = i18n.language?.startsWith('en');
 
-  const handleLanguageToggle = () => {
+  const handleLanguageToggle = async () => {
     const nextLang = isEn ? 'ar-EG' : 'en-US';
-    i18n.changeLanguage(nextLang);
     try {
-      localStorage.setItem('mesori_lang', nextLang);
-    } catch {
-      /* ignore */
+      await setLanguage(nextLang);
+      window.location.reload();
+    } catch (err) {
+      console.error('❌ فشل تغيير اللغة:', err);
     }
   };
 
@@ -48,7 +49,7 @@ function SettingsDropdown({ isOpen, onClose }) {
     {
       key: 'lang',
       icon: 'fi-rr-globe',
-      label: isEn ? 'العربية' : 'English',
+      label: isEn ? 'العربية (Arabic)' : 'English',
       onClick: handleLanguageToggle,
       keepOpen: true,
     },

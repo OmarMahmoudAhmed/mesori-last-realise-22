@@ -73,10 +73,10 @@ describe('resolveLanguage', () => {
     expect(resolveLanguage({ registry: onlyArabic })).toBe('ar-EG');
   });
 
-  it('الوضع الحالي للتطبيق: الإنجليزي مش جاهز، فالنتيجة عربي دايماً', () => {
-    expect(resolveLanguage({ deviceLanguages: ['en-US'] })).toBe('ar-EG');
-    expect(resolveLanguage({ deviceLanguages: ['ja-JP'] })).toBe('ar-EG');
-    expect(LANGUAGES['en-US'].ready).toBe(false);
+  it('الوضع الحالي للتطبيق: الإنجليزي جاهز، فالنتيجة إنجليزي', () => {
+    expect(resolveLanguage({ deviceLanguages: ['en-US'] })).toBe('en-US');
+    expect(resolveLanguage({ deviceLanguages: ['ja-JP'] })).toBe('en-US');
+    expect(LANGUAGES['en-US'].ready).toBe(true);
   });
 });
 
