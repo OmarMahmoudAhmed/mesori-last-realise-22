@@ -31,8 +31,8 @@ async function ensurePermission() {
   try {
     const { display } = await LocalNotifications.checkPermissions();
     if (display !== 'granted') {
-      const requested = await LocalNotifications.requestPermissions();
-      if (requested.display !== 'granted') return false;
+      // لا تطلب الإذن تلقائياً بدون ضغطة زر من المستخدم — امنع ظهور نافذة الأذونات المزعجة عند فتح الليدربورد
+      return false;
     }
     permissionChecked = true;
     return true;
