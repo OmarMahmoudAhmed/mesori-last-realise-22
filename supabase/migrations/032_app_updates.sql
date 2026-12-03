@@ -41,13 +41,3 @@ CREATE POLICY "Active app updates readable" ON public.app_updates
 -- العميل بيقرأ بس. الكتابة من داشبورد Supabase (service role) أو SQL editor.
 REVOKE ALL ON public.app_updates FROM anon, authenticated;
 GRANT SELECT ON public.app_updates TO authenticated;
-
--- إضافة تحديث افتراضي مفعّل لتجربة شاشة التحديثات
-INSERT INTO public.app_updates (title_ar, body_ar, title_en, body_en, is_active)
-VALUES (
-  'تحديثات جديدة في ميسوري! 🌟',
-  'أهلاً بك في ميسوري! تم تحسين تجربة اللعب والنمط التنافسي وإضافة الميزات الجديدة.',
-  'New updates in Mesori! 🌟',
-  'Welcome to Mesori! Gameplay and competitive mode improvements are live.',
-  true
-);
