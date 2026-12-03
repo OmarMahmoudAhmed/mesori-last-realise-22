@@ -49,6 +49,7 @@ import { TERMS_VERSION } from '../lib/legal';
 import { initAds } from '../lib/ads';
 import { clearLastSeenRank } from '../lib/rankTracking';
 import { cancelInactivityReminder } from '../lib/notifications';
+import { initPushNotifications, unregisterPushToken } from '../lib/pushNotifications';
 
 /*
  * تُعيد حساب حالة "مفتوحة/مقفولة" لكل مستوى ومرحلة من الصفر بناءً
@@ -504,6 +505,25 @@ export function AppProvider({ children }) {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
 
+  // =============================================
+  // تهيئة إشعارات Push وتوجيه الروابط عند النقر
+  // =============================================
+  useEffect(() => {
+    if (!session?.user?.id) return;
+
+    initPushNotifications({
+      onOpenPush: ({ type, relatedId }) => {
+        if (type === 'rank_change') {
+          navigateTo('leaderboard');
+        } else if (type === 'badge') {
+          navigateTo('profile');
+        } else if (relatedId) {
+          navigateTo('vs-match', { matchId: relatedId });
+        }
+      },
+    });
+  }, [session?.user?.id, navigateTo]);
+
   const goBack = useCallback(() => {
     setNavHistory(prev => {
       if (prev.length > 1) {
@@ -585,6 +605,7 @@ export function AppProvider({ children }) {
   }, []);
 
   const signOut = useCallback(async () => {
+    await unregisterPushToken();
     await supabase.auth.signOut();
   }, []);
 

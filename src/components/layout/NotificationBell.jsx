@@ -77,7 +77,7 @@ function NotificationBell() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -6, scale: 0.95 }}
                 transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute end-0 top-14 z-40 w-72 max-w-[calc(100vw-2rem)] max-h-96 overflow-y-auto rounded-2xl origin-top-left"
+                className="absolute left-0 top-14 z-40 w-72 max-w-[calc(100vw-2rem)] max-h-96 overflow-y-auto rounded-2xl origin-top-left"
                 style={{ backgroundColor: 'white', boxShadow: '0 8px 24px rgba(61,43,31,0.2)', border: '1px solid rgba(200,146,42,0.15)' }}
               >
               <div

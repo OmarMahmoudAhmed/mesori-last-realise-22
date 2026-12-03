@@ -1,0 +1,48 @@
+com.omarmahmoud.mesori.dashboard.app-animation-release-0 C:\Users\PCM\.gradle\caches\8.14.3\transforms\00861139eb8306f9f2def2d4b26141b7\transformed\animation-release\res
+com.omarmahmoud.mesori.dashboard.app-ui-tooling-preview-release-1 C:\Users\PCM\.gradle\caches\8.14.3\transforms\052922a89cc1d3c1efbe04586ed0aa10\transformed\ui-tooling-preview-release\res
+com.omarmahmoud.mesori.dashboard.app-foundation-layout-release-2 C:\Users\PCM\.gradle\caches\8.14.3\transforms\10e6ed3fe9b3a010d2b7e02045067516\transformed\foundation-layout-release\res
+com.omarmahmoud.mesori.dashboard.app-activity-compose-1.9.3-3 C:\Users\PCM\.gradle\caches\8.14.3\transforms\1b7da2d82810ee6972c858d4bd0bd003\transformed\activity-compose-1.9.3\res
+com.omarmahmoud.mesori.dashboard.app-runtime-release-4 C:\Users\PCM\.gradle\caches\8.14.3\transforms\1d68e8aad7314f8899278c4af7dcba82\transformed\runtime-release\res
+com.omarmahmoud.mesori.dashboard.app-lifecycle-process-2.8.3-5 C:\Users\PCM\.gradle\caches\8.14.3\transforms\1d6bb347e994108e492d0b1c3a8f2e87\transformed\lifecycle-process-2.8.3\res
+com.omarmahmoud.mesori.dashboard.app-lifecycle-runtime-ktx-release-6 C:\Users\PCM\.gradle\caches\8.14.3\transforms\2344dddd96433df4c355ad6fb5f62cef\transformed\lifecycle-runtime-ktx-release\res
+com.omarmahmoud.mesori.dashboard.app-lifecycle-livedata-core-2.8.3-7 C:\Users\PCM\.gradle\caches\8.14.3\transforms\27a09a03f174231abd4ade2e1c4e6fdd\transformed\lifecycle-livedata-core-2.8.3\res
+com.omarmahmoud.mesori.dashboard.app-lifecycle-viewmodel-ktx-2.8.3-8 C:\Users\PCM\.gradle\caches\8.14.3\transforms\2b8e74602ef6c322a9d900c80f2ea402\transformed\lifecycle-viewmodel-ktx-2.8.3\res
+com.omarmahmoud.mesori.dashboard.app-ui-geometry-release-9 C:\Users\PCM\.gradle\caches\8.14.3\transforms\317bb92783587a2b43835c9428990d40\transformed\ui-geometry-release\res
+com.omarmahmoud.mesori.dashboard.app-lifecycle-viewmodel-release-10 C:\Users\PCM\.gradle\caches\8.14.3\transforms\38b7b9eb6807cf987498c99026bb00f0\transformed\lifecycle-viewmodel-release\res
+com.omarmahmoud.mesori.dashboard.app-core-1.15.0-11 C:\Users\PCM\.gradle\caches\8.14.3\transforms\3c5669d6e0bc9c9efd60bbfcf0776ca9\transformed\core-1.15.0\res
+com.omarmahmoud.mesori.dashboard.app-ui-text-release-12 C:\Users\PCM\.gradle\caches\8.14.3\transforms\44239e8357d8cfc0a9bce68560d5e5b3\transformed\ui-text-release\res
+com.omarmahmoud.mesori.dashboard.app-activity-ktx-1.9.3-13 C:\Users\PCM\.gradle\caches\8.14.3\transforms\53cc4a5d5300bc75f0adf8b4bc17ae29\transformed\activity-ktx-1.9.3\res
+com.omarmahmoud.mesori.dashboard.app-profileinstaller-1.3.1-14 C:\Users\PCM\.gradle\caches\8.14.3\transforms\5918dbb98a0b4303ecf64c44a9be2f16\transformed\profileinstaller-1.3.1\res
+com.omarmahmoud.mesori.dashboard.app-ui-graphics-release-15 C:\Users\PCM\.gradle\caches\8.14.3\transforms\61dc79521c2737a23c03549988f341df\transformed\ui-graphics-release\res
+com.omarmahmoud.mesori.dashboard.app-material-icons-core-release-16 C:\Users\PCM\.gradle\caches\8.14.3\transforms\65a430fccc1b6065d8471fd1490ef2b3\transformed\material-icons-core-release\res
+com.omarmahmoud.mesori.dashboard.app-core-ktx-1.15.0-17 C:\Users\PCM\.gradle\caches\8.14.3\transforms\6c2f797aad4098daeb4fde950e5fa12e\transformed\core-ktx-1.15.0\res
+com.omarmahmoud.mesori.dashboard.app-lifecycle-viewmodel-savedstate-2.8.3-18 C:\Users\PCM\.gradle\caches\8.14.3\transforms\706555252532e83d67fa78e3b6814784\transformed\lifecycle-viewmodel-savedstate-2.8.3\res
+com.omarmahmoud.mesori.dashboard.app-animation-core-release-19 C:\Users\PCM\.gradle\caches\8.14.3\transforms\7674772eea0ddb8d134288b832121403\transformed\animation-core-release\res
+com.omarmahmoud.mesori.dashboard.app-graphics-path-1.0.1-20 C:\Users\PCM\.gradle\caches\8.14.3\transforms\7fb91ee3c39e511990abc3a14c3a2e12\transformed\graphics-path-1.0.1\res
+com.omarmahmoud.mesori.dashboard.app-material3-release-21 C:\Users\PCM\.gradle\caches\8.14.3\transforms\7fe786def2dfaac069607eaebc66db9e\transformed\material3-release\res
+com.omarmahmoud.mesori.dashboard.app-ui-unit-release-22 C:\Users\PCM\.gradle\caches\8.14.3\transforms\8c91426a8cc99c21bac43f0a9214f944\transformed\ui-unit-release\res
+com.omarmahmoud.mesori.dashboard.app-ui-release-23 C:\Users\PCM\.gradle\caches\8.14.3\transforms\8fc82c64b71a97990a6c97983a1c61ad\transformed\ui-release\res
+com.omarmahmoud.mesori.dashboard.app-customview-poolingcontainer-1.0.0-24 C:\Users\PCM\.gradle\caches\8.14.3\transforms\962ff58c63d6f5e478e601715ac4f65e\transformed\customview-poolingcontainer-1.0.0\res
+com.omarmahmoud.mesori.dashboard.app-runtime-saveable-release-25 C:\Users\PCM\.gradle\caches\8.14.3\transforms\9978f9807d80bb440f53b8a6fc3acd6c\transformed\runtime-saveable-release\res
+com.omarmahmoud.mesori.dashboard.app-activity-1.9.3-26 C:\Users\PCM\.gradle\caches\8.14.3\transforms\9d6294e140bc4aeb1b3d8fe6a07fae61\transformed\activity-1.9.3\res
+com.omarmahmoud.mesori.dashboard.app-security-crypto-1.1.0-alpha06-27 C:\Users\PCM\.gradle\caches\8.14.3\transforms\a1eb278a81bc21812095559e4b0b32df\transformed\security-crypto-1.1.0-alpha06\res
+com.omarmahmoud.mesori.dashboard.app-emoji2-1.3.0-28 C:\Users\PCM\.gradle\caches\8.14.3\transforms\a901159111b5fa2f2fc6e2846e85ca15\transformed\emoji2-1.3.0\res
+com.omarmahmoud.mesori.dashboard.app-savedstate-1.2.1-29 C:\Users\PCM\.gradle\caches\8.14.3\transforms\aa8b5b653503b1c052af6082bc4fde3c\transformed\savedstate-1.2.1\res
+com.omarmahmoud.mesori.dashboard.app-lifecycle-runtime-release-30 C:\Users\PCM\.gradle\caches\8.14.3\transforms\ac0a733f749e377f1edf7450bb1f2576\transformed\lifecycle-runtime-release\res
+com.omarmahmoud.mesori.dashboard.app-tracing-1.2.0-31 C:\Users\PCM\.gradle\caches\8.14.3\transforms\ad4bfbccd6a73261c1f314964e969814\transformed\tracing-1.2.0\res
+com.omarmahmoud.mesori.dashboard.app-annotation-experimental-1.4.1-32 C:\Users\PCM\.gradle\caches\8.14.3\transforms\b72e7378a6760a70dadf3d9b760a4095\transformed\annotation-experimental-1.4.1\res
+com.omarmahmoud.mesori.dashboard.app-startup-runtime-1.1.1-33 C:\Users\PCM\.gradle\caches\8.14.3\transforms\cd06003699eb402435ff40b718fc3582\transformed\startup-runtime-1.1.1\res
+com.omarmahmoud.mesori.dashboard.app-lifecycle-runtime-compose-release-34 C:\Users\PCM\.gradle\caches\8.14.3\transforms\cd18def7441e563aab45aaa4f883ebd4\transformed\lifecycle-runtime-compose-release\res
+com.omarmahmoud.mesori.dashboard.app-material-ripple-release-35 C:\Users\PCM\.gradle\caches\8.14.3\transforms\cd503716ea4b4d2d164175bfb23d3529\transformed\material-ripple-release\res
+com.omarmahmoud.mesori.dashboard.app-foundation-release-36 C:\Users\PCM\.gradle\caches\8.14.3\transforms\e5be95d4c9aa8b5afa3bc008b13df76b\transformed\foundation-release\res
+com.omarmahmoud.mesori.dashboard.app-ui-util-release-37 C:\Users\PCM\.gradle\caches\8.14.3\transforms\f17439110607019233720e575f0fd935\transformed\ui-util-release\res
+com.omarmahmoud.mesori.dashboard.app-core-runtime-2.2.0-38 C:\Users\PCM\.gradle\caches\8.14.3\transforms\f4d18825e57381d84b59cd3c43ca503b\transformed\core-runtime-2.2.0\res
+com.omarmahmoud.mesori.dashboard.app-savedstate-ktx-1.2.1-39 C:\Users\PCM\.gradle\caches\8.14.3\transforms\f5c63d6e2342b950bd1b56938e1a045c\transformed\savedstate-ktx-1.2.1\res
+com.omarmahmoud.mesori.dashboard.app-pngs-40 D:\Omar\Mesori V1\Mesori\MesoriDashboard\app\build\generated\res\pngs\release
+com.omarmahmoud.mesori.dashboard.app-resValues-41 D:\Omar\Mesori V1\Mesori\MesoriDashboard\app\build\generated\res\resValues\release
+com.omarmahmoud.mesori.dashboard.app-updated_navigation_xml-42 D:\Omar\Mesori V1\Mesori\MesoriDashboard\app\build\generated\updated_navigation_xml\release
+com.omarmahmoud.mesori.dashboard.app-packageReleaseResources-43 D:\Omar\Mesori V1\Mesori\MesoriDashboard\app\build\intermediates\incremental\release\packageReleaseResources\merged.dir
+com.omarmahmoud.mesori.dashboard.app-packageReleaseResources-44 D:\Omar\Mesori V1\Mesori\MesoriDashboard\app\build\intermediates\incremental\release\packageReleaseResources\stripped.dir
+com.omarmahmoud.mesori.dashboard.app-release-45 D:\Omar\Mesori V1\Mesori\MesoriDashboard\app\build\intermediates\merged_res\release\mergeReleaseResources
+com.omarmahmoud.mesori.dashboard.app-main-46 D:\Omar\Mesori V1\Mesori\MesoriDashboard\app\src\main\res
+com.omarmahmoud.mesori.dashboard.app-release-47 D:\Omar\Mesori V1\Mesori\MesoriDashboard\app\src\release\res

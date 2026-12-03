@@ -32,15 +32,19 @@ function OnboardingPage() {
     setError('');
 
     const trimmedName = name.trim();
-    const ageNum = parseInt(age, 10);
 
     if (!trimmedName) {
       setError(t('onboarding.errorName'));
       return;
     }
-    if (!age || isNaN(ageNum) || ageNum < 1 || ageNum > MAX_AGE) {
-      setError(t('ageGate.errorNumeric'));
-      return;
+    let ageNum = null;
+    if (age) {
+      const parsed = parseInt(age, 10);
+      if (isNaN(parsed) || parsed < 1 || parsed > MAX_AGE) {
+        setError(t('ageGate.errorNumeric'));
+        return;
+      }
+      ageNum = parsed;
     }
     if (!gender) {
       setError(t('onboarding.errorGender'));
