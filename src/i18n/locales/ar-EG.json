@@ -268,7 +268,11 @@
     "signingIn": "جاري الدخول...",
     "creatingAccount": "جاري إنشاء الحساب...",
     "startJourney": "ابدأ الرحلة",
-    "createAccount": "إنشاء الحساب"
+    "createAccount": "إنشاء الحساب",
+    "tabLogin": "تسجيل الدخول",
+    "tabSignup": "إنشاء حساب",
+    "orContinueWith": "أو المتابعة باستخدام",
+    "signInWithProvider": "تسجيل الدخول بواسطة {{provider}}"
   },
   "vsLobby": {
     "inviteError": "تعذّر إرسال الدعوة، حاول تاني",
