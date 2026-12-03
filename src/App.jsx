@@ -41,6 +41,9 @@ import { isNative } from './lib/platform';
 import IosWebExtras from './components/shared/IosWebExtras';
 import WebAnalyticsTracker from './components/shared/WebAnalyticsTracker';
 import { scheduleInactivityReminder, cancelInactivityReminder } from './lib/notifications';
+import { fetchActiveUpdates } from './lib/appUpdates';
+import { filterUnseen, readSeenIds, markUpdatesSeen } from './lib/appUpdatesCore';
+import AppUpdatesPage from './components/shared/AppUpdatesPage';
 
 /* استيراد جميع الصفحات */
 import LoginPage        from './pages/LoginPage';
@@ -54,9 +57,6 @@ import VsLobbyPage         from './pages/VsLobbyPage';
 import VsMatchPage         from './pages/VsMatchPage';
 import DeveloperInfoPage   from './pages/DeveloperInfoPage';
 import LoadingAnkh          from './components/shared/LoadingAnkh';
-import AgeGate              from './components/shared/AgeGate';
-import AgeBlockedScreen     from './components/shared/AgeBlockedScreen';
-import { isAgeBlocked, hasPassedAgeGate } from './lib/ageGate';
 
 /*
  * شاشة تحميل بسيطة أثناء فحص الجلسة/البروفايل
@@ -85,26 +85,33 @@ function SplashLoader() {
  * switch/case = بنية شرطية تُقارن قيمة currentPage
  * مع قيم ثابتة وتُعيد الصفحة المقابلة
  */
-/*
- * مسار غير المسجّلين: بوابة السن ← شاشة الدخول. الجهاز اللي أجاب بسن
- * أقل من الحد بيفضل على شاشة "غير متاح" (راجع src/lib/ageGate.js).
- * البوابة بتشتغل على تطبيق الأندرويد (Capacitor) بس، ونسخة الويب بتدخل
- * على شاشة الدخول على طول. الحماية من السن على السيرفر (enforce_min_age)
- * بتفضل شغّالة على الاتنين.
- */
+/* مسار غير المسجّلين: شاشة الدخول مباشرة */
 function LoggedOutFlow() {
-  const [step, setStep] = useState(() => {
-    if (!isNative()) return 'login';
-    return isAgeBlocked() ? 'blocked' : hasPassedAgeGate() ? 'login' : 'gate';
-  });
-  if (step === 'blocked') return <AgeBlockedScreen />;
-  if (step === 'gate') return <AgeGate onPassed={() => setStep('login')} onBlocked={() => setStep('blocked')} />;
   return <LoginPage />;
 }
 
 function AppContent() {
 
   const { currentPage, session, authLoading, profileLoading, userProfile, isSoundOn, goBack, navHistory } = useApp();
+
+  /* تحديثات ميسوري: بتتحمّل مرة لكل فتحة للتطبيق، ولو فيه تحديث مش مقروء بيظهر فوق الشاشة */
+  const [pendingUpdates, setPendingUpdates] = useState([]);
+  const onboardingDone = !!userProfile?.onboardingCompleted;
+  useEffect(() => {
+    if (!session || !onboardingDone) return;
+    let cancelled = false;
+    fetchActiveUpdates().then((rows) => {
+      if (cancelled) return;
+      const unseen = filterUnseen(rows, readSeenIds());
+      if (unseen.length) {
+        // بيتعلّم مقروء وقت ما يظهر، مش وقت الضغط على "تمام"
+        markUpdatesSeen(unseen.map((u) => u.id));
+        setPendingUpdates(unseen);
+      }
+    });
+    return () => { cancelled = true; };
+  }, [session, onboardingDone]);
+  const closeUpdates = () => setPendingUpdates([]);
 
   /* أي تغيير في مفتاح الصوت من الإعدادات (SettingsDropdown) يتطبّق
      فوراً على كل الأصوات الجديدة اللي هتتشغّل من sounds.js */
@@ -244,7 +251,12 @@ function AppContent() {
     }
   };
 
-  return renderPage();
+  return (
+    <>
+      {renderPage()}
+      <AppUpdatesPage updates={pendingUpdates} onClose={closeUpdates} />
+    </>
+  );
 }
 
 

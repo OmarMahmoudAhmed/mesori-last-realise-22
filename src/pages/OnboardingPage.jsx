@@ -13,12 +13,13 @@ import { useTranslation } from 'react-i18next';
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { AVATARS, AvatarDisplay } from '../data/avatars';
-import AgeBlockedScreen from '../components/shared/AgeBlockedScreen';
-import { MIN_AGE, MAX_AGE, markDeviceAgeBlocked } from '../lib/ageGate';
+
+/* أقصى سن مقبول في الإدخال (تحقق من الرقم فقط) */
+const MAX_AGE = 120;
 
 function OnboardingPage() {
   const { t } = useTranslation();
-  const { session, completeOnboarding, deleteAccount } = useApp();
+  const { session, completeOnboarding } = useApp();
 
   const [name, setName] = useState(session?.user?.user_metadata?.name || '');
   const [age, setAge] = useState('');
@@ -26,22 +27,6 @@ function OnboardingPage() {
   const [gender, setGender] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  // تحت الحد الأدنى للسن: نحذف الحساب اللي لسه متسجّل ونعرض شاشة "غير متاح"
-  const [underage, setUnderage] = useState(false);
-  const [removing, setRemoving] = useState(false);
-  const [removeError, setRemoveError] = useState('');
-
-  const removeUnderageAccount = async () => {
-    markDeviceAgeBlocked();
-    setUnderage(true);
-    setRemoving(true);
-    setRemoveError('');
-    const { error: delError } = await deleteAccount();
-    setRemoving(false);
-    // لو نجح، deleteAccount بيعمل signOut فالتطبيق بينقلنا لمسار غير المسجّلين تلقائياً
-    if (delError) setRemoveError(t('onboarding.removeError'));
-  };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
@@ -57,10 +42,6 @@ function OnboardingPage() {
       setError(t('ageGate.errorNumeric'));
       return;
     }
-    if (ageNum < MIN_AGE) {
-      await removeUnderageAccount();
-      return;
-    }
     if (!gender) {
       setError(t('onboarding.errorGender'));
       return;
@@ -71,20 +52,12 @@ function OnboardingPage() {
     setSubmitting(false);
 
     if (submitError) {
-      if (String(submitError.message || '').includes('AGE_BELOW_MINIMUM')) {
-        await removeUnderageAccount();
-        return;
-      }
       setError(t('onboarding.saveError'));
       console.error('❌ فشل حفظ بيانات Onboarding:', submitError);
     }
     // لو نجح: userProfile.onboardingCompleted بقت true تلقائياً،
     // وApp.jsx هينقل المستخدم لـ HomePage من غير أي navigate يدوي هنا
   };
-
-  if (underage) {
-    return <AgeBlockedScreen deleting={removing} error={removeError} onRetry={removeUnderageAccount} />;
-  }
 
   return (
     <div

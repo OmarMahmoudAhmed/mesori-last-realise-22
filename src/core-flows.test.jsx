@@ -219,29 +219,9 @@ describe('App - بوابة تسجيل الدخول', () => {
     localStorage.clear();
   });
 
-  it('يعرض بوابة السن أولاً لو مفيش جلسة', async () => {
+  it('يعرض شاشة الدخول مباشرة لو مفيش جلسة (من غير بوابة سن)', async () => {
     render(<App />);
-    expect(await screen.findByText('كم عمرك؟', {}, { timeout: 5000 })).toBeInTheDocument();
-    expect(screen.queryByText('ابدأ الرحلة')).not.toBeInTheDocument();
-  });
-
-  it('يعرض صفحة تسجيل الدخول بعد عبور بوابة السن', async () => {
-    render(<App />);
-    fireEvent.change(await screen.findByPlaceholderText('اكتب عمرك', {}, { timeout: 5000 }), { target: { value: '15' } });
-    fireEvent.click(screen.getByText('متابعة'));
     expect(await screen.findByText('ابدأ الرحلة', {}, { timeout: 5000 })).toBeInTheDocument();
-  });
-
-  it('أقل من 13 في بوابة السن: شاشة "غير متاح" وتفضل بعد إعادة التحميل', async () => {
-    const { unmount } = render(<App />);
-    fireEvent.change(await screen.findByPlaceholderText('اكتب عمرك', {}, { timeout: 5000 }), { target: { value: '12' } });
-    fireEvent.click(screen.getByText('متابعة'));
-    expect(await screen.findByText(/غير متاح لك حالياً/)).toBeInTheDocument();
-    expect(screen.queryByText('ابدأ الرحلة')).not.toBeInTheDocument();
-    unmount();
-
-    render(<App />);
-    expect(await screen.findByText(/غير متاح لك حالياً/, {}, { timeout: 5000 })).toBeInTheDocument();
     expect(screen.queryByText('كم عمرك؟')).not.toBeInTheDocument();
   });
 
@@ -271,30 +251,6 @@ describe('App - بوابة تسجيل الدخول', () => {
   });
 });
 
-
-describe('Onboarding - الحد الأدنى للسن', () => {
-  beforeEach(() => {
-    supabase.__test.setProfile(fakeProfile);
-    localStorage.clear();
-  });
-
-  it('سن أقل من 13: بيحذف الحساب ويعرض "غير متاح" بدل ما يكمّل', async () => {
-    supabase.__test.setSession({ user: { id: FAKE_USER_ID, user_metadata: {} } });
-    render(<App />);
-    await screen.findByText('أهلاً بيك في ميسوري!', {}, { timeout: 5000 });
-
-    fireEvent.change(screen.getByPlaceholderText('مثال: أحمد'), { target: { value: 'يوسف' } });
-    fireEvent.change(screen.getByPlaceholderText('اكتب عمرك'), { target: { value: '12' } });
-    fireEvent.click(screen.getByText('ذكر'));
-    fireEvent.click(screen.getByText('ابدأ المغامرة 🚀'));
-
-    expect(await screen.findByText(/غير متاح لك حالياً/, {}, { timeout: 5000 })).toBeInTheDocument();
-    await waitFor(() => {
-      expect(supabase.__test.invokeCalls.some((c) => c.name === 'delete-user-account')).toBe(true);
-    });
-    expect(localStorage.getItem('mesori_age_gate_blocked')).toBe('1');
-  });
-});
 
 // =============================================
 // المجموعة 2: الانتقال من مرحلة لمرحلة

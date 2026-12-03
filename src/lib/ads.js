@@ -18,7 +18,7 @@ import {
 } from '@capacitor-community/admob';
 import { getAdConfig } from './adConfig';
 
-/** تطبيق 13+ (راجع ageGate) → محتوى إعلاني مناسب للمراهقين كحد أقصى */
+/** أقصى تقييم للمحتوى الإعلاني: مناسب للمراهقين (Teen) */
 export const MAX_AD_CONTENT_RATING = MaxAdContentRating.Teen;
 /** سن الموافقة الافتراضي في أوروبا (GDPR) — تحته نرسل وسم TFUA */
 export const UNDER_AGE_OF_CONSENT = 16;

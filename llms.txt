@@ -1,0 +1,26 @@
+# Mesori (ميسوري)
+
+> Mesori is a free educational quiz game about the history of Ancient Egypt, It is available on Google Play for Android, and as a web app for iPhone at ios.mesori.app. It was built by Omar Mahmoud Ahmed, a history and social studies teacher and web developer from Alexandria, Egypt.
+
+## Facts
+
+- Names: Mesori (ميسوري), "Discover Ancient Egypt" (اكتشف مصر القديمة).
+- Type: educational quiz game.
+- Price: free. The Google Play (Android) version shows ads. The iPhone web app shows no ads.
+- Website languages: Arabic and English.
+- Levels: five progressive levels, Easy, Medium, Hard, Very Hard, and Advanced.
+- Features: 1-vs-1 matches and friendly invites between players, practice against a bot, points and badges, a leaderboard, and short messages with reporting, blocking, and a filter that stops sharing contact details.
+- Reminders: optional come-back reminders on Android. Not yet available in the iPhone web app.
+- iPhone: Mesori is not on the App Store. The web app at https://ios.mesori.app can be added to the Home Screen from Safari.
+- Accounts: create an account with email and password, or sign in with Google. With Google Sign-In, only the email address and Google account ID are received.
+- Account deletion: inside the app (Settings, then Privacy & Terms, then Delete my account).
+
+## Links
+
+- Website (Arabic): https://mesori.app/
+- Website (English): https://mesori.app/en/
+- Google Play (Android): https://play.google.com/store/apps/details?id=com.omarmahmoud.mesori
+- iPhone web app: https://ios.mesori.app/
+- Privacy policy: https://mesori.app/privacy-policy (English: https://mesori.app/en/privacy-policy)
+- Terms of use: https://mesori.app/terms (English: https://mesori.app/en/terms)
+- Developer portfolio: https://mesori.app/developer-portfolio/

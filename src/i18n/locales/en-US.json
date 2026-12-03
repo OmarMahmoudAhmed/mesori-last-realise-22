@@ -4,9 +4,6 @@
   },
   "ageGate": {
     "errorNumeric": "Please enter your age in numbers",
-    "welcome": "Welcome to Mesori",
-    "intro": "Before we continue, we need to know your age",
-    "question": "How old are you?",
     "placeholder": "Enter your age"
   },
   "common": {
@@ -288,6 +285,30 @@
     "STAGE_NOT_FOUND": "This stage was not found.",
     "QUESTION_NOT_FOUND": "This question was not found.",
     "INVALID_OPTION": "That option is not valid.",
-    "PROGRESS_AUTH_REQUIRED": "Sign in to save your progress."
+    "PROGRESS_AUTH_REQUIRED": "Sign in to save your progress.",
+    "noSignedInUser": "No user currently signed in",
+    "NOT_PARTICIPANT": "You are not a participant in this match",
+    "MATCH_NOT_ACTIVE": "This match is not active",
+    "QUESTION_NOT_OPEN": "This question is not available right now",
+    "INVALID_QUESTION_INDEX": "Invalid question index",
+    "BOT_MATCH_NOT_YOURS": "This is not your bot match",
+    "MATCH_STILL_ACTIVE": "Match is still active",
+    "BLOCK_SELF": "You cannot block yourself",
+    "INVITE_NOT_FOUND": "Invitation not found or expired",
+    "BOT_TOO_EARLY": "Bot activation is too early",
+    "NO_BOTS_AVAILABLE": "No bots currently available"
+  },
+  "deleteAccount": {
+    "dialogLabel": "Confirm account deletion",
+    "title": "Permanently delete your account?",
+    "intro": "This action will completely remove your account and cannot be undone:",
+    "profileData": "Your personal data, username and avatar",
+    "progressData": "Your progress, badges, and points",
+    "socialData": "Your matches, messages, and challenge history",
+    "confirmHint": "To confirm deletion, type \"{{word}}\" below:",
+    "confirmWord": "Delete",
+    "deleting": "Deleting...",
+    "delete": "Delete account permanently",
+    "failed": "Failed to delete account. Please try again or contact support."
   }
 }
