@@ -1,6 +1,7 @@
 {
   "app": {
-    "name": "Mesori"
+    "name": "Mesori",
+    "nameArabic": "ميسوري"
   },
   "ageGate": {
     "errorNumeric": "من فضلك اكتب عمرك بالأرقام",
@@ -15,6 +16,60 @@
     "logoAlt": "شعار ميسوري",
     "save": "حفظ",
     "back": "رجوع"
+  },
+  "home": {
+    "heroPrefix": "اكتشف تاريخ مصر القديمة ",
+    "heroHighlight": "وأثبت معرفتك!",
+    "quizCount": "{{count}} اختبارات",
+    "pointsPossible": "{{maxPoints}} نقطة ممكنة",
+    "locked": "مغلق",
+    "levelLocked": "المستوى غير متاح. أكمل المستوى السابق أولاً."
+  },
+  "leaderboard": {
+    "title": "المتصدرين",
+    "description1": "أفضل المؤرخين في ميسوري",
+    "description2": "تنافس واجمع النقاط لتتصدر القائمة",
+    "pointLabel": "نقطة",
+    "loading": "جاري التحميل...",
+    "empty": "مفيش متصدرين لسه",
+    "overtakenToast": "تخطاك لاعب في الترتيب!",
+    "levelReached": "المستوى {{level}}",
+    "points": "{{count}} نقطة",
+    "noBadges": "لسه ما كسبش أي شارة",
+    "sendMessage": "إرسال رسالة",
+    "blockConfirm": "هتحظر {{name}}؟ مش هيقدر يبعتلك رسائل أو دعوات، ومش هتظهر له في البحث. تقدر ترفع الحظر من الإعدادات.",
+    "blocked": "تم حظر {{name}}. تقدر ترفع الحظر من الإعدادات.",
+    "messageTo": "رسالة إلى {{name}}",
+    "messageSent": "تم إرسال الرسالة!",
+    "messagePlaceholder": "اكتب رسالتك هنا...",
+    "sendError": "حصلت مشكلة في الإرسال، حاول تاني",
+    "send": "إرسال"
+  },
+  "avatar": {
+    "boy": "ولد فرعوني",
+    "girl": "فتاة فرعونية",
+    "horus": "حورس",
+    "isis": "إيزيس",
+    "thutmose": "تحتمس",
+    "hatshepsut": "حتشبسوت"
+  },
+  "explorer": {
+    "boyAlt": "مستكشف فرعوني",
+    "girlAlt": "مستكشفة فرعونية"
+  },
+  "iosInstall": {
+    "aria": "إرشادات التثبيت على آيفون",
+    "title": "ثبّت ميسوري على شاشة آيفون الرئيسية",
+    "bodyPrefix": "اضغط على زر المشاركة",
+    "bodySuffix": "ثم اختر إضافة إلى الشاشة الرئيسية",
+    "done": "تم"
+  },
+  "developer": {
+    "title": "عن المطوّر",
+    "about": "ميسوري لعبة تعليمية عن تاريخ مصر القديمة",
+    "contact": "تواصل مع المطوّر",
+    "portfolio": "معرض أعمال المطوّر",
+    "version": "الإصدار 1.3"
   },
   "ageBlocked": {
     "title": "عذراً، ميسوري غير متاح لك حالياً",
@@ -182,19 +237,6 @@
     "backToLobby": "العودة للبوابة",
     "questionProgress": "سؤال {{current}} / {{total}}",
     "confirmAnswer": "تأكيد الإجابة"
-  },
-  "leaderboard": {
-    "levelReached": "المستوى {{level}}",
-    "points": "{{count}} نقطة",
-    "noBadges": "لسه ما كسبش أي شارة",
-    "sendMessage": "إرسال رسالة",
-    "blockConfirm": "هتحظر {{name}}؟ مش هيقدر يبعتلك رسائل أو دعوات، ومش هتظهر له في البحث. تقدر ترفع الحظر من الإعدادات.",
-    "blocked": "تم حظر {{name}}. تقدر ترفع الحظر من الإعدادات.",
-    "messageTo": "رسالة إلى {{name}}",
-    "messageSent": "تم إرسال الرسالة!",
-    "messagePlaceholder": "اكتب رسالتك هنا...",
-    "sendError": "حصلت مشكلة في الإرسال، حاول تاني",
-    "send": "إرسال"
   },
   "quizGroup": {
     "chooseStage": "اختر المرحلة",

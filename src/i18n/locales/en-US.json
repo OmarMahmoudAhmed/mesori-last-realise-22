@@ -1,6 +1,7 @@
 {
   "app": {
-    "name": "Mesori"
+    "name": "Mesori",
+    "nameArabic": "Mesori"
   },
   "ageGate": {
     "errorNumeric": "Please enter your age in numbers",
@@ -15,6 +16,60 @@
     "logoAlt": "Mesori logo",
     "save": "Save",
     "back": "Back"
+  },
+  "home": {
+    "heroPrefix": "Discover ancient Egyptian history ",
+    "heroHighlight": "and prove your knowledge!",
+    "quizCount": "{{count}} quizzes",
+    "pointsPossible": "{{maxPoints}} points possible",
+    "locked": "Locked",
+    "levelLocked": "Level not available. Complete the previous level first."
+  },
+  "leaderboard": {
+    "title": "Leaderboard",
+    "description1": "Top historians in Mesori",
+    "description2": "Compete and earn points to lead",
+    "pointLabel": "points",
+    "loading": "Loading...",
+    "empty": "No leaders yet",
+    "overtakenToast": "A player overtook your rank!",
+    "levelReached": "Level {{level}}",
+    "points": "{{count}} points",
+    "noBadges": "No badges earned yet",
+    "sendMessage": "Send message",
+    "blockConfirm": "Block {{name}}? They will not be able to send you messages or invitations, and will not show up for you in search. You can unblock them in Settings.",
+    "blocked": "You blocked {{name}}. You can unblock them in Settings.",
+    "messageTo": "Message to {{name}}",
+    "messageSent": "Message sent!",
+    "messagePlaceholder": "Write your message here...",
+    "sendError": "Something went wrong while sending. Please try again.",
+    "send": "Send"
+  },
+  "avatar": {
+    "boy": "Pharaonic Boy",
+    "girl": "Pharaonic Girl",
+    "horus": "Horus",
+    "isis": "Isis",
+    "thutmose": "Thutmose",
+    "hatshepsut": "Hatshepsut"
+  },
+  "explorer": {
+    "boyAlt": "Pharaonic explorer",
+    "girlAlt": "Pharaonic explorer"
+  },
+  "iosInstall": {
+    "aria": "iPhone installation guide",
+    "title": "Install Mesori on your iPhone Home Screen",
+    "bodyPrefix": "Tap the Share button",
+    "bodySuffix": "then choose Add to Home Screen",
+    "done": "Done"
+  },
+  "developer": {
+    "title": "About the Developer",
+    "about": "Mesori is an educational game about Ancient Egypt",
+    "contact": "Contact Developer",
+    "portfolio": "Developer Portfolio",
+    "version": "Version 1.3"
   },
   "ageBlocked": {
     "title": "Sorry, Mesori is not available to you right now",
@@ -182,19 +237,6 @@
     "backToLobby": "Back to the lobby",
     "questionProgress": "Question {{current}} / {{total}}",
     "confirmAnswer": "Confirm answer"
-  },
-  "leaderboard": {
-    "levelReached": "Level {{level}}",
-    "points": "{{count}} points",
-    "noBadges": "No badges earned yet",
-    "sendMessage": "Send message",
-    "blockConfirm": "Block {{name}}? They will not be able to send you messages or invitations, and will not show up for you in search. You can unblock them in Settings.",
-    "blocked": "You blocked {{name}}. You can unblock them in Settings.",
-    "messageTo": "Message to {{name}}",
-    "messageSent": "Message sent!",
-    "messagePlaceholder": "Write your message here...",
-    "sendError": "Something went wrong while sending. Please try again.",
-    "send": "Send"
   },
   "quizGroup": {
     "chooseStage": "Choose a stage",
