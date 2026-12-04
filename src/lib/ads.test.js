@@ -38,6 +38,7 @@ vi.mock('./adConfig', () => ({ getAdConfig: h.getAdConfig }));
 import {
   initAds,
   maybeShowInterstitial,
+  maybeShowVsInterstitial,
   openPrivacyOptions,
   isPrivacyOptionsRequired,
   isUnderAgeOfConsent,
@@ -221,6 +222,27 @@ describe('maybeShowInterstitial', () => {
     vi.setSystemTime(Date.now() + 4 * MIN);
     await flush();
     expect(await maybeShowInterstitial()).not.toBe('busy');
+  });
+});
+
+describe('maybeShowVsInterstitial (بعد كل مباراة 1 ضد 1)', () => {
+  it('فاصل مستقل: إعلان مراحل ثم نهاية مباراة بعده مباشرة → يظهر', async () => {
+    await readyAfterCooldown();
+    expect(await maybeShowInterstitial()).toBe('shown');
+    h.emit('interstitialAdDismissed');
+    await flush();
+    expect(await maybeShowVsInterstitial()).toBe('shown');
+  });
+
+  it('بعد إعلان مباراة: المباراة اللي بعدها تعرض إعلانها بعد فاصل الـ VS (دقيقة)', async () => {
+    h.getAdConfig.mockResolvedValue({ ...ON, vsCooldownMinutes: 1 });
+    await readyAfterCooldown();
+    expect(await maybeShowVsInterstitial()).toBe('shown');
+    h.emit('interstitialAdDismissed');
+    await flush();
+    expect(await maybeShowVsInterstitial()).toBe('cooldown');
+    vi.setSystemTime(Date.now() + 1 * MIN + 1000);
+    expect(await maybeShowVsInterstitial()).toBe('shown');
   });
 });
 

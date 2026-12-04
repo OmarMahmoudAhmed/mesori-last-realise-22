@@ -65,6 +65,12 @@ describe('parseAdConfig', () => {
     expect(parseAdConfig(rows({ interstitial_cooldown_min: '-9' })).cooldownMinutes).toBe(1);
     expect(parseAdConfig(rows({ interstitial_cooldown_min: '99999' })).cooldownMinutes).toBe(120);
     expect(parseAdConfig(rows({ interstitial_cooldown_min: 'abc' })).cooldownMinutes).toBe(5);
+    // فاصل الـ VS مستقل عن فاصل المراحل
+    expect(parseAdConfig(rows({ interstitial_cooldown_min: '5' })).vsCooldownMinutes).toBe(1);
+    expect(parseAdConfig(rows({ vs_interstitial_cooldown_min: '2' })).vsCooldownMinutes).toBe(2);
+    expect(parseAdConfig(rows({ vs_interstitial_cooldown_min: '0' })).vsCooldownMinutes).toBe(1);
+    expect(parseAdConfig(rows({ vs_interstitial_cooldown_min: '999' })).vsCooldownMinutes).toBe(120);
+    expect(parseAdConfig(rows({ interstitial_cooldown_min: '7', vs_interstitial_cooldown_min: '2' })).cooldownMinutes).toBe(7);
   });
 
   it('isValidAdUnitId يرفض معرّف التطبيق (~) والقيم الفارغة', () => {

@@ -187,6 +187,7 @@ function QuizPage() {
   /* نتيجة التصحيح من السيرفر: { isCorrect, correctIndex, explanation } */
   const [answerResult,         setAnswerResult]         = useState(null);
   const [answerError,          setAnswerError]          = useState(null);
+  const [retryError,           setRetryError]           = useState(null);
   const [isSubmitting,         setIsSubmitting]         = useState(false);
   const [correctCount,         setCorrectCount]         = useState(0);
   const [isFinished,           setIsFinished]           = useState(false);
@@ -525,7 +526,24 @@ function QuizPage() {
   /* --------------------------------------------------
    * handleRetry - إعادة الاختبار من السؤال الأول
    * -------------------------------------------------- */
-  const handleRetry = () => {
+  const handleRetry = async () => {
+    setRetryError(null);
+    /*
+     * المرحلة اتقفلت على السيرفر (finalized) بعد أول محاولة. لازم نفتح محاولة جديدة
+     * قبل ما نعيد الأسئلة، عشان finalize_quiz_stage تقدر تحفظ النتيجة (best score)
+     * بدل ما ترجع ATTEMPT_CLOSED ومانعرفش.
+     */
+    if (session?.user?.id) {
+      const { error: startError } = await supabase.rpc('start_stage_attempt', {
+        p_level_id: Number(levelId),
+        p_stage_id: Number(stageId),
+      });
+      if (startError) {
+        console.error('❌ فشل بدء المحاولة الجديدة:', startError);
+        setRetryError(serverErrorText(startError) || startError.message);
+        return;
+      }
+    }
     setCurrentQuestionIndex(0);
     setSelectedIndex(null); setAnswerResult(null); setAnswerError(null);
     setCorrectCount(0);
@@ -698,6 +716,10 @@ function QuizPage() {
               >
                 {t('quiz.allCompleted')}
               </p>
+            )}
+
+            {retryError && (
+              <p role="alert" className="text-sm font-bold mb-3 text-center" style={{ color: '#DC2626' }}>{retryError}</p>
             )}
 
             {/* أزرار الإجراءات */}

@@ -27,7 +27,7 @@ import Header      from '../components/layout/Header';
 import { useApp }  from '../context/AppContext';
 import { supabase } from '../lib/supabaseClient';
 import { playSound } from '../lib/sounds';
-import { maybeShowInterstitial } from '../lib/ads';
+import { maybeShowVsInterstitial } from '../lib/ads';
 import { AvatarDisplay } from '../data/avatars';
 
 // نبضة الحياة: كل 7 ثواني (يعني نافذة الـ30 ثانية بتسمح بفوات 3-4
@@ -156,15 +156,25 @@ function VsMatchPage() {
   }, [phase, matchState, userProfile.id]);
 
   /*
-   * إعلان بيني بعد انتهاء المباراة (عند شاشة النتيجة)، مرة واحدة لكل مباراة.
-   * الفاصل الزمني والتحميل المسبق يُداران داخل lib/ads.js
+   * إعلان بيني بعد كل مباراة 1 ضد 1 (مش بعد المراحل)، مرة واحدة لكل مباراة.
+   * - بنعتبر المباراة "انتهت" لما الصفحة تنتقل لشاشة النتيجة من مرحلة لعب
+   *   (question / waiting / invite)، مش لما المستخدم يفتح مباراة خلصت قبل كده
+   *   (من السجل أو إشعار) — عشان ما يظهرش إعلان على مباراة قديمة.
+   * - المرفوضة (declined) والملغاة (void) ما يظهرش فيها إعلان.
+   * الفاصل الزمني الخاص بالـ VS والتحميل المسبق يُداران داخل lib/ads.js
    */
+  const lastPhaseRef = useRef('loading');
   useEffect(() => {
+    const prevPhase = lastPhaseRef.current;
+    lastPhaseRef.current = phase;
     if (phase !== 'result' || !matchState?.id) return;
+    if (prevPhase === 'loading' || prevPhase === 'result') return;
+    if (matchState.status !== 'finished' && matchState.status !== 'abandoned') return;
+    if (matchState.end_reason === 'void') return;
     if (interstitialTriedForRef.current === matchState.id) return;
     interstitialTriedForRef.current = matchState.id;
-    void maybeShowInterstitial();
-  }, [phase, matchState?.id]);
+    void maybeShowVsInterstitial();
+  }, [phase, matchState?.id, matchState?.status, matchState?.end_reason]);
 
   const isPlayer1 = matchState?.player_1_id === userProfile.id;
   const opponentId = matchState ? (isPlayer1 ? matchState.player_2_id : matchState.player_1_id) : null;

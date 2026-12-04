@@ -32,6 +32,7 @@ export const isUnderAgeOfConsent = (age) => Number.isFinite(age) && age < UNDER_
 /* ---------------- الحالة ---------------- */
 let appStartedAt = Date.now();
 let lastInterstitialAt = 0;
+let lastVsInterstitialAt = 0; // فاصل مستقل لإعلانات مباريات 1 ضد 1
 let ready = false;
 let initInFlight = null;
 let listenersAttached = false;
@@ -139,12 +140,22 @@ async function preloadInterstitial() {
  */
 /* [تشخيص مؤقت] تسجيل سبب كل محاولة عرض — أزله بعد حل المشكلة */
 export async function maybeShowInterstitial() {
-  const reason = await _maybeShowInterstitialImpl();
+  const reason = await _maybeShowInterstitialImpl('stage');
   console.info('[ads] interstitial:', reason);
   return reason;
 }
 
-async function _maybeShowInterstitialImpl() {
+/**
+ * إعلان بيني بعد نهاية مباراة 1 ضد 1. له فاصل خاص (vs_interstitial_cooldown_min)
+ * منفصل عن فاصل المراحل، فكل مباراة تقدر تعرض إعلانها طالما الفاصل عدّى.
+ */
+export async function maybeShowVsInterstitial() {
+  const reason = await _maybeShowInterstitialImpl('vs');
+  console.info('[ads] vs-interstitial:', reason);
+  return reason;
+}
+
+async function _maybeShowInterstitialImpl(kind = 'stage') {
   try {
     if (!isNative()) return 'not-native';
     if (fullscreenActive) return 'busy';
@@ -154,9 +165,13 @@ async function _maybeShowInterstitialImpl() {
     // if (isAdFreeNow()) return 'ad-free'; // معلّق مع الإعلان المكافئ
     if (!config.interstitialAdId) return 'no-ad-unit';
 
-    // الفاصل يُحسب من آخر إعلان، أو من فتح التطبيق (لا إعلان فور الفتح)
-    const sinceLast = Date.now() - Math.max(lastInterstitialAt, appStartedAt);
-    if (sinceLast < config.cooldownMinutes * 60 * 1000) return 'cooldown';
+    const isVs = kind === 'vs';
+    const cooldownMin = (isVs ? config.vsCooldownMinutes : config.cooldownMinutes) ?? 1;
+    const lastAt = isVs ? lastVsInterstitialAt : lastInterstitialAt;
+
+    // الفاصل يُحسب من آخر إعلان من نفس النوع، أو من فتح التطبيق (لا إعلان فور الفتح)
+    const sinceLast = Date.now() - Math.max(lastAt, appStartedAt);
+    if (sinceLast < cooldownMin * 60 * 1000) return 'cooldown';
 
     if (!(await initAds())) return 'not-ready';
 
@@ -168,7 +183,8 @@ async function _maybeShowInterstitialImpl() {
 
     fullscreenActive = true;
     interstitialReady = false;
-    lastInterstitialAt = Date.now();
+    if (isVs) lastVsInterstitialAt = Date.now();
+    else lastInterstitialAt = Date.now();
     await AdMob.showInterstitial(); // بيتحلّ بمجرد ظهور الإعلان؛ الإغلاق بيجي من حدث Dismissed
     return 'shown';
   } catch {
@@ -196,6 +212,7 @@ export async function openPrivacyOptions() {
 export function __resetAdsForTests() {
   appStartedAt = Date.now();
   lastInterstitialAt = 0;
+  lastVsInterstitialAt = 0;
   ready = false;
   initInFlight = null;
   listenersAttached = false;

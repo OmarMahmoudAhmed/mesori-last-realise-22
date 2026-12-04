@@ -34,6 +34,8 @@ export const SAFE_DEFAULTS = Object.freeze({
   interstitialAdId: GOOGLE_TEST_AD_IDS.interstitial,
   rewardedAdId: GOOGLE_TEST_AD_IDS.rewarded,
   cooldownMinutes: 5,
+  // فاصل إعلانات مباريات 1 ضد 1 (مستقل عن فاصل المراحل). دقيقة واحدة = عملياً بعد كل مباراة
+  vsCooldownMinutes: 1,
 });
 
 const toBool = (v, fallback) => {
@@ -71,6 +73,10 @@ export function parseAdConfig(input) {
     map.interstitial_cooldown_min ?? map.cooldownMinutes,
     SAFE_DEFAULTS.cooldownMinutes,
   );
+  const vsCooldownMinutes = toCooldown(
+    map.vs_interstitial_cooldown_min ?? map.vsCooldownMinutes,
+    SAFE_DEFAULTS.vsCooldownMinutes,
+  );
 
   const pick = (remote, testId) => {
     if (testMode) return testId;
@@ -84,6 +90,7 @@ export function parseAdConfig(input) {
     interstitialAdId: pick(map.interstitial_ad_id ?? map.interstitialAdId, GOOGLE_TEST_AD_IDS.interstitial),
     rewardedAdId: pick(map.rewarded_ad_id ?? map.rewardedAdId, GOOGLE_TEST_AD_IDS.rewarded),
     cooldownMinutes,
+    vsCooldownMinutes,
   };
 }
 
