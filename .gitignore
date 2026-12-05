@@ -12,6 +12,12 @@ service-account*.json
 push-credentials.json
 *.credentials.json
 
+# env files — ignore all env files and backups
+.env
+.env.*
+.env.bak
+*.env
+
 # Android
 android/.gradle/
 android/build/
@@ -29,6 +35,3 @@ Thumbs.db
 .vscode/
 *.log
 .vercel
-
-# env files — ignore everything except the placeholder template
-

@@ -173,7 +173,7 @@ Deno.serve(async (req) => {
   if (typeof body.outbox_id === 'number') query = query.eq('id', body.outbox_id);
 
   const { data: rows, error: rowsErr } = await query;
-  if (rowsErr) return json({ ok: false, reason: 'outbox_read_failed' }, 500);
+  if (rowsErr) return json({ ok: false, reason: 'outbox_read_failed', error: rowsErr.message, code: rowsErr.code }, 500);
 
   const summary = { sent: 0, failed: 0, skipped: 0, tokens_removed: 0 };
 
