@@ -48,20 +48,15 @@ describe('googleAuth — web', () => {
 describe('googleAuth — native', () => {
   beforeEach(() => mocks.isNative.mockReturnValue(true));
 
-  it('يمرّر nonce مُهشَّراً لجوجل و raw لـ Supabase', async () => {
+  it('يدعو الـ plugin ويستخدم idToken مع Supabase', async () => {
     mocks.login.mockResolvedValue({ result: { idToken: 'ID_TOKEN' } });
     const { signInWithGoogle } = await load();
     await signInWithGoogle();
 
     expect(mocks.initialize).toHaveBeenCalledWith({ google: { webClientId: 'web-client-id.apps.googleusercontent.com' } });
-    const hashed = mocks.login.mock.calls[0][0].options.nonce;
-    const { token, nonce: raw, provider } = mocks.signInWithIdToken.mock.calls[0][0];
+    const { token, provider } = mocks.signInWithIdToken.mock.calls[0][0];
     expect(provider).toBe('google');
     expect(token).toBe('ID_TOKEN');
-    expect(hashed).toMatch(/^[0-9a-f]{64}$/);
-    expect(raw).not.toBe(hashed);
-    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw));
-    expect(Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('')).toBe(hashed);
     expect(mocks.signInWithOAuth).not.toHaveBeenCalled();
   });
 

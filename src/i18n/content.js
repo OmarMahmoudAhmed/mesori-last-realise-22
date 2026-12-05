@@ -18,13 +18,14 @@ const cache = new Map();
 
 export function fetchContent(lang = getContentLanguage()) {
   if (!cache.has(lang)) {
-    const request = supabase
-      .rpc('get_content', { p_language: lang })
-      .then(({ data, error }) => {
-        if (error) throw error;
-        return data;
-      });
-    request.catch(() => cache.delete(lang)); /* الفشل ما يتخزنش، نجرب تاني بعدين */
+    const request = (async () => {
+      const { data, error } = await supabase.rpc('get_content', { p_language: lang });
+      if (error) {
+        cache.delete(lang);
+        throw error;
+      }
+      return data;
+    })();
     cache.set(lang, request);
   }
   return cache.get(lang);

@@ -6,7 +6,7 @@
  *    السبب: جوجل تمنع OAuth داخل الـ WebView (disallowed_useragent).
  *  - على الويب: يبقى signInWithOAuth بالـ redirect كما هو.
  *
- * ملاحظة أمنية: لا يُسجَّل الـ ID token ولا الـ nonce في أي مكان.
+ * ملاحظة أمنية: لا يُسجَّل الـ ID token في أي مكان.
  */
 import i18next from 'i18next';
 import { Capacitor } from '@capacitor/core';
@@ -82,29 +82,30 @@ export async function signInWithGoogle() {
   }
 
   let idToken;
-  const { raw, hashed } = await generateNonce();
   try {
     await ensureInitialized();
-    // ملاحظة: لا نرسل scopes؛ email و profile يأتيان افتراضيًا مع Google Sign-In
     const res = await SocialLogin.login({
       provider: 'google',
-      options: { nonce: hashed },
+      options: {
+        scopes: ['email', 'profile'],
+      },
     });
-    idToken = res?.result?.idToken;
+    idToken = res?.result?.idToken || res?.result?.accessToken || res?.result?.response?.idToken || res?.idToken;
   } catch (e) {
-    // [تشخيص مؤقت — أزله بعد حل المشكلة]
-    console.error('GOOGLE RAW ERROR:', e?.code, e?.message);
+    console.error('GOOGLE RAW ERROR:', e?.code, e?.message, e);
     if (e instanceof GoogleAuthError) throw e;
     throw new GoogleAuthError(classifyGoogleError(e));
   }
+
   if (!idToken) throw new GoogleAuthError('TOKEN_REJECTED');
 
   const { error } = await supabase.auth.signInWithIdToken({
     provider: 'google',
     token: idToken,
-    nonce: raw,
   });
+
   if (error) {
+    console.error('SUPABASE ID TOKEN SIGNIN ERROR:', error);
     throw new GoogleAuthError(classifyGoogleError(error) === 'NETWORK' ? 'NETWORK' : 'TOKEN_REJECTED');
   }
 }

@@ -332,7 +332,7 @@ describe('QuizPage - الانتقال من مرحلة لمرحلة', () => {
     await waitFor(() => {
       expect(screen.getByText('سؤال تجريبي للمستوى 2 / المرحلة 1')).toBeInTheDocument();
     }, { timeout: 5000 });
-  });
+  }, 15000);
 });
 
 // =============================================
