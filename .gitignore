@@ -2,21 +2,11 @@
 node_modules/
 dist/
 
-# secrets (never commit)
+# secrets
 *.keystore
 *.jks
 *.pem
 keystore.properties
-google-services.json
-service-account*.json
-push-credentials.json
-*.credentials.json
-
-# env files — ignore all env files and backups
-.env
-.env.*
-.env.bak
-*.env
 
 # Android
 android/.gradle/
