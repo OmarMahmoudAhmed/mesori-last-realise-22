@@ -1,0 +1,71 @@
+{
+  "project_info": {
+    "project_number": "317215953811",
+    "project_id": "mesori",
+    "storage_bucket": "mesori.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:317215953811:android:e1de0f6f6e852c7c2e0e66",
+        "android_client_info": {
+          "package_name": "com.omarmahmoud.mesori"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "317215953811-01j0bv9717f8ta2h2425c4ohng7ljucm.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.omarmahmoud.mesori",
+            "certificate_hash": "6199ca0a9256cc689bf458aef750f6efdd296ccf"
+          }
+        },
+        {
+          "client_id": "317215953811-7137f17cg04f62u8jub609eidbeefk1n.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.omarmahmoud.mesori",
+            "certificate_hash": "9120bc305985976766167b456ccff7a0d76b5210"
+          }
+        },
+        {
+          "client_id": "317215953811-j9194bs2i0bm7nkon20mkenl62rq62g7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.omarmahmoud.mesori",
+            "certificate_hash": "93542684ed4d4efde71880ea462624cfa66348bb"
+          }
+        },
+        {
+          "client_id": "317215953811-uj1fsp5m4ppvftu42sik9sj08of49g95.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.omarmahmoud.mesori",
+            "certificate_hash": "f3e6f35941a2e25a8717f57922a1103bc82d91cf"
+          }
+        },
+        {
+          "client_id": "317215953811-bugcge1qabtnrdm1g61uasjfuh5k0a1b.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCYy8I67HJfxuhvD-cQV8-WO7YaVq4MfMc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "317215953811-akogl5p459qtbd6t6qgu3p9i3i7slk3s.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

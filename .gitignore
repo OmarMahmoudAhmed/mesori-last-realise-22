@@ -25,3 +25,4 @@ Thumbs.db
 .vscode/
 *.log
 .vercel
+push-credentials.json  

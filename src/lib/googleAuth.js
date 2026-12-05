@@ -59,7 +59,12 @@ async function ensureInitialized() {
   const webClientId = import.meta.env.VITE_GOOGLE_WEB_CLIENT_ID;
   if (!webClientId) throw new GoogleAuthError('NOT_CONFIGURED');
   if (!initPromise) {
-    initPromise = SocialLogin.initialize({ google: { webClientId } }).catch((e) => {
+    initPromise = SocialLogin.initialize({
+      google: {
+        webClientId,
+        serverClientId: webClientId,
+      },
+    }).catch((e) => {
       initPromise = null; // اسمح بإعادة المحاولة
       throw e;
     });
@@ -82,17 +87,22 @@ export async function signInWithGoogle() {
   }
 
   let idToken;
+  const webClientId = import.meta.env.VITE_GOOGLE_WEB_CLIENT_ID;
   try {
     await ensureInitialized();
     const res = await SocialLogin.login({
       provider: 'google',
       options: {
-        scopes: ['email', 'profile'],
+        serverClientId: webClientId,
       },
     });
     idToken = res?.result?.idToken || res?.result?.accessToken || res?.result?.response?.idToken || res?.idToken;
   } catch (e) {
     console.error('GOOGLE RAW ERROR:', e?.code, e?.message, e);
+    // إظهار سبب الخطأ الخام على الشاشة أثناء الاختبار لمعرفة السبب بدقة
+    if (typeof window !== 'undefined') {
+      alert(`Google Auth Raw: [${e?.code || 'ERR'}] ${e?.message || JSON.stringify(e)}`);
+    }
     if (e instanceof GoogleAuthError) throw e;
     throw new GoogleAuthError(classifyGoogleError(e));
   }
@@ -106,6 +116,9 @@ export async function signInWithGoogle() {
 
   if (error) {
     console.error('SUPABASE ID TOKEN SIGNIN ERROR:', error);
+    if (typeof window !== 'undefined') {
+      alert(`Supabase Auth Error: ${error?.message}`);
+    }
     throw new GoogleAuthError(classifyGoogleError(error) === 'NETWORK' ? 'NETWORK' : 'TOKEN_REJECTED');
   }
 }

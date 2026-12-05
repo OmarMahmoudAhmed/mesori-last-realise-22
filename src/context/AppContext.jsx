@@ -815,10 +815,12 @@ export function AppProvider({ children }) {
   }, [session]);
 
   const completeStage = useCallback((levelId, stageId, earnedPoints) => {
-    const level = levels.find(l => l.id === levelId);
+    const numLevelId = Number(levelId);
+    const numStageId = Number(stageId);
+    const level = levels.find(l => Number(l.id) === numLevelId);
     if (!level) return null;
 
-    const stageIndex = level.stages.findIndex(s => s.id === stageId);
+    const stageIndex = level.stages.findIndex(s => Number(s.id) === numStageId);
     if (stageIndex === -1) return null;
 
     const stage = level.stages[stageIndex];
@@ -829,20 +831,20 @@ export function AppProvider({ children }) {
     // 1) علّم المرحلة كمكتملة، 2) أعد حساب كل حالات الفتح تلقائياً
     // من الإكمال (نفس الدالة المستخدمة عند تحميل تقدّم قديم) — بدل
     // منطق فتح يدوي منفصل يسهل إن يتعارض مع بعضه بمرور الوقت.
-    const withCompletion = levels.map(lv => lv.id !== levelId ? lv : {
+    const withCompletion = levels.map(lv => Number(lv.id) !== numLevelId ? lv : {
       ...lv,
-      stages: lv.stages.map((s, idx) => idx !== stageIndex ? s : { ...s, isCompleted: true, earnedPoints: bestPoints }),
+      stages: lv.stages.map((s, idx) => Number(s.id) !== numStageId ? s : { ...s, isCompleted: true, earnedPoints: bestPoints }),
     });
     const newLevels = computeUnlockedLevels(withCompletion);
     setLevels(newLevels);
 
-    const newLevel = newLevels.find(l => l.id === levelId);
+    const newLevel = newLevels.find(l => Number(l.id) === numLevelId);
     let nextStage = null;
     let justUnlockedLevelId = null;
     if (stageIndex + 1 < newLevel.stages.length && newLevel.stages[stageIndex + 1].isUnlocked) {
-      nextStage = { levelId, stageId: newLevel.stages[stageIndex + 1].id };
+      nextStage = { levelId: numLevelId, stageId: newLevel.stages[stageIndex + 1].id };
     } else {
-      const nextLevel = newLevels.find(l => l.id === levelId + 1);
+      const nextLevel = newLevels.find(l => Number(l.id) === numLevelId + 1);
       if (nextLevel && nextLevel.isUnlocked && nextLevel.stages.length > 0) {
         nextStage = { levelId: nextLevel.id, stageId: nextLevel.stages[0].id };
         if (wasFirstCompletion) justUnlockedLevelId = nextLevel.id;
